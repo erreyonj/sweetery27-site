@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Sweetery 27</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --plum:#7B3F61; --blush:#EFE3E9; --linen:#C8B89A; --bg:#F5F0EC; --white:#fff; --dark:#1A1A1A; --mid:#777; --light:#E8E2DC; --gold:#C9AD7A; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.75rem; }
+    .gold-rule { width: 24px; height: 1px; background: var(--gold); opacity: 0.8; margin-bottom: 1.25rem; }
+    .section { padding: 4rem 0; }
+    .btn-dark { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--dark); color: #fff; border: none; padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 2px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); transition: background 0.2s; }
+    .btn-dark:hover { background: var(--plum); }
+    .btn-ghost { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--white); color: var(--dark); border: 1px solid var(--light); padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.97); box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: var(--dark); }
+    .nav-logo span { color: var(--plum); }
+    .nav-links { display: none; }
+    .hamburger { background: none; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--light); padding: 1rem 1.5rem; flex-direction: column; gap: 1rem; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); padding: 0.4rem 0; border-bottom: 1px solid var(--light); }
+    .mobile-menu a.active { color: var(--plum); }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* HERO */
+    .hero-card { margin: 1.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.12); background: var(--white); }
+    .hero-photo { height: 360px; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .hero-content { padding: 2.5rem 2rem; }
+    .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 0.3rem; }
+    .hero-content h1 em { font-style: italic; color: var(--plum); }
+    .founder-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--linen); margin-bottom: 1.5rem; }
+    .hero-body p { font-size: 14px; color: var(--mid); line-height: 1.8; margin-bottom: 1rem; }
+    .loc-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--blush); color: var(--plum); font-size: 11px; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 2px; margin-top: 0.5rem; }
+
+    /* PHILOSOPHY */
+    .philosophy { background: var(--plum); padding: 4rem 0; text-align: center; }
+    .philosophy .container { max-width: 640px; }
+    .phil-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blush); opacity: 0.7; margin-bottom: 0.75rem; }
+    .phil-quote { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: #fff; line-height: 1.4; margin-bottom: 1rem; }
+    .phil-quote em { font-style: italic; color: var(--gold); }
+    .phil-sub { font-size: 13px; color: var(--blush); opacity: 0.8; line-height: 1.7; }
+    .phil-detail { font-size: 12px; color: var(--blush); opacity: 0.55; margin-top: 1rem; font-style: italic; }
+
+    /* VALUES */
+    .values { background: var(--bg); }
+    .values-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .value-card { background: var(--white); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .value-num { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .value-title { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--dark); margin-bottom: 0.5rem; }
+    .value-body { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+    /* STORY */
+    .story { background: var(--bg); padding-top: 0; }
+    .story-card { background: var(--white); border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); overflow: hidden; margin: 0 0 2rem; }
+    .story-photo { height: 320px; overflow: hidden; }
+    .story-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .story-content { padding: 2.5rem 2rem; }
+    .story-content h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; line-height: 1.2; color: var(--dark); margin-bottom: 0.35rem; }
+    .story-content h2 em { font-style: italic; color: var(--plum); }
+    .story-content p { font-size: 14px; color: var(--mid); line-height: 1.8; margin-bottom: 1rem; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.85rem; margin-top: 1.75rem; }
+    .stat { background: var(--bg); border-radius: 8px; padding: 1rem; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--plum); margin-bottom: 3px; }
+    .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+
+    /* CTA */
+    .cta-section { background: var(--white); margin: 0 1.5rem 1.5rem; border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); padding: 3rem 2rem; text-align: center; }
+    .cta-section h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: var(--dark); margin-bottom: 0.6rem; }
+    .cta-section h2 em { font-style: italic; color: var(--plum); }
+    .cta-sub { font-size: 13px; color: var(--mid); margin-bottom: 2rem; line-height: 1.7; }
+    .cta-btns { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+
+    footer { background: var(--white); border-top: 1px solid var(--light); }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 0.04em; color: var(--dark); }
+    .footer-logo span { color: var(--plum); }
+    .footer-copy { font-size: 11px; color: var(--linen); }
+
+    @media (min-width: 640px) {
+      .hero-card { margin: 2rem; display: grid; grid-template-columns: 1fr 1fr; }
+      .hero-photo { height: auto; min-height: 480px; }
+      .hero-content { padding: 4rem 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+      .hero-content h1 { font-size: 44px; }
+      .values-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+      .story-card { display: grid; grid-template-columns: 1fr 1fr; }
+      .story-photo { height: auto; min-height: 400px; }
+      .story-content { padding: 3rem; }
+      .cta-section { margin: 0 2rem 2rem; }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+      .nav-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); transition: color 0.2s; }
+      .nav-links a:hover { color: var(--dark); }
+      .nav-links a.active { color: var(--plum); }
+      .hamburger { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Sweetery<span> 27</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="custom.html">Custom & catering</a></li>
+      <li><a href="index.html#list">Join the list</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="about.html" class="active" onclick="toggleMenu()">About</a>
+    <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
+    <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
+  </div>
+</nav>
+
+<div class="hero-card">
+  <div class="hero-photo"><img src="photo-kiana.jpg" alt="Kiana Elders, founder of Sweetery 27" /></div>
+  <div class="hero-content">
+    <p class="eyebrow">About Sweetery 27</p>
+    <h1>Hi, I'm<br><em>Kiana.</em></h1>
+    <p class="founder-tag">Kiana Elders · Founder & Head Baker</p>
+    <div class="gold-rule"></div>
+    <div class="hero-body">
+      <p>I've always loved creating, and baking became one of the ways I got to do that with my hands. What started as trying new recipes at home and bringing desserts to gatherings turned into something I couldn't ignore — I genuinely love making things that people enjoy.</p>
+      <p>There's something really special about watching someone take a bite of something you made and seeing their reaction. That feeling is what Sweetery 27 is built on.</p>
+    </div>
+    <div class="loc-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Madison, WI · Proudly serving Chicagoland
+    </div>
+  </div>
+</div>
+
+<div class="philosophy">
+  <div class="container">
+    <p class="phil-eyebrow">Our philosophy</p>
+    <p class="phil-quote">Bake with intention. Serve with love.<br><em>Always exceed expectations.</em></p>
+    <p class="phil-sub">Every order that leaves our kitchen is made with the same care as the first. Real ingredients, bold flavors, and desserts that make people stop and savor the moment.</p>
+    <p class="phil-detail">Made with butter, avocado oil, and zero shortcuts.</p>
+  </div>
+</div>
+
+<div class="section values">
+  <div class="container">
+    <p class="eyebrow">What we stand for</p>
+    <div class="gold-rule"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:0.35rem;">The Sweetery 27 difference.</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:0;">These aren't just words on a page — they're how we approach every single order.</p>
+    <div class="values-grid">
+      <div class="value-card"><p class="value-num">01</p><p class="value-title">Real ingredients, always.</p><p class="value-body">No shortcuts, no artificial fillers. Brown butter, real fruit, quality chocolate — every component is chosen with intention and care.</p></div>
+      <div class="value-card"><p class="value-num">02</p><p class="value-title">Bold flavors, refined design.</p><p class="value-body">Our cakes are built to taste as beautiful as they look. Flavor first, always — and then we make it something worth photographing.</p></div>
+      <div class="value-card"><p class="value-num">03</p><p class="value-title">Made for the moment.</p><p class="value-body">Whether it's a monthly drop slice or a wedding tier, every order is made fresh for you — never sitting on a shelf.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section story">
+  <div class="container">
+    <div class="story-card">
+      <div class="story-photo"><img src="photo-kiana.jpg" alt="Kiana Elders" /></div>
+      <div class="story-content">
+        <p class="eyebrow">The story</p>
+        <h2>Built slowly,<br><em>with intention.</em></h2>
+        <div class="gold-rule"></div>
+        <p>Sweetery 27 is a small-batch cake studio focused on desserts that feel both comforting and elevated. I'm especially drawn to cakes — layered, balanced, and made with real ingredients like brown butter, real strawberries, and quality chocolate.</p>
+        <p>Instead of operating like a traditional bakery, Sweetery 27 runs on a monthly drop model. On the 27th of each month, I release a limited menu made in small batches and available for preorder — so I can focus on quality without overproducing.</p>
+        <p>Sweetery 27 is still growing, and I'm building it slowly and intentionally — while also balancing life, motherhood, and creativity in other forms. But at the end of the day, this is what I love: creating desserts that people look forward to, come back for, and share with others.</p>
+        <div class="stats">
+          <div class="stat"><p class="stat-num">12</p><p class="stat-label">Signature cakes</p></div>
+          <div class="stat"><p class="stat-num">27th</p><p class="stat-label">Every month</p></div>
+          <div class="stat"><p class="stat-num">100%</p><p class="stat-label">Real ingredients</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-section">
+  <p class="eyebrow">Ready to order?</p>
+  <h2>Something made<br><em>just for you.</em></h2>
+  <p class="cta-sub">Join the 27 list for early drop access, or submit a custom order inquiry and let's build something unforgettable together.</p>
+  <div class="cta-btns">
+    <button class="btn-dark" onclick="window.location='form.html'">Request a custom order</button>
+    <button class="btn-ghost" onclick="window.location='index.html#list'">Join the 27 list</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Sweetery<span> 27</span></div>
+    <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
+</body>
+</html>

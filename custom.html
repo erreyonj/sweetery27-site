@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Cakes & Catering — Sweetery 27</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --plum:#7B3F61; --blush:#EFE3E9; --linen:#C8B89A; --bg:#F5F0EC; --white:#fff; --dark:#1A1A1A; --mid:#777; --light:#E8E2DC; --gold:#C9AD7A; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.75rem; }
+    .gold-rule { width: 24px; height: 1px; background: var(--gold); opacity: 0.8; margin-bottom: 1.25rem; }
+    .section { padding: 3.5rem 0; }
+    .btn-dark { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--dark); color: #fff; border: none; padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 2px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); transition: background 0.2s; }
+    .btn-dark:hover { background: var(--plum); }
+    .btn-ghost { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--white); color: var(--dark); border: 1px solid var(--light); padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 2px; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.97); box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: var(--dark); }
+    .nav-logo span { color: var(--plum); }
+    .nav-links { display: none; }
+    .hamburger { background: none; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--light); padding: 1rem 1.5rem; flex-direction: column; gap: 1rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); padding: 0.4rem 0; border-bottom: 1px solid var(--light); }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a.active { color: var(--plum); }
+
+    /* HERO */
+    .hero-card { margin: 1.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.12); background: var(--white); }
+    .hero-photo { height: 300px; overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-content { padding: 2.5rem 2rem; }
+    .hero-content h1 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
+    .hero-content h1 em { font-style: italic; color: var(--plum); }
+    .hero-body { font-size: 14px; color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; }
+    .slot-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--blush); color: var(--plum); font-size: 10px; font-weight: 700; padding: 0.35rem 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.75rem; border-radius: 2px; }
+    .slot-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--plum); animation: pulse 2s infinite; }
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    /* HOW */
+    .how { background: var(--bg); }
+    .steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .step { background: var(--white); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .step-num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--light); margin-bottom: 0.6rem; line-height: 1; }
+    .step-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--dark); margin-bottom: 0.4rem; }
+    .step-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+    /* CATERING MENU */
+    .menu-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .menu-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: flex; }
+    .menu-img { width: 110px; flex-shrink: 0; overflow: hidden; }
+    .menu-img img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-img.ph { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+    .menu-body { padding: 1rem 1.1rem; flex: 1; }
+    .menu-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.25rem; }
+    .menu-name { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 400; color: var(--dark); margin-bottom: 0.25rem; }
+    .menu-desc { font-size: 12px; color: var(--mid); line-height: 1.5; margin-bottom: 0.6rem; }
+    .menu-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill { font-size: 10px; font-weight: 600; background: var(--blush); color: var(--plum); padding: 3px 10px; border-radius: 20px; }
+
+    /* CAKE NOTE */
+    .note-card { background: var(--blush); border-radius: 10px; padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; margin-top: 1.5rem; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .note-card p { font-size: 13px; color: var(--plum); line-height: 1.65; }
+    .note-card strong { font-weight: 700; }
+
+    /* FORMATS */
+    .formats-grid { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .format-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+    .format-img { height: 180px; overflow: hidden; }
+    .format-img img { width: 100%; height: 100%; object-fit: cover; }
+    .format-img.ph { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+    .format-body { padding: 1.1rem 1.25rem 1.35rem; }
+    .format-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--dark); margin-bottom: 0.3rem; }
+    .format-desc { font-size: 12px; color: var(--mid); line-height: 1.55; margin-bottom: 0.6rem; }
+    .format-price { font-size: 12px; color: var(--plum); font-weight: 700; }
+
+    /* SIGNATURE COLLECTION */
+    .collection { background: var(--bg); }
+    .tab-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tab { font-family: 'Nunito', sans-serif; padding: 0.4rem 0.9rem; border: 1px solid var(--light); border-radius: 20px; font-size: 11px; font-weight: 600; cursor: pointer; background: var(--white); color: var(--mid); transition: all 0.15s; }
+    .tab.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .cake-panel { display: none; }
+    .cake-panel.active { display: block; }
+    .all-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.85rem; }
+    .mini-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .mini-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.13); }
+    .mini-img { height: 100px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+    .mini-img img { width: 100%; height: 100%; object-fit: cover; }
+    .mini-body { padding: 0.75rem; }
+    .mini-name { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 400; color: var(--dark); }
+    .mini-title { font-size: 11px; color: var(--plum); font-style: italic; margin-bottom: 4px; }
+    .mini-desc { font-size: 11px; color: var(--mid); line-height: 1.5; }
+    .cake-detail { background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: 0 8px 36px rgba(0,0,0,0.1); }
+    .cake-detail-img { height: 260px; overflow: hidden; }
+    .cake-detail-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cake-detail-img.ph { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+    .cake-detail-body { padding: 2rem; }
+    .cake-detail-body h3 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--dark); margin-bottom: 0.2rem; }
+    .cake-tag { font-size: 11px; color: var(--plum); font-style: italic; margin-bottom: 1rem; }
+    .cake-tagline { font-size: 13px; color: var(--mid); line-height: 1.65; margin-bottom: 1.25rem; }
+    .layers-label { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.6rem; }
+    .layers { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1.5rem; }
+    .layer { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mid); }
+    .layer-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cake-vibe { font-size: 12px; color: var(--linen); font-style: italic; border-top: 1px solid var(--light); padding-top: 1rem; margin-bottom: 1.25rem; }
+
+    /* CTA */
+    .cta-card { background: var(--plum); margin: 3rem 1.5rem 1.5rem; border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.15); padding: 3rem 2rem; text-align: center; }
+    .cta-card h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: #fff; margin-bottom: 0.6rem; }
+    .cta-card h2 em { font-style: italic; color: var(--gold); }
+    .cta-sub { font-size: 13px; color: var(--blush); opacity: 0.8; margin-bottom: 0.5rem; line-height: 1.7; }
+    .cta-warn { font-size: 11px; color: var(--gold); margin-bottom: 1.75rem; }
+    .btn-gold { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--gold); color: var(--dark); border: none; padding: 0.7rem 1.75rem; cursor: pointer; border-radius: 2px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+    .cta-note { font-size: 11px; color: var(--blush); opacity: 0.5; margin-top: 1rem; }
+
+    footer { background: var(--white); border-top: 1px solid var(--light); }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 0.04em; color: var(--dark); }
+    .footer-logo span { color: var(--plum); }
+    .footer-copy { font-size: 11px; color: var(--linen); }
+
+    @media (min-width: 600px) {
+      .all-grid { grid-template-columns: repeat(3,1fr); }
+      .menu-grid { display: grid; grid-template-columns: repeat(2,1fr); }
+      .menu-card { flex-direction: column; }
+      .menu-img { width: 100%; height: 160px; }
+      .formats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+      .nav-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); transition: color 0.2s; }
+      .nav-links a:hover { color: var(--dark); }
+      .nav-links a.active { color: var(--plum); }
+      .hamburger { display: none; }
+      .hero-card { margin: 2rem; display: grid; grid-template-columns: 1fr 1fr; }
+      .hero-photo { height: auto; min-height: 460px; }
+      .hero-content { padding: 4rem 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+      .hero-content h1 { font-size: 42px; }
+      .steps { display: grid; grid-template-columns: repeat(4,1fr); }
+      .all-grid { grid-template-columns: repeat(4,1fr); }
+      .cake-detail { display: grid; grid-template-columns: 1fr 1fr; }
+      .cake-detail-img { height: auto; min-height: 320px; }
+      .cta-card { margin: 0 2rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Sweetery<span> 27</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="custom.html" class="active">Custom & catering</a></li>
+      <li><a href="index.html#list">Join the list</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="about.html" onclick="toggleMenu()">About</a>
+    <a href="custom.html" class="active" onclick="toggleMenu()">Custom & catering</a>
+    <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-card">
+  <div class="hero-photo"><img src="photo-cake-blush.jpg" alt="Custom cake" /></div>
+  <div class="hero-content">
+    <p class="eyebrow">Custom Cakes & Catering</p>
+    <h1>Something made<br><em>just for you.</em></h1>
+    <div class="slot-badge"><span class="slot-dot"></span>Limited custom slots each month</div>
+    <p class="hero-body">Beyond the monthly drop, Sweetery 27 takes a limited number of custom cake and catering orders — for weddings, birthdays, corporate events, and anything worth celebrating.</p>
+    <div class="btn-row">
+      <button class="btn-dark" onclick="window.location='form.html'">Request a custom order</button>
+      <button class="btn-ghost" onclick="document.getElementById('flavors').scrollIntoView({behavior:'smooth'})">View flavor menu</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section how">
+  <div class="container">
+    <p class="eyebrow">How custom orders work</p>
+    <div class="gold-rule"></div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><div class="step-title">Submit your request</div><p class="step-desc">Fill out the inquiry form with your event details, items you want, and any notes.</p></div>
+      <div class="step"><div class="step-num">02</div><div class="step-title">We'll be in touch</div><p class="step-desc">If a slot is available, we'll confirm and send a quote within 2–3 business days.</p></div>
+      <div class="step"><div class="step-num">03</div><div class="step-title">Pay to confirm</div><p class="step-desc">A deposit secures your slot. Your order isn't locked in until payment is received.</p></div>
+      <div class="step"><div class="step-num">04</div><div class="step-title">Pickup your order</div><p class="step-desc">Pick up at our Madison location on your agreed date and time.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATERING MENU -->
+<div class="section" style="background:var(--bg);">
+  <div class="container">
+    <p class="eyebrow">Catering menu</p>
+    <div class="gold-rule"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:0.35rem;">Build your own spread.</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:0;">Browse what's available and tell us what you'd like in the inquiry form.</p>
+    <div class="menu-grid">
+      <div class="menu-card"><div class="menu-img ph" style="background:#F5EDE0;min-height:110px;"><img src="photo-crispy.jpg" alt="Rice Crispy Treats" /></div><div class="menu-body"><p class="menu-tag">Treat</p><p class="menu-name">Brown Butter Rice Crispy Treats</p><p class="menu-desc">Gooey, buttery, and finished with flaky sea salt.</p><div class="menu-pills"><span class="pill">24 pieces</span></div></div></div>
+      <div class="menu-card"><div class="menu-img ph" style="background:#EDE8D8;min-height:110px;"><img src="photo-cookies.jpg" alt="Cookies" /></div><div class="menu-body"><p class="menu-tag">Cookie</p><p class="menu-name">Brown Butter Chocolate Chip Cookies</p><p class="menu-desc">Chewy, nutty, and studded with quality chocolate.</p><div class="menu-pills"><span class="pill">6 jumbo</span><span class="pill">Dozen sample</span></div></div></div>
+      <div class="menu-card"><div class="menu-img ph" style="background:#F0E8EF;min-height:110px;"><img src="photo-shooters-1.jpg" alt="Dessert Shooters" /></div><div class="menu-body"><p class="menu-tag">Showstopper</p><p class="menu-name">Dessert Shooters</p><p class="menu-desc">Individual layered dessert cups — elegant and portion-perfect.</p><div class="menu-pills"><span class="pill">$75 per dozen</span></div></div></div>
+      <div class="menu-card"><div class="menu-img ph" style="background:#F0EAD8;min-height:110px;"><img src="photo-poundcake.jpg" alt="Poundcake" /></div><div class="menu-body"><p class="menu-tag">Baked loaf</p><p class="menu-name">Poundcake</p><p class="menu-desc">Dense, buttery, and perfectly golden.</p><div class="menu-pills"><span class="pill">One loaf</span><span class="pill">16 pieces</span></div></div></div>
+      <div class="menu-card"><div class="menu-img ph" style="background:#F5E8DC;min-height:110px;"><img src="photo-poundcake-cookies.jpg" alt="Cinnamon Rolls" /></div><div class="menu-body"><p class="menu-tag">Pastry</p><p class="menu-name">Large Cinnamon Rolls</p><p class="menu-desc">Soft and pillowy. Choose cream cheese or brown butter cream cheese icing.</p><div class="menu-pills"><span class="pill">8 rolls</span></div></div></div>
+      <div class="menu-card"><div class="menu-img ph" style="background:#E8EDD8;min-height:110px;"><img src="photo-poundcake.jpg" alt="Banana Bread" /></div><div class="menu-body"><p class="menu-tag">Baked loaf</p><p class="menu-name">Chocolate Chip Banana Bread</p><p class="menu-desc">A lighter take — real bananas, quality chocolate chips.</p><div class="menu-pills"><span class="pill">One loaf</span><span class="pill">16 pieces</span></div></div></div>
+    </div>
+    <div class="note-card">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p><strong>Not sure what you need?</strong> Just tell us about your event, your guest count, and any items you're drawn to. We'll help figure out the rest and send a custom quote.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CAKE FORMATS -->
+<div class="section" style="background:var(--bg);">
+  <div class="container">
+    <p class="eyebrow">Custom cake formats</p>
+    <div class="gold-rule"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:0.35rem;">Built for your occasion.</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:0;">All custom cakes feature a clean, smooth buttercream finish.</p>
+    <div class="formats-grid">
+      <div class="format-card"><div class="format-img" style="background:#F5EDE0;"><img src="photo-cake-kiana.jpg" alt="6 and 8 inch cakes" style="object-position:center top;" /></div><div class="format-body"><p class="format-name">6" & 8" Cakes</p><p class="format-desc">Our signature formats. Perfect for intimate gatherings of all sizes.</p><p class="format-price">Starting at $48</p></div></div>
+      <div class="format-card"><div class="format-img" style="background:#F0E8EF;"><img src="photo-cake-mauve.jpg" alt="10 inch cake" /></div><div class="format-body"><p class="format-name">10" Cake & Half Sheet</p><p class="format-desc">The 10" serves 20–25; the half sheet serves up to 54.</p><p class="format-price">Starting at $85</p></div></div>
+      <div class="format-card"><div class="format-img" style="background:#EDE5D8;"><img src="photo-cake-tiered.jpg" alt="Tiered cake" style="object-position:center top;" /></div><div class="format-body"><p class="format-name">Tiered Cake</p><p class="format-desc">Two, three, or four tiers. Each tier can be a different flavor.</p><p class="format-price">Inquire for pricing</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNATURE COLLECTION -->
+<div class="section collection" id="flavors">
+  <div class="container">
+    <p class="eyebrow">The Signature Collection</p>
+    <div class="gold-rule"></div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:400;margin-bottom:0.5rem;">Named for the women who inspire us.</h2>
+    <p style="font-size:13px;color:var(--mid);margin-bottom:1.5rem;">Each cake is named after a woman who embodies its spirit — bold, layered, and unforgettable.</p>
+
+    <div class="tab-row">
+      <button class="tab active" onclick="showCake(event,'all')">All cakes</button>
+      <button class="tab" onclick="showCake(event,'alina')">Alina</button>
+      <button class="tab" onclick="showCake(event,'phoenix')">Phoenix</button>
+      <button class="tab" onclick="showCake(event,'shiloh')">Shiloh</button>
+      <button class="tab" onclick="showCake(event,'nyla')">Nyla</button>
+      <button class="tab" onclick="showCake(event,'qwantese')">Qwantese</button>
+      <button class="tab" onclick="showCake(event,'kiana')">Kiana</button>
+      <button class="tab" onclick="showCake(event,'danielle')">Danielle</button>
+      <button class="tab" onclick="showCake(event,'bria')">Bria</button>
+      <button class="tab" onclick="showCake(event,'jamie')">Jamie</button>
+      <button class="tab" onclick="showCake(event,'tierra')">Tierra</button>
+      <button class="tab" onclick="showCake(event,'kevi')">Kevi</button>
+      <button class="tab" onclick="showCake(event,'tai')">Tai</button>
+      <button class="tab" onclick="showCake(event,'daneen')">Daneen</button>
+      <button class="tab" onclick="showCake(event,'laura-lee')">Laura-Lee</button>
+      <button class="tab" onclick="showCake(event,'sade')">Sade</button>
+      <button class="tab" onclick="showCake(event,'unshakable')">The Unshakable</button>
+    </div>
+
+    <div class="cake-panel active" id="panel-all">
+      <div class="all-grid">
+        <div class="mini-card" onclick="jumpTo('alina')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F0EDF7"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#8060B0" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#F5EDDC"/><rect x="60" y="159" width="180" height="13" rx="2" fill="#FFFFFF"/><rect x="60" y="145" width="180" height="14" rx="2" fill="#6A2880"/><circle cx="80" cy="152" r="2.5" fill="#3A1858" opacity="0.7"/><circle cx="104" cy="149" r="2.5" fill="#C02050" opacity="0.7"/><circle cx="130" cy="153" r="2.5" fill="#1A0838" opacity="0.7"/><circle cx="156" cy="149" r="2.5" fill="#9B1B50" opacity="0.7"/><circle cx="182" cy="152" r="2.5" fill="#3A1858" opacity="0.7"/><circle cx="208" cy="149" r="2.5" fill="#C02050" opacity="0.7"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#F5EDDC"/><rect x="60" y="106" width="180" height="13" rx="2" fill="#FFFFFF"/><rect x="60" y="92" width="180" height="14" rx="2" fill="#6A2880"/><circle cx="88" cy="99" r="2.5" fill="#C02050" opacity="0.7"/><circle cx="114" cy="96" r="2.5" fill="#3A1858" opacity="0.7"/><circle cx="140" cy="100" r="2.5" fill="#9B1B50" opacity="0.7"/><circle cx="166" cy="96" r="2.5" fill="#1A0838" opacity="0.7"/><circle cx="192" cy="99" r="2.5" fill="#C02050" opacity="0.7"/><circle cx="216" cy="96" r="2.5" fill="#3A1858" opacity="0.7"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#F5EDDC"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#9070C0" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#FFFFFF"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#FFFFFF"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#FFFFFF"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#FFFFFF"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#FFFFFF"/><circle cx="106" cy="30" r="6" fill="#3A2868"/><circle cx="122" cy="26" r="6" fill="#C02050"/><circle cx="140" cy="28" r="6" fill="#1A0838"/><circle cx="158" cy="25" r="6" fill="#C82858"/><circle cx="176" cy="27" r="6" fill="#3A2868"/><path d="M190 24 Q198 16 206 22 Q200 28 190 24Z" fill="#6BAA6B"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Visionary"</p>
+            <p class="mini-name">Alina</p>
+            <p class="mini-desc">Vanilla cake · Triple berry compote · Chantilly cream · Fresh berries</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('phoenix')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#FDF3E7"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#E8D0A8" opacity="0.4"/><rect x="60" y="172" width="180" height="20" rx="2" fill="#FFF0D0"/><circle cx="78" cy="180" r="2" fill="#E87878"/><circle cx="104" cy="177" r="1.5" fill="#78A8E8"/><circle cx="132" cy="181" r="2" fill="#E8C848"/><circle cx="160" cy="177" r="1.5" fill="#98D878"/><circle cx="188" cy="180" r="2" fill="#C878E8"/><circle cx="214" cy="177" r="1.5" fill="#E8A848"/><rect x="60" y="160" width="180" height="12" rx="2" fill="#FFFFFF"/><rect x="60" y="147" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="119" width="180" height="28" rx="2" fill="#FFF0D0"/><circle cx="82" cy="130" r="2" fill="#78C8E8"/><circle cx="112" cy="126" r="1.5" fill="#E87898"/><circle cx="145" cy="133" r="2" fill="#E8D048"/><circle cx="178" cy="128" r="1.5" fill="#88E878"/><circle cx="205" cy="132" r="2" fill="#E878C8"/><rect x="60" y="107" width="180" height="12" rx="2" fill="#FFFFFF"/><rect x="60" y="94" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="66" width="180" height="28" rx="2" fill="#FFF0D0"/><circle cx="88" cy="77" r="2" fill="#E87848"/><circle cx="118" cy="74" r="1.5" fill="#78B8E8"/><circle cx="152" cy="79" r="2" fill="#D848C8"/><circle cx="185" cy="75" r="1.5" fill="#98D858"/><circle cx="215" cy="78" r="2" fill="#E8C838"/><rect x="58" y="64" width="184" height="126" rx="6" fill="none" stroke="#E8C880" stroke-width="1" opacity="0.4"/><rect x="58" y="51" width="184" height="16" rx="6" fill="#FFF8E8"/><ellipse cx="88" cy="47" rx="15" ry="10" fill="#FFF8E8"/><ellipse cx="130" cy="42" rx="19" ry="13" fill="#FFF8E8"/><ellipse cx="172" cy="44" rx="18" ry="12" fill="#FFF8E8"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#FFF8E8"/><circle cx="108" cy="34" r="2" fill="#E87878"/><circle cx="130" cy="30" r="2" fill="#78A8E8"/><circle cx="152" cy="28" r="2.5" fill="#E8C848"/><circle cx="174" cy="31" r="2" fill="#98D878"/><circle cx="194" cy="34" r="2" fill="#C878E8"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Joyful One"</p>
+            <p class="mini-name">Phoenix</p>
+            <p class="mini-desc">Funfetti vanilla cake · Cheesecake filling</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('shiloh')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#FDFBE8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#D8D070" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#F5E870"/><rect x="60" y="159" width="180" height="13" rx="2" fill="#FEFCE0"/><rect x="60" y="145" width="180" height="14" rx="2" fill="#E8B820"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#F5E870"/><rect x="60" y="106" width="180" height="13" rx="2" fill="#FEFCE0"/><rect x="60" y="92" width="180" height="14" rx="2" fill="#E8B820"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#F5E870"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#D8C840" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#FEFCE0"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#FEFCE0"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#FEFCE0"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#FEFCE0"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#FEFCE0"/><ellipse cx="108" cy="30" rx="11" ry="8" fill="#F0D830" opacity="0.95"/><ellipse cx="108" cy="30" rx="6" ry="4" fill="#F8F090" opacity="0.8"/><line x1="108" y1="22" x2="108" y2="38" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="100" y1="26" x2="116" y2="34" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="116" y1="26" x2="100" y2="34" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><ellipse cx="150" cy="26" rx="12" ry="8" fill="#F0D830" opacity="0.95"/><ellipse cx="150" cy="26" rx="7" ry="5" fill="#F8F090" opacity="0.8"/><line x1="150" y1="18" x2="150" y2="34" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="142" y1="21" x2="158" y2="31" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="158" y1="21" x2="142" y2="31" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><ellipse cx="190" cy="29" rx="11" ry="8" fill="#F0D830" opacity="0.95"/><ellipse cx="190" cy="29" rx="6" ry="4" fill="#F8F090" opacity="0.8"/><line x1="190" y1="21" x2="190" y2="37" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Zesty One"</p>
+            <p class="mini-name">Shiloh</p>
+            <p class="mini-desc">Lemon cake · Lemon curd · Lemon buttercream</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('nyla')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#EEE0F0"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#5A2060" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#2A1520"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#100808"/><rect x="60" y="144" width="180" height="14" rx="2" fill="#A02858"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#2A1520"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#100808"/><rect x="60" y="91" width="180" height="14" rx="2" fill="#A02858"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#2A1520"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#6A2050" stroke-width="1" opacity="0.5"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#B85880"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#C06888"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#C06888"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#C06888"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#C06888"/><circle cx="110" cy="30" r="7" fill="#901838"/><circle cx="106" cy="30" r="3" fill="#700818" opacity="0.6"/><circle cx="114" cy="28" r="3" fill="#700818" opacity="0.6"/><circle cx="110" cy="34" r="3" fill="#700818" opacity="0.6"/><circle cx="146" cy="26" r="7" fill="#A02040"/><circle cx="142" cy="26" r="3" fill="#800820" opacity="0.6"/><circle cx="150" cy="24" r="3" fill="#800820" opacity="0.6"/><circle cx="146" cy="30" r="3" fill="#800820" opacity="0.6"/><circle cx="182" cy="28" r="7" fill="#901838"/><circle cx="178" cy="28" r="3" fill="#700818" opacity="0.6"/><circle cx="186" cy="26" r="3" fill="#700818" opacity="0.6"/><circle cx="182" cy="32" r="3" fill="#700818" opacity="0.6"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Bold Beauty"</p>
+            <p class="mini-name">Nyla</p>
+            <p class="mini-desc">Black velvet cake · Ganache · Raspberry Swiss meringue buttercream</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('qwantese')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#EDE0D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#8B5A20" opacity="0.3"/><rect x="60" y="172" width="180" height="22" rx="2" fill="#2A1008"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#120808"/><rect x="60" y="130" width="180" height="28" rx="2" fill="#C89040"/><rect x="72" y="136" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="73" y="137" width="8" height="6" rx="1" fill="#D4A050"/><rect x="98" y="140" width="11" height="9" rx="2" fill="#7A3808"/><rect x="99" y="141" width="9" height="7" rx="1" fill="#C89030"/><rect x="124" y="134" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="125" y="135" width="8" height="6" rx="1" fill="#D4A050"/><rect x="150" y="139" width="12" height="9" rx="2" fill="#7A3808"/><rect x="151" y="140" width="10" height="7" rx="1" fill="#C89030"/><rect x="176" y="133" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="177" y="134" width="8" height="6" rx="1" fill="#D4A050"/><rect x="202" y="139" width="11" height="9" rx="2" fill="#7A3808"/><rect x="203" y="140" width="9" height="7" rx="1" fill="#C89030"/><rect x="60" y="116" width="180" height="14" rx="2" fill="#120808"/><rect x="60" y="82" width="180" height="28" rx="2" fill="#C89040"/><rect x="72" y="88" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="73" y="89" width="8" height="6" rx="1" fill="#D4A050"/><rect x="98" y="92" width="11" height="9" rx="2" fill="#7A3808"/><rect x="99" y="93" width="9" height="7" rx="1" fill="#C89030"/><rect x="124" y="86" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="125" y="87" width="8" height="6" rx="1" fill="#D4A050"/><rect x="150" y="91" width="12" height="9" rx="2" fill="#7A3808"/><rect x="151" y="92" width="10" height="7" rx="1" fill="#C89030"/><rect x="176" y="85" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="177" y="86" width="8" height="6" rx="1" fill="#D4A050"/><rect x="60" y="68" width="180" height="14" rx="2" fill="#120808"/><rect x="60" y="48" width="180" height="20" rx="2" fill="#2A1008"/><rect x="58" y="46" width="184" height="148" rx="6" fill="none" stroke="#6A3810" stroke-width="1" opacity="0.4"/><rect x="58" y="34" width="184" height="16" rx="6" fill="#D4A050"/><ellipse cx="88" cy="30" rx="14" ry="10" fill="#DDB060"/><ellipse cx="130" cy="25" rx="18" ry="12" fill="#DDB060"/><ellipse cx="172" cy="27" rx="17" ry="11" fill="#DDB060"/><ellipse cx="210" cy="31" rx="13" ry="9" fill="#DDB060"/><rect x="104" y="10" width="18" height="14" rx="3" fill="#C07018"/><rect x="106" y="12" width="14" height="10" rx="2" fill="#D4A050"/><rect x="136" y="6" width="20" height="16" rx="3" fill="#B86010"/><rect x="138" y="8" width="16" height="12" rx="2" fill="#C89038"/><rect x="168" y="9" width="18" height="14" rx="3" fill="#C07018"/><rect x="170" y="11" width="14" height="10" rx="2" fill="#D4A050"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Catalyst"</p>
+            <p class="mini-name">Qwantese</p>
+            <p class="mini-desc">Chocolate cake · Ganache · Peanut butter mousse · PB cup pieces</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('kiana')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#EDE8D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#C8A850" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#2A1008"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#F0C840"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#2A1008"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#F0C840"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#2A1008"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#907030" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#F8F0E0"/><ellipse cx="88" cy="47" rx="15" ry="10" fill="#F8F0E0"/><ellipse cx="130" cy="42" rx="18" ry="12" fill="#F8F0E0"/><ellipse cx="172" cy="44" rx="17" ry="11" fill="#F8F0E0"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#F8F0E0"/><path d="M100 30 Q110 18 124 24 Q118 30 102 30Z" fill="#F0D020"/><path d="M134 26 Q146 13 160 20 Q153 26 136 26Z" fill="#E8C818"/><path d="M166 29 Q177 18 190 24 Q183 29 168 29Z" fill="#F0D020"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Rare Gem"</p>
+            <p class="mini-name">Kiana</p>
+            <p class="mini-desc">Chocolate cake · Banana filling · Cream cheese buttercream · Fresh banana slices</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('danielle')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F5EBD8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#C8900A" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#C87820"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#E8B060"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#C87820"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#E8B060"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#C87820"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#A06010" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#F8EED8"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#F8EED8"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#F8EED8"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#F8EED8"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#F8EED8"/><path d="M96 32 Q102 24 110 28 Q105 34 97 33Z" fill="#D84020"/><rect x="103" y="22" width="2" height="8" fill="#6B9E6B" transform="rotate(-10,104,26)"/><path d="M128 30 Q135 22 144 27 Q138 33 129 32Z" fill="#C83820"/><rect x="136" y="20" width="2" height="8" fill="#6B9E6B"/><path d="M160 32 Q167 23 176 28 Q170 34 161 33Z" fill="#D84020"/><rect x="168" y="21" width="2" height="8" fill="#6B9E6B" transform="rotate(8,169,25)"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Comforter"</p>
+            <p class="mini-name">Danielle</p>
+            <p class="mini-desc">Apple spice cake · Brown butter cream cheese buttercream · Salted caramel drizzle</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('bria')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F7E0E6"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#C02040" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#C02040"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#F0F0F0"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#C02040"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#F0F0F0"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#C02040"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#901030" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#FDF8F8"/><ellipse cx="88" cy="47" rx="15" ry="11" fill="#FDF8F8"/><ellipse cx="130" cy="42" rx="20" ry="14" fill="#FDF8F8"/><ellipse cx="172" cy="44" rx="19" ry="13" fill="#FDF8F8"/><ellipse cx="210" cy="48" rx="14" ry="10" fill="#FDF8F8"/><path d="M98 36 Q108 24 120 30 Q113 37 100 36Z" fill="#FDF8F8"/><path d="M132 32 Q144 19 158 26 Q150 33 134 33Z" fill="#FDF8F8"/><path d="M168 35 Q179 24 190 30 Q183 36 170 35Z" fill="#FDF8F8"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Gentle Heart"</p>
+            <p class="mini-name">Bria</p>
+            <p class="mini-desc">Red velvet cake · Whipped cream cheese buttercream</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('jamie')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="210" fill="#EDE5D8"/><ellipse cx="150" cy="194" rx="92" ry="7" fill="#C87820" opacity="0.3"/><defs><clipPath id="jc1"><rect x="60" y="162" width="180" height="28"/></clipPath><clipPath id="jc2"><rect x="60" y="108" width="180" height="28"/></clipPath><clipPath id="jc3"><rect x="60" y="64" width="180" height="28"/></clipPath></defs><rect x="60" y="162" width="180" height="28" rx="2" fill="#C87820"/><g clip-path="url(#jc1)"><line x1="65" y1="155" x2="70" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="80" y1="155" x2="85" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="95" y1="155" x2="100" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="110" y1="155" x2="115" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="125" y1="155" x2="130" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="140" y1="155" x2="145" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="155" y1="155" x2="160" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="170" y1="155" x2="175" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="185" y1="155" x2="190" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="200" y1="155" x2="205" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="215" y1="155" x2="220" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="228" y1="155" x2="233" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="78" cy="172" rx="5" ry="3" fill="#8B4A10" transform="rotate(-20,78,172)"/><ellipse cx="118" cy="176" rx="5" ry="3" fill="#7A3808" transform="rotate(15,118,176)"/><ellipse cx="160" cy="171" rx="5" ry="3" fill="#8B4A10" transform="rotate(-10,160,171)"/><ellipse cx="202" cy="176" rx="5" ry="3" fill="#7A3808" transform="rotate(18,202,176)"/><ellipse cx="96" cy="184" rx="3" ry="2" fill="#3A1808" transform="rotate(5,96,184)"/><ellipse cx="140" cy="187" rx="3" ry="2" fill="#2A1005" transform="rotate(-8,140,187)"/><ellipse cx="184" cy="184" rx="3" ry="2" fill="#3A1808" transform="rotate(10,184,184)"/><rect x="60" y="149" width="180" height="13" rx="2" fill="#F8EED8"/><rect x="60" y="108" width="180" height="28" rx="2" fill="#C87820"/><g clip-path="url(#jc2)"><line x1="65" y1="101" x2="70" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="80" y1="101" x2="85" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="95" y1="101" x2="100" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="110" y1="101" x2="115" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="125" y1="101" x2="130" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="140" y1="101" x2="145" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="155" y1="101" x2="160" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="170" y1="101" x2="175" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="185" y1="101" x2="190" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="200" y1="101" x2="205" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="215" y1="101" x2="220" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="228" y1="101" x2="233" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="82" cy="118" rx="5" ry="3" fill="#8B4A10" transform="rotate(18,82,118)"/><ellipse cx="124" cy="122" rx="5" ry="3" fill="#7A3808" transform="rotate(-12,124,122)"/><ellipse cx="166" cy="117" rx="5" ry="3" fill="#8B4A10" transform="rotate(8,166,117)"/><ellipse cx="208" cy="122" rx="5" ry="3" fill="#7A3808" transform="rotate(-18,208,122)"/><ellipse cx="102" cy="130" rx="3" ry="2" fill="#3A1808" transform="rotate(-6,102,130)"/><ellipse cx="146" cy="133" rx="3" ry="2" fill="#2A1005" transform="rotate(10,146,133)"/><ellipse cx="190" cy="130" rx="3" ry="2" fill="#3A1808" transform="rotate(-4,190,130)"/><rect x="60" y="95" width="180" height="13" rx="2" fill="#F8EED8"/><rect x="60" y="64" width="180" height="28" rx="2" fill="#C87820"/><g clip-path="url(#jc3)"><line x1="65" y1="57" x2="70" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="80" y1="57" x2="85" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="95" y1="57" x2="100" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="110" y1="57" x2="115" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="125" y1="57" x2="130" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="140" y1="57" x2="145" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="155" y1="57" x2="160" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="170" y1="57" x2="175" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="185" y1="57" x2="190" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="200" y1="57" x2="205" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="215" y1="57" x2="220" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="228" y1="57" x2="233" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="78" cy="74" rx="5" ry="3" fill="#8B4A10" transform="rotate(-15,78,74)"/><ellipse cx="120" cy="78" rx="5" ry="3" fill="#7A3808" transform="rotate(20,120,78)"/><ellipse cx="162" cy="73" rx="5" ry="3" fill="#8B4A10" transform="rotate(-8,162,73)"/><ellipse cx="204" cy="78" rx="5" ry="3" fill="#7A3808" transform="rotate(12,204,78)"/><ellipse cx="98" cy="86" rx="3" ry="2" fill="#3A1808" transform="rotate(8,98,86)"/><ellipse cx="142" cy="89" rx="3" ry="2" fill="#2A1005" transform="rotate(-5,142,89)"/><ellipse cx="186" cy="86" rx="3" ry="2" fill="#3A1808" transform="rotate(9,186,86)"/><rect x="58" y="62" width="184" height="130" rx="6" fill="none" stroke="#A06010" stroke-width="1" opacity="0.4"/><rect x="58" y="49" width="184" height="15" rx="6" fill="#F8EED8"/><ellipse cx="85" cy="45" rx="14" ry="10" fill="#F8EED8"/><ellipse cx="128" cy="40" rx="18" ry="12" fill="#F8EED8"/><ellipse cx="170" cy="42" rx="17" ry="11" fill="#F8EED8"/><ellipse cx="210" cy="46" rx="12" ry="9" fill="#F8EED8"/><path d="M94 30 Q102 18 112 24 Q106 31 96 30Z" fill="#E86820"/><rect x="102" y="14" width="2" height="10" fill="#6B9E6B" transform="rotate(6,103,19)"/><ellipse cx="136" cy="27" rx="8" ry="5" fill="#8B4A10" transform="rotate(-10,136,27)"/><ellipse cx="136" cy="27" rx="5" ry="3" fill="#A86020" transform="rotate(-10,136,27)"/><path d="M154 30 Q162 18 172 24 Q166 31 156 30Z" fill="#D86018"/><rect x="163" y="14" width="2" height="10" fill="#6B9E6B"/><ellipse cx="194" cy="28" rx="8" ry="5" fill="#7A3808" transform="rotate(12,194,28)"/><ellipse cx="194" cy="28" rx="5" ry="3" fill="#9A5018" transform="rotate(12,194,28)"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Trailblazer"</p>
+            <p class="mini-name">Jamie</p>
+            <p class="mini-desc">Carrot cake · Brown butter cream cheese buttercream</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('tierra')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="230" fill="#F7E0E6"/><ellipse cx="150" cy="214" rx="92" ry="7" fill="#C02050" opacity="0.3"/><rect x="60" y="184" width="180" height="20" rx="2" fill="#F08090"/><rect x="60" y="171" width="180" height="13" rx="2" fill="#C02848"/><rect x="60" y="158" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="145" width="180" height="13" rx="2" fill="#D4A858"/><circle cx="80" cy="151" r="2" fill="#B88A38" opacity="0.6"/><circle cx="108" cy="149" r="2" fill="#B88A38" opacity="0.6"/><circle cx="136" cy="152" r="2" fill="#B88A38" opacity="0.6"/><circle cx="164" cy="149" r="2" fill="#B88A38" opacity="0.6"/><circle cx="192" cy="151" r="2" fill="#B88A38" opacity="0.6"/><circle cx="218" cy="149" r="2" fill="#B88A38" opacity="0.6"/><rect x="60" y="115" width="180" height="20" rx="2" fill="#F08090"/><rect x="60" y="102" width="180" height="13" rx="2" fill="#C02848"/><rect x="60" y="89" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="76" width="180" height="13" rx="2" fill="#D4A858"/><circle cx="78" cy="82" r="2" fill="#B88A38" opacity="0.6"/><circle cx="106" cy="80" r="2" fill="#B88A38" opacity="0.6"/><circle cx="134" cy="83" r="2" fill="#B88A38" opacity="0.6"/><circle cx="162" cy="80" r="2" fill="#B88A38" opacity="0.6"/><circle cx="190" cy="82" r="2" fill="#B88A38" opacity="0.6"/><circle cx="216" cy="80" r="2" fill="#B88A38" opacity="0.6"/><rect x="60" y="56" width="180" height="20" rx="2" fill="#F08090"/><rect x="58" y="54" width="184" height="152" rx="6" fill="none" stroke="#E06070" stroke-width="1" opacity="0.4"/><rect x="58" y="41" width="184" height="16" rx="6" fill="#F8F4EE"/><ellipse cx="85" cy="36" rx="14" ry="11" fill="#F4A0B8"/><ellipse cx="128" cy="31" rx="18" ry="13" fill="#F4A0B8"/><ellipse cx="170" cy="33" rx="17" ry="12" fill="#F4A0B8"/><ellipse cx="210" cy="37" rx="12" ry="9" fill="#F4A0B8"/><ellipse cx="112" cy="20" rx="7" ry="9" fill="#C02040"/><rect x="111" y="11" width="2" height="7" fill="#5A8A5A"/><ellipse cx="148" cy="16" rx="7" ry="9" fill="#D03050"/><rect x="147" y="7" width="2" height="7" fill="#5A8A5A"/><ellipse cx="184" cy="19" rx="7" ry="9" fill="#C02040"/><rect x="183" y="10" width="2" height="7" fill="#5A8A5A"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Powerhouse"</p>
+            <p class="mini-name">Tierra</p>
+            <p class="mini-desc">Strawberry cake · Cheesecake filling · Graham cracker crumble · Strawberry compote · Dual buttercream</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('kevi')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F0E8D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#B57030" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#C87828"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#B56020"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#C87828"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#B56020"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#C87828"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#A05818" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#E8C888"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#EDD098"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#EDD098"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#EDD098"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#EDD098"/><rect x="96" y="22" width="22" height="16" rx="4" fill="#C87020"/><line x1="96" y1="28" x2="118" y2="28" stroke="#A85810" stroke-width="1"/><line x1="96" y1="32" x2="118" y2="32" stroke="#A85810" stroke-width="1"/><rect x="130" y="18" width="24" height="17" rx="4" fill="#B86818"/><line x1="130" y1="24" x2="154" y2="24" stroke="#A05010" stroke-width="1"/><line x1="130" y1="29" x2="154" y2="29" stroke="#A05010" stroke-width="1"/><rect x="164" y="21" width="22" height="16" rx="4" fill="#C87020"/><line x1="164" y1="27" x2="186" y2="27" stroke="#A85810" stroke-width="1"/><line x1="164" y1="31" x2="186" y2="31" stroke="#A85810" stroke-width="1"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Prayerful Heart"</p>
+            <p class="mini-name">Kevi</p>
+            <p class="mini-desc">Brown sugar cake · Biscoff cookie butter filling · Biscoff buttercream · Biscoff cookie crumbs</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="jumpTo('tai')">
+          <div class="mini-img" style="background:none;padding:0;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#E8E0D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#A89070" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#B07840"/><rect x="60" y="159" width="180" height="13" rx="2" fill="#F5F0E8"/><rect x="60" y="145" width="180" height="14" rx="2" fill="#D4B878"/><circle cx="82" cy="152" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="108" cy="149" r="3" fill="#BCA050" opacity="0.7"/><circle cx="136" cy="153" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="162" cy="149" r="3" fill="#BCA050" opacity="0.7"/><circle cx="188" cy="152" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="214" cy="149" r="3" fill="#BCA050" opacity="0.7"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#B07840"/><rect x="60" y="106" width="180" height="13" rx="2" fill="#F5F0E8"/><rect x="60" y="92" width="180" height="14" rx="2" fill="#D4B878"/><circle cx="78" cy="99" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="104" cy="96" r="3" fill="#BCA050" opacity="0.7"/><circle cx="132" cy="100" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="158" cy="96" r="3" fill="#BCA050" opacity="0.7"/><circle cx="184" cy="99" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="210" cy="96" r="3" fill="#BCA050" opacity="0.7"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#B07840"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#907030" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#F5F0E8"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#F5F0E8"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#F5F0E8"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#F5F0E8"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#F5F0E8"/><path d="M100 34 Q110 20 124 28 Q117 36 102 35Z" fill="#C8C850"/><rect x="112" y="16" width="2" height="11" fill="#7A9A58" transform="rotate(8,113,21)"/><path d="M136 30 Q148 15 162 24 Q154 33 138 32Z" fill="#B8B840"/><rect x="149" y="11" width="2" height="12" fill="#7A9A58"/><path d="M170 33 Q180 20 192 28 Q185 36 172 35Z" fill="#C8C850"/><rect x="181" y="17" width="2" height="11" fill="#7A9A58" transform="rotate(-6,182,22)"/></svg></div>
+          <div class="mini-body">
+            <p class="mini-title">"The Prophetess"</p>
+            <p class="mini-name">Tai</p>
+            <p class="mini-desc">Chai-spiced cake · Pear filling · Cream cheese buttercream</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cake-panel" id="panel-alina">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F0EDF7"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#8060B0" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#F5EDDC"/><rect x="60" y="159" width="180" height="13" rx="2" fill="#FFFFFF"/><rect x="60" y="145" width="180" height="14" rx="2" fill="#6A2880"/><circle cx="80" cy="152" r="2.5" fill="#3A1858" opacity="0.7"/><circle cx="104" cy="149" r="2.5" fill="#C02050" opacity="0.7"/><circle cx="130" cy="153" r="2.5" fill="#1A0838" opacity="0.7"/><circle cx="156" cy="149" r="2.5" fill="#9B1B50" opacity="0.7"/><circle cx="182" cy="152" r="2.5" fill="#3A1858" opacity="0.7"/><circle cx="208" cy="149" r="2.5" fill="#C02050" opacity="0.7"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#F5EDDC"/><rect x="60" y="106" width="180" height="13" rx="2" fill="#FFFFFF"/><rect x="60" y="92" width="180" height="14" rx="2" fill="#6A2880"/><circle cx="88" cy="99" r="2.5" fill="#C02050" opacity="0.7"/><circle cx="114" cy="96" r="2.5" fill="#3A1858" opacity="0.7"/><circle cx="140" cy="100" r="2.5" fill="#9B1B50" opacity="0.7"/><circle cx="166" cy="96" r="2.5" fill="#1A0838" opacity="0.7"/><circle cx="192" cy="99" r="2.5" fill="#C02050" opacity="0.7"/><circle cx="216" cy="96" r="2.5" fill="#3A1858" opacity="0.7"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#F5EDDC"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#9070C0" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#FFFFFF"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#FFFFFF"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#FFFFFF"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#FFFFFF"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#FFFFFF"/><circle cx="106" cy="30" r="6" fill="#3A2868"/><circle cx="122" cy="26" r="6" fill="#C02050"/><circle cx="140" cy="28" r="6" fill="#1A0838"/><circle cx="158" cy="25" r="6" fill="#C82858"/><circle cx="176" cy="27" r="6" fill="#3A2868"/><path d="M190 24 Q198 16 206 22 Q200 28 190 24Z" fill="#6BAA6B"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Alina</h3>
+          <p class="cake-tag">"The Visionary"</p>
+          <p class="cake-ingredients">Vanilla cake, triple berry compote, chantilly cream, fresh berries.</p>
+          <p class="cake-tagline">Bold yet refined — timeless elegance with a vibrant burst of flavor.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-phoenix">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#FDF3E7"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#E8D0A8" opacity="0.4"/><rect x="60" y="172" width="180" height="20" rx="2" fill="#FFF0D0"/><circle cx="78" cy="180" r="2" fill="#E87878"/><circle cx="104" cy="177" r="1.5" fill="#78A8E8"/><circle cx="132" cy="181" r="2" fill="#E8C848"/><circle cx="160" cy="177" r="1.5" fill="#98D878"/><circle cx="188" cy="180" r="2" fill="#C878E8"/><circle cx="214" cy="177" r="1.5" fill="#E8A848"/><rect x="60" y="160" width="180" height="12" rx="2" fill="#FFFFFF"/><rect x="60" y="147" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="119" width="180" height="28" rx="2" fill="#FFF0D0"/><circle cx="82" cy="130" r="2" fill="#78C8E8"/><circle cx="112" cy="126" r="1.5" fill="#E87898"/><circle cx="145" cy="133" r="2" fill="#E8D048"/><circle cx="178" cy="128" r="1.5" fill="#88E878"/><circle cx="205" cy="132" r="2" fill="#E878C8"/><rect x="60" y="107" width="180" height="12" rx="2" fill="#FFFFFF"/><rect x="60" y="94" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="66" width="180" height="28" rx="2" fill="#FFF0D0"/><circle cx="88" cy="77" r="2" fill="#E87848"/><circle cx="118" cy="74" r="1.5" fill="#78B8E8"/><circle cx="152" cy="79" r="2" fill="#D848C8"/><circle cx="185" cy="75" r="1.5" fill="#98D858"/><circle cx="215" cy="78" r="2" fill="#E8C838"/><rect x="58" y="64" width="184" height="126" rx="6" fill="none" stroke="#E8C880" stroke-width="1" opacity="0.4"/><rect x="58" y="51" width="184" height="16" rx="6" fill="#FFF8E8"/><ellipse cx="88" cy="47" rx="15" ry="10" fill="#FFF8E8"/><ellipse cx="130" cy="42" rx="19" ry="13" fill="#FFF8E8"/><ellipse cx="172" cy="44" rx="18" ry="12" fill="#FFF8E8"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#FFF8E8"/><circle cx="108" cy="34" r="2" fill="#E87878"/><circle cx="130" cy="30" r="2" fill="#78A8E8"/><circle cx="152" cy="28" r="2.5" fill="#E8C848"/><circle cx="174" cy="31" r="2" fill="#98D878"/><circle cx="194" cy="34" r="2" fill="#C878E8"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Phoenix</h3>
+          <p class="cake-tag">"The Joyful One"</p>
+          <p class="cake-ingredients">Funfetti vanilla cake, cheesecake filling.</p>
+          <p class="cake-tagline">Playful, musical, and bursting with happiness.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-shiloh">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#FDFBE8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#D8D070" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#F5E870"/><rect x="60" y="159" width="180" height="13" rx="2" fill="#FEFCE0"/><rect x="60" y="145" width="180" height="14" rx="2" fill="#E8B820"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#F5E870"/><rect x="60" y="106" width="180" height="13" rx="2" fill="#FEFCE0"/><rect x="60" y="92" width="180" height="14" rx="2" fill="#E8B820"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#F5E870"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#D8C840" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#FEFCE0"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#FEFCE0"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#FEFCE0"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#FEFCE0"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#FEFCE0"/><ellipse cx="108" cy="30" rx="11" ry="8" fill="#F0D830" opacity="0.95"/><ellipse cx="108" cy="30" rx="6" ry="4" fill="#F8F090" opacity="0.8"/><line x1="108" y1="22" x2="108" y2="38" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="100" y1="26" x2="116" y2="34" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="116" y1="26" x2="100" y2="34" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><ellipse cx="150" cy="26" rx="12" ry="8" fill="#F0D830" opacity="0.95"/><ellipse cx="150" cy="26" rx="7" ry="5" fill="#F8F090" opacity="0.8"/><line x1="150" y1="18" x2="150" y2="34" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="142" y1="21" x2="158" y2="31" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><line x1="158" y1="21" x2="142" y2="31" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/><ellipse cx="190" cy="29" rx="11" ry="8" fill="#F0D830" opacity="0.95"/><ellipse cx="190" cy="29" rx="6" ry="4" fill="#F8F090" opacity="0.8"/><line x1="190" y1="21" x2="190" y2="37" stroke="#D8B818" stroke-width="0.75" opacity="0.6"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Shiloh</h3>
+          <p class="cake-tag">"The Zesty One"</p>
+          <p class="cake-ingredients">Lemon cake, lemon curd, lemon buttercream.</p>
+          <p class="cake-tagline">Bright, tangy, and full of personality.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-nyla">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#EEE0F0"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#5A2060" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#2A1520"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#100808"/><rect x="60" y="144" width="180" height="14" rx="2" fill="#A02858"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#2A1520"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#100808"/><rect x="60" y="91" width="180" height="14" rx="2" fill="#A02858"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#2A1520"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#6A2050" stroke-width="1" opacity="0.5"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#B85880"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#C06888"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#C06888"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#C06888"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#C06888"/><circle cx="110" cy="30" r="7" fill="#901838"/><circle cx="106" cy="30" r="3" fill="#700818" opacity="0.6"/><circle cx="114" cy="28" r="3" fill="#700818" opacity="0.6"/><circle cx="110" cy="34" r="3" fill="#700818" opacity="0.6"/><circle cx="146" cy="26" r="7" fill="#A02040"/><circle cx="142" cy="26" r="3" fill="#800820" opacity="0.6"/><circle cx="150" cy="24" r="3" fill="#800820" opacity="0.6"/><circle cx="146" cy="30" r="3" fill="#800820" opacity="0.6"/><circle cx="182" cy="28" r="7" fill="#901838"/><circle cx="178" cy="28" r="3" fill="#700818" opacity="0.6"/><circle cx="186" cy="26" r="3" fill="#700818" opacity="0.6"/><circle cx="182" cy="32" r="3" fill="#700818" opacity="0.6"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Nyla</h3>
+          <p class="cake-tag">"The Bold Beauty"</p>
+          <p class="cake-ingredients">Black velvet cake, ganache filling, raspberry Swiss meringue buttercream.</p>
+          <p class="cake-tagline">Rich, elegant, and strikingly radiant.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-qwantese">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#EDE0D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#8B5A20" opacity="0.3"/><rect x="60" y="172" width="180" height="22" rx="2" fill="#2A1008"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#120808"/><rect x="60" y="130" width="180" height="28" rx="2" fill="#C89040"/><rect x="72" y="136" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="73" y="137" width="8" height="6" rx="1" fill="#D4A050"/><rect x="98" y="140" width="11" height="9" rx="2" fill="#7A3808"/><rect x="99" y="141" width="9" height="7" rx="1" fill="#C89030"/><rect x="124" y="134" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="125" y="135" width="8" height="6" rx="1" fill="#D4A050"/><rect x="150" y="139" width="12" height="9" rx="2" fill="#7A3808"/><rect x="151" y="140" width="10" height="7" rx="1" fill="#C89030"/><rect x="176" y="133" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="177" y="134" width="8" height="6" rx="1" fill="#D4A050"/><rect x="202" y="139" width="11" height="9" rx="2" fill="#7A3808"/><rect x="203" y="140" width="9" height="7" rx="1" fill="#C89030"/><rect x="60" y="116" width="180" height="14" rx="2" fill="#120808"/><rect x="60" y="82" width="180" height="28" rx="2" fill="#C89040"/><rect x="72" y="88" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="73" y="89" width="8" height="6" rx="1" fill="#D4A050"/><rect x="98" y="92" width="11" height="9" rx="2" fill="#7A3808"/><rect x="99" y="93" width="9" height="7" rx="1" fill="#C89030"/><rect x="124" y="86" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="125" y="87" width="8" height="6" rx="1" fill="#D4A050"/><rect x="150" y="91" width="12" height="9" rx="2" fill="#7A3808"/><rect x="151" y="92" width="10" height="7" rx="1" fill="#C89030"/><rect x="176" y="85" width="10" height="8" rx="2" fill="#8B4A10"/><rect x="177" y="86" width="8" height="6" rx="1" fill="#D4A050"/><rect x="60" y="68" width="180" height="14" rx="2" fill="#120808"/><rect x="60" y="48" width="180" height="20" rx="2" fill="#2A1008"/><rect x="58" y="46" width="184" height="148" rx="6" fill="none" stroke="#6A3810" stroke-width="1" opacity="0.4"/><rect x="58" y="34" width="184" height="16" rx="6" fill="#D4A050"/><ellipse cx="88" cy="30" rx="14" ry="10" fill="#DDB060"/><ellipse cx="130" cy="25" rx="18" ry="12" fill="#DDB060"/><ellipse cx="172" cy="27" rx="17" ry="11" fill="#DDB060"/><ellipse cx="210" cy="31" rx="13" ry="9" fill="#DDB060"/><rect x="104" y="10" width="18" height="14" rx="3" fill="#C07018"/><rect x="106" y="12" width="14" height="10" rx="2" fill="#D4A050"/><rect x="136" y="6" width="20" height="16" rx="3" fill="#B86010"/><rect x="138" y="8" width="16" height="12" rx="2" fill="#C89038"/><rect x="168" y="9" width="18" height="14" rx="3" fill="#C07018"/><rect x="170" y="11" width="14" height="10" rx="2" fill="#D4A050"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Qwantese</h3>
+          <p class="cake-tag">"The Catalyst"</p>
+          <p class="cake-ingredients">Chocolate cake, ganache, peanut butter mousse, PB cup pieces.</p>
+          <p class="cake-tagline">Playful, magnetic, and full of energy and purpose.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-kiana">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#EDE8D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#C8A850" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#2A1008"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#F0C840"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#2A1008"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#F0C840"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#2A1008"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#907030" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#F8F0E0"/><ellipse cx="88" cy="47" rx="15" ry="10" fill="#F8F0E0"/><ellipse cx="130" cy="42" rx="18" ry="12" fill="#F8F0E0"/><ellipse cx="172" cy="44" rx="17" ry="11" fill="#F8F0E0"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#F8F0E0"/><path d="M100 30 Q110 18 124 24 Q118 30 102 30Z" fill="#F0D020"/><path d="M134 26 Q146 13 160 20 Q153 26 136 26Z" fill="#E8C818"/><path d="M166 29 Q177 18 190 24 Q183 29 168 29Z" fill="#F0D020"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Kiana</h3>
+          <p class="cake-tag">"The Rare Gem"</p>
+          <p class="cake-ingredients">Chocolate cake, banana filling, cream cheese buttercream layer, fresh banana slices.</p>
+          <p class="cake-tagline">Unique, layered, and one-of-a-kind.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-danielle">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F5EBD8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#C8900A" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#C87820"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#E8B060"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#C87820"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#E8B060"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#C87820"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#A06010" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#F8EED8"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#F8EED8"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#F8EED8"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#F8EED8"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#F8EED8"/><path d="M96 32 Q102 24 110 28 Q105 34 97 33Z" fill="#D84020"/><rect x="103" y="22" width="2" height="8" fill="#6B9E6B" transform="rotate(-10,104,26)"/><path d="M128 30 Q135 22 144 27 Q138 33 129 32Z" fill="#C83820"/><rect x="136" y="20" width="2" height="8" fill="#6B9E6B"/><path d="M160 32 Q167 23 176 28 Q170 34 161 33Z" fill="#D84020"/><rect x="168" y="21" width="2" height="8" fill="#6B9E6B" transform="rotate(8,169,25)"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Danielle</h3>
+          <p class="cake-tag">"The Comforter"</p>
+          <p class="cake-ingredients">Apple spice cake studded with tender apples, layered with brown butter cream cheese buttercream, and finished with a light drizzle of salted caramel.</p>
+          <p class="cake-tagline">Warm, grounded, and beautifully nurturing — a slice that feels like a cozy hug.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-bria">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F7E0E6"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#C02040" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#C02040"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#F0F0F0"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#C02040"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#F0F0F0"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#C02040"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#901030" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#FDF8F8"/><ellipse cx="88" cy="47" rx="15" ry="11" fill="#FDF8F8"/><ellipse cx="130" cy="42" rx="20" ry="14" fill="#FDF8F8"/><ellipse cx="172" cy="44" rx="19" ry="13" fill="#FDF8F8"/><ellipse cx="210" cy="48" rx="14" ry="10" fill="#FDF8F8"/><path d="M98 36 Q108 24 120 30 Q113 37 100 36Z" fill="#FDF8F8"/><path d="M132 32 Q144 19 158 26 Q150 33 134 33Z" fill="#FDF8F8"/><path d="M168 35 Q179 24 190 30 Q183 36 170 35Z" fill="#FDF8F8"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Bria</h3>
+          <p class="cake-tag">"The Gentle Heart"</p>
+          <p class="cake-ingredients">Red velvet cake, whipped cream cheese buttercream.</p>
+          <p class="cake-tagline">Soft, sweet, and absolutely timeless.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-jamie">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="210" fill="#EDE5D8"/><ellipse cx="150" cy="194" rx="92" ry="7" fill="#C87820" opacity="0.3"/><defs><clipPath id="jc1"><rect x="60" y="162" width="180" height="28"/></clipPath><clipPath id="jc2"><rect x="60" y="108" width="180" height="28"/></clipPath><clipPath id="jc3"><rect x="60" y="64" width="180" height="28"/></clipPath></defs><rect x="60" y="162" width="180" height="28" rx="2" fill="#C87820"/><g clip-path="url(#jc1)"><line x1="65" y1="155" x2="70" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="80" y1="155" x2="85" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="95" y1="155" x2="100" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="110" y1="155" x2="115" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="125" y1="155" x2="130" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="140" y1="155" x2="145" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="155" y1="155" x2="160" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="170" y1="155" x2="175" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="185" y1="155" x2="190" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="200" y1="155" x2="205" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="215" y1="155" x2="220" y2="200" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="228" y1="155" x2="233" y2="200" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="78" cy="172" rx="5" ry="3" fill="#8B4A10" transform="rotate(-20,78,172)"/><ellipse cx="118" cy="176" rx="5" ry="3" fill="#7A3808" transform="rotate(15,118,176)"/><ellipse cx="160" cy="171" rx="5" ry="3" fill="#8B4A10" transform="rotate(-10,160,171)"/><ellipse cx="202" cy="176" rx="5" ry="3" fill="#7A3808" transform="rotate(18,202,176)"/><ellipse cx="96" cy="184" rx="3" ry="2" fill="#3A1808" transform="rotate(5,96,184)"/><ellipse cx="140" cy="187" rx="3" ry="2" fill="#2A1005" transform="rotate(-8,140,187)"/><ellipse cx="184" cy="184" rx="3" ry="2" fill="#3A1808" transform="rotate(10,184,184)"/><rect x="60" y="149" width="180" height="13" rx="2" fill="#F8EED8"/><rect x="60" y="108" width="180" height="28" rx="2" fill="#C87820"/><g clip-path="url(#jc2)"><line x1="65" y1="101" x2="70" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="80" y1="101" x2="85" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="95" y1="101" x2="100" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="110" y1="101" x2="115" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="125" y1="101" x2="130" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="140" y1="101" x2="145" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="155" y1="101" x2="160" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="170" y1="101" x2="175" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="185" y1="101" x2="190" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="200" y1="101" x2="205" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="215" y1="101" x2="220" y2="146" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="228" y1="101" x2="233" y2="146" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="82" cy="118" rx="5" ry="3" fill="#8B4A10" transform="rotate(18,82,118)"/><ellipse cx="124" cy="122" rx="5" ry="3" fill="#7A3808" transform="rotate(-12,124,122)"/><ellipse cx="166" cy="117" rx="5" ry="3" fill="#8B4A10" transform="rotate(8,166,117)"/><ellipse cx="208" cy="122" rx="5" ry="3" fill="#7A3808" transform="rotate(-18,208,122)"/><ellipse cx="102" cy="130" rx="3" ry="2" fill="#3A1808" transform="rotate(-6,102,130)"/><ellipse cx="146" cy="133" rx="3" ry="2" fill="#2A1005" transform="rotate(10,146,133)"/><ellipse cx="190" cy="130" rx="3" ry="2" fill="#3A1808" transform="rotate(-4,190,130)"/><rect x="60" y="95" width="180" height="13" rx="2" fill="#F8EED8"/><rect x="60" y="64" width="180" height="28" rx="2" fill="#C87820"/><g clip-path="url(#jc3)"><line x1="65" y1="57" x2="70" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="80" y1="57" x2="85" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="95" y1="57" x2="100" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="110" y1="57" x2="115" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="125" y1="57" x2="130" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="140" y1="57" x2="145" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="155" y1="57" x2="160" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="170" y1="57" x2="175" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="185" y1="57" x2="190" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="200" y1="57" x2="205" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/><line x1="215" y1="57" x2="220" y2="102" stroke="#E86820" stroke-width="2" stroke-linecap="round" opacity="0.65"/><line x1="228" y1="57" x2="233" y2="102" stroke="#D86018" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/></g><ellipse cx="78" cy="74" rx="5" ry="3" fill="#8B4A10" transform="rotate(-15,78,74)"/><ellipse cx="120" cy="78" rx="5" ry="3" fill="#7A3808" transform="rotate(20,120,78)"/><ellipse cx="162" cy="73" rx="5" ry="3" fill="#8B4A10" transform="rotate(-8,162,73)"/><ellipse cx="204" cy="78" rx="5" ry="3" fill="#7A3808" transform="rotate(12,204,78)"/><ellipse cx="98" cy="86" rx="3" ry="2" fill="#3A1808" transform="rotate(8,98,86)"/><ellipse cx="142" cy="89" rx="3" ry="2" fill="#2A1005" transform="rotate(-5,142,89)"/><ellipse cx="186" cy="86" rx="3" ry="2" fill="#3A1808" transform="rotate(9,186,86)"/><rect x="58" y="62" width="184" height="130" rx="6" fill="none" stroke="#A06010" stroke-width="1" opacity="0.4"/><rect x="58" y="49" width="184" height="15" rx="6" fill="#F8EED8"/><ellipse cx="85" cy="45" rx="14" ry="10" fill="#F8EED8"/><ellipse cx="128" cy="40" rx="18" ry="12" fill="#F8EED8"/><ellipse cx="170" cy="42" rx="17" ry="11" fill="#F8EED8"/><ellipse cx="210" cy="46" rx="12" ry="9" fill="#F8EED8"/><path d="M94 30 Q102 18 112 24 Q106 31 96 30Z" fill="#E86820"/><rect x="102" y="14" width="2" height="10" fill="#6B9E6B" transform="rotate(6,103,19)"/><ellipse cx="136" cy="27" rx="8" ry="5" fill="#8B4A10" transform="rotate(-10,136,27)"/><ellipse cx="136" cy="27" rx="5" ry="3" fill="#A86020" transform="rotate(-10,136,27)"/><path d="M154 30 Q162 18 172 24 Q166 31 156 30Z" fill="#D86018"/><rect x="163" y="14" width="2" height="10" fill="#6B9E6B"/><ellipse cx="194" cy="28" rx="8" ry="5" fill="#7A3808" transform="rotate(12,194,28)"/><ellipse cx="194" cy="28" rx="5" ry="3" fill="#9A5018" transform="rotate(12,194,28)"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Jamie</h3>
+          <p class="cake-tag">"The Trailblazer"</p>
+          <p class="cake-ingredients">Carrot cake, brown butter cream cheese buttercream.</p>
+          <p class="cake-tagline">Spiced, bold, and full of wisdom.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-tierra">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="230" fill="#F7E0E6"/><ellipse cx="150" cy="214" rx="92" ry="7" fill="#C02050" opacity="0.3"/><rect x="60" y="184" width="180" height="20" rx="2" fill="#F08090"/><rect x="60" y="171" width="180" height="13" rx="2" fill="#C02848"/><rect x="60" y="158" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="145" width="180" height="13" rx="2" fill="#D4A858"/><circle cx="80" cy="151" r="2" fill="#B88A38" opacity="0.6"/><circle cx="108" cy="149" r="2" fill="#B88A38" opacity="0.6"/><circle cx="136" cy="152" r="2" fill="#B88A38" opacity="0.6"/><circle cx="164" cy="149" r="2" fill="#B88A38" opacity="0.6"/><circle cx="192" cy="151" r="2" fill="#B88A38" opacity="0.6"/><circle cx="218" cy="149" r="2" fill="#B88A38" opacity="0.6"/><rect x="60" y="115" width="180" height="20" rx="2" fill="#F08090"/><rect x="60" y="102" width="180" height="13" rx="2" fill="#C02848"/><rect x="60" y="89" width="180" height="13" rx="2" fill="#EEE4CC"/><rect x="60" y="76" width="180" height="13" rx="2" fill="#D4A858"/><circle cx="78" cy="82" r="2" fill="#B88A38" opacity="0.6"/><circle cx="106" cy="80" r="2" fill="#B88A38" opacity="0.6"/><circle cx="134" cy="83" r="2" fill="#B88A38" opacity="0.6"/><circle cx="162" cy="80" r="2" fill="#B88A38" opacity="0.6"/><circle cx="190" cy="82" r="2" fill="#B88A38" opacity="0.6"/><circle cx="216" cy="80" r="2" fill="#B88A38" opacity="0.6"/><rect x="60" y="56" width="180" height="20" rx="2" fill="#F08090"/><rect x="58" y="54" width="184" height="152" rx="6" fill="none" stroke="#E06070" stroke-width="1" opacity="0.4"/><rect x="58" y="41" width="184" height="16" rx="6" fill="#F8F4EE"/><ellipse cx="85" cy="36" rx="14" ry="11" fill="#F4A0B8"/><ellipse cx="128" cy="31" rx="18" ry="13" fill="#F4A0B8"/><ellipse cx="170" cy="33" rx="17" ry="12" fill="#F4A0B8"/><ellipse cx="210" cy="37" rx="12" ry="9" fill="#F4A0B8"/><ellipse cx="112" cy="20" rx="7" ry="9" fill="#C02040"/><rect x="111" y="11" width="2" height="7" fill="#5A8A5A"/><ellipse cx="148" cy="16" rx="7" ry="9" fill="#D03050"/><rect x="147" y="7" width="2" height="7" fill="#5A8A5A"/><ellipse cx="184" cy="19" rx="7" ry="9" fill="#C02040"/><rect x="183" y="10" width="2" height="7" fill="#5A8A5A"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Tierra</h3>
+          <p class="cake-tag">"The Powerhouse"</p>
+          <p class="cake-ingredients">Strawberry cake, cheesecake filling, graham cracker crumble, strawberry compote, cream cheese buttercream, strawberry Swiss meringue buttercream.</p>
+          <p class="cake-tagline">Bold, powerhouse, and deeply rooted.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-kevi">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#F0E8D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#B57030" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#C87828"/><rect x="60" y="158" width="180" height="14" rx="2" fill="#B56020"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#C87828"/><rect x="60" y="105" width="180" height="14" rx="2" fill="#B56020"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#C87828"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#A05818" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#E8C888"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#EDD098"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#EDD098"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#EDD098"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#EDD098"/><rect x="96" y="22" width="22" height="16" rx="4" fill="#C87020"/><line x1="96" y1="28" x2="118" y2="28" stroke="#A85810" stroke-width="1"/><line x1="96" y1="32" x2="118" y2="32" stroke="#A85810" stroke-width="1"/><rect x="130" y="18" width="24" height="17" rx="4" fill="#B86818"/><line x1="130" y1="24" x2="154" y2="24" stroke="#A05010" stroke-width="1"/><line x1="130" y1="29" x2="154" y2="29" stroke="#A05010" stroke-width="1"/><rect x="164" y="21" width="22" height="16" rx="4" fill="#C87020"/><line x1="164" y1="27" x2="186" y2="27" stroke="#A85810" stroke-width="1"/><line x1="164" y1="31" x2="186" y2="31" stroke="#A85810" stroke-width="1"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Kevi</h3>
+          <p class="cake-tag">"The Prayerful Heart"</p>
+          <p class="cake-ingredients">Brown sugar cake, Biscoff cookie butter filling, Biscoff buttercream, and layers of Biscoff cookie crumbs.</p>
+          <p class="cake-tagline">Grounded, inspiring, and nurturing — a slice of sweetness that lifts the spirit.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+    <div class="cake-panel" id="panel-tai">
+      <div class="cake-detail">
+        <div class="cake-detail-img" style="background:none;padding:0.5rem;"><svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="220" fill="#E8E0D8"/><ellipse cx="150" cy="203" rx="92" ry="7" fill="#A89070" opacity="0.3"/><rect x="60" y="172" width="180" height="26" rx="2" fill="#B07840"/><rect x="60" y="159" width="180" height="13" rx="2" fill="#F5F0E8"/><rect x="60" y="145" width="180" height="14" rx="2" fill="#D4B878"/><circle cx="82" cy="152" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="108" cy="149" r="3" fill="#BCA050" opacity="0.7"/><circle cx="136" cy="153" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="162" cy="149" r="3" fill="#BCA050" opacity="0.7"/><circle cx="188" cy="152" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="214" cy="149" r="3" fill="#BCA050" opacity="0.7"/><rect x="60" y="119" width="180" height="26" rx="2" fill="#B07840"/><rect x="60" y="106" width="180" height="13" rx="2" fill="#F5F0E8"/><rect x="60" y="92" width="180" height="14" rx="2" fill="#D4B878"/><circle cx="78" cy="99" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="104" cy="96" r="3" fill="#BCA050" opacity="0.7"/><circle cx="132" cy="100" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="158" cy="96" r="3" fill="#BCA050" opacity="0.7"/><circle cx="184" cy="99" r="2.5" fill="#C4A858" opacity="0.7"/><circle cx="210" cy="96" r="3" fill="#BCA050" opacity="0.7"/><rect x="60" y="66" width="180" height="26" rx="2" fill="#B07840"/><rect x="58" y="64" width="184" height="116" rx="6" fill="none" stroke="#907030" stroke-width="1" opacity="0.4"/><rect x="58" y="52" width="184" height="16" rx="6" fill="#F5F0E8"/><ellipse cx="85" cy="47" rx="15" ry="11" fill="#F5F0E8"/><ellipse cx="128" cy="42" rx="19" ry="13" fill="#F5F0E8"/><ellipse cx="170" cy="44" rx="18" ry="12" fill="#F5F0E8"/><ellipse cx="210" cy="48" rx="13" ry="9" fill="#F5F0E8"/><path d="M100 34 Q110 20 124 28 Q117 36 102 35Z" fill="#C8C850"/><rect x="112" y="16" width="2" height="11" fill="#7A9A58" transform="rotate(8,113,21)"/><path d="M136 30 Q148 15 162 24 Q154 33 138 32Z" fill="#B8B840"/><rect x="149" y="11" width="2" height="12" fill="#7A9A58"/><path d="M170 33 Q180 20 192 28 Q185 36 172 35Z" fill="#C8C850"/><rect x="181" y="17" width="2" height="11" fill="#7A9A58" transform="rotate(-6,182,22)"/></svg></div>
+        <div class="cake-detail-body">
+          <h3>Tai</h3>
+          <p class="cake-tag">"The Prophetess"</p>
+          <p class="cake-ingredients">Chai-spiced cake, pear filling, cream cheese buttercream.</p>
+          <p class="cake-tagline">Bold, layered, and full of fire — a warm, complex cake that speaks with vision and depth.</p>
+          <button class="btn-dark" onclick="window.location='form.html'">Order this cake</button>
+        </div>
+      </div>
+    </div>
+
+  <div class="cta-card">
+    <p class="eyebrow" style="color:var(--blush);opacity:0.7;">Ready to order?</p>
+    <h2>Let's build something<br><em>unforgettable.</em></h2>
+    <p class="cta-sub">Fill out the inquiry form and we'll get back to you within 24–48 hours with a formal quote.</p>
+    <p class="cta-warn">Slots are limited — inquire early to secure your date.</p>
+    <button class="btn-gold" onclick="window.location='form.html'">Submit a custom order inquiry →</button>
+    <p class="cta-note">Your slot is not confirmed until we respond and a deposit is received.</p>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Sweetery<span> 27</span></div>
+      <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
+    </div>
+  </footer>
+
+<script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+  function showCake(e,id){
+    document.querySelectorAll('.cake-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    e.target.classList.add('active');
+  }
+  function jumpTo(id){
+    document.querySelectorAll('.cake-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('panel-'+id).classList.add('active');
+    document.querySelectorAll('.tab').forEach(t=>{ if(t.textContent.trim().toLowerCase()===id) t.classList.add('active'); });
+  }
+</script>
+</body>
+</html>

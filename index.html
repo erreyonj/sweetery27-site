@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweetery 27 — Small-Batch Cake Studio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --plum:#7B3F61; --blush:#EFE3E9; --linen:#C8B89A; --bg:#F5F0EC; --white:#fff; --dark:#1A1A1A; --mid:#777; --light:#E8E2DC; --gold:#C9AD7A; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* SHARED */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+    .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.75rem; }
+    .gold-rule { width: 24px; height: 1px; background: var(--gold); opacity: 0.8; margin-bottom: 1.25rem; }
+    .btn-dark { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--dark); color: #fff; border: none; padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 2px; box-shadow: 0 3px 10px rgba(0,0,0,0.15); transition: background 0.2s; }
+    .btn-dark:hover { background: var(--plum); }
+    .btn-ghost { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: var(--white); color: var(--dark); border: 1px solid var(--light); padding: 0.6rem 1.4rem; cursor: pointer; border-radius: 2px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); transition: all 0.2s; }
+    .btn-ghost:hover { border-color: var(--plum); color: var(--plum); }
+    .section { padding: 4rem 0; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.97); box-shadow: 0 2px 12px rgba(0,0,0,0.07); backdrop-filter: blur(8px); }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: var(--dark); }
+    .nav-logo span { color: var(--plum); }
+    .nav-logo img { height: 55px; }
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { background: none; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; transition: all 0.2s; }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--light); padding: 1rem 1.5rem; flex-direction: column; gap: 1rem; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); padding: 0.4rem 0; border-bottom: 1px solid var(--light); }
+    .mobile-menu a:last-child { border-bottom: none; color: var(--plum); }
+
+    /* HERO */
+    .hero { margin: 1.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0,0,0,0.12); background: var(--white); }
+    .hero-photo { height: 320px; background: var(--light); overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .hero-text { padding: 2.5rem 2rem; }
+    .drop-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--blush); color: var(--plum); font-size: 10px; font-weight: 700; padding: 0.35rem 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; border-radius: 2px; }
+    .drop-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--plum); animation: pulse 2s infinite; flex-shrink: 0; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
+    .hero h1 em { font-style: italic; color: var(--plum); }
+    .hero-sub { font-size: 14px; color: var(--mid); line-height: 1.75; margin-bottom: 0.4rem; }
+    .hero-detail { font-size: 12px; color: var(--linen); font-style: italic; margin-bottom: 2rem; }
+    .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
+    /* HOW IT WORKS */
+    .how { background: var(--bg); }
+    .steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .step { background: var(--white); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+    .step-num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--light); margin-bottom: 0.6rem; line-height: 1; }
+    .step-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--dark); margin-bottom: 0.4rem; }
+    .step-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+    .step-detail { font-size: 11px; color: var(--plum); font-weight: 600; margin-top: 0.5rem; }
+
+    /* DROP MENU */
+    .drop-section { background: var(--bg); }
+    .drop-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+    .drop-meta { font-size: 12px; color: var(--mid); text-align: right; line-height: 1.7; }
+    .drop-meta strong { color: var(--plum); font-weight: 600; }
+    .drop-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--dark); }
+    .menu-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--linen); border-bottom: 1px solid var(--light); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .item-grid { display: flex; flex-direction: column; gap: 0.85rem; }
+    .item-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08); display: flex; }
+    .item-img { width: 110px; min-height: 110px; flex-shrink: 0; overflow: hidden; }
+    .item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .item-img.ph { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+    .item-body { padding: 1rem 1.1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .item-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.25rem; }
+    .item-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--dark); margin-bottom: 0.25rem; }
+    .item-desc { font-size: 12px; color: var(--mid); line-height: 1.5; margin-bottom: 0.75rem; }
+    .item-footer { display: flex; justify-content: space-between; align-items: center; }
+    .item-price { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--dark); }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button { width: 26px; height: 26px; border: 1px solid var(--light); background: transparent; cursor: pointer; font-size: 15px; color: var(--dark); display: flex; align-items: center; justify-content: center; border-radius: 2px; font-family: 'Nunito', sans-serif; }
+    .qty button:hover { border-color: var(--plum); color: var(--plum); }
+    .qty span { font-size: 12px; min-width: 14px; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 600; }
+
+    /* ORDER BAR */
+    .order-bar { background: var(--dark); color: #fff; padding: 0.85rem 0; position: sticky; bottom: 0; z-index: 50; box-shadow: 0 -4px 20px rgba(0,0,0,0.15); }
+    .order-bar-inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .order-bar strong { font-size: 13px; font-weight: 600; }
+    .order-bar p { font-size: 11px; opacity: 0.55; margin-top: 1px; }
+    /* ===== STAN STORE LINK: Replace href="#" with your Stan Store checkout URL ===== */
+    .order-checkout { background: var(--white); color: var(--dark); border: none; padding: 0.55rem 1.25rem; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; white-space: nowrap; }
+
+    /* SIGNATURE CAKES */
+    .signature { background: var(--bg); }
+    .sig-header { margin-bottom: 1.5rem; }
+    .sig-header h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--dark); margin-bottom: 0.35rem; }
+    .sig-desc { font-size: 13px; color: var(--mid); line-height: 1.7; margin-top: 0.75rem; }
+    .flavor-grid { display: flex; flex-direction: column; gap: 0.85rem; }
+    .flavor-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.08); }
+    .flavor-img { height: 220px; overflow: hidden; }
+    .flavor-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .flavor-card:hover .flavor-img img { transform: scale(1.03); }
+    .flavor-body { padding: 1rem 1.25rem 1.25rem; }
+    .flavor-type { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.25rem; }
+    .flavor-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--dark); margin-bottom: 0.25rem; }
+    .flavor-note { font-size: 12px; color: var(--mid); line-height: 1.55; }
+
+    /* EMAIL */
+    .email-section { background: var(--white); margin: 0 1.5rem 1.5rem; border-radius: 12px; box-shadow: 0 8px 40px rgba(0,0,0,0.1); padding: 3rem 2rem; text-align: center; }
+    .email-section h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; color: var(--dark); margin-bottom: 0.6rem; }
+    .email-section h2 em { font-style: italic; color: var(--plum); }
+    .email-sub { font-size: 13px; color: var(--mid); margin-bottom: 2rem; line-height: 1.7; }
+    .email-form { display: flex; max-width: 400px; margin: 0 auto 1.25rem; box-shadow: 0 3px 12px rgba(0,0,0,0.08); border-radius: 3px; overflow: hidden; }
+    .email-form input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--light); border-right: none; font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--dark); outline: none; background: var(--white); min-width: 0; }
+    .email-form input::placeholder { color: var(--linen); }
+    .email-form button { background: var(--dark); color: #fff; border: none; padding: 0.75rem 1.1rem; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+    .email-form button:hover { background: var(--plum); }
+    .email-perks { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .email-perk { font-size: 11px; color: var(--linen); }
+
+    /* FOOTER */
+    footer { background: var(--white); border-top: 1px solid var(--light); }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 0.04em; color: var(--dark); }
+    .footer-logo span { color: var(--plum); }
+    .footer-copy { font-size: 11px; color: var(--linen); }
+
+    /* TABLET+ */
+    @media (min-width: 640px) {
+      .hero { margin: 2rem; }
+      .hero-photo { height: 420px; }
+      .hero h1 { font-size: 42px; }
+      .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
+      .item-grid { display: grid; grid-template-columns: repeat(2,1fr); }
+      .item-card { flex-direction: column; }
+      .item-img { width: 100%; height: 160px; }
+      .flavor-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+      .email-section { margin: 0 2rem 2rem; }
+    }
+
+    /* DESKTOP */
+    @media (min-width: 900px) {
+      .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+      .nav-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); transition: color 0.2s; }
+      .nav-links a:hover { color: var(--dark); }
+      .nav-cta { display: block; background: var(--plum); color: #fff !important; padding: 0.5rem 1.1rem; border-radius: 2px; font-size: 10px !important; font-weight: 700 !important; letter-spacing: 0.1em !important; }
+      .hamburger { display: none; }
+      .hero { display: grid; grid-template-columns: 1fr 1fr; margin: 2rem; }
+      .hero-photo { height: 560px; }
+      .hero-text { padding: 4rem 3.5rem; }
+      .hero h1 { font-size: 48px; }
+      .item-grid { grid-template-columns: repeat(3,1fr); }
+      .item-card { flex-direction: column; }
+      .item-img { width: 100%; height: 180px; }
+      .drop-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <!-- <div class="nav-logo">Sweetery <span>27</span></div> -->
+    <div class="nav-logo"><img src="sw27-logo-icon.png" /></div>
+    <ul class="nav-links">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#drop">This drop</a></li>
+      <li><a href="#cakes">Our cakes</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="custom.html">Custom & catering</a></li>
+      <!-- ===== STAN STORE LINK: Replace href below with your Stan Store link ===== -->
+      <li><a href="#list" class="nav-cta">Join the list</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#how" onclick="toggleMenu()">How it works</a>
+    <a href="#drop" onclick="toggleMenu()">This drop</a>
+    <a href="#cakes" onclick="toggleMenu()">Our cakes</a>
+    <a href="about.html" onclick="toggleMenu()">About</a>
+    <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
+    <a href="#list" onclick="toggleMenu()">Join the list</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-photo">
+    <img src="photo-cake-tiered.jpg" alt="Sweetery 27 custom cake" />
+  </div>
+  <div class="hero-text">
+    <p class="eyebrow">Madison, WI &nbsp;·&nbsp; Preorder only</p>
+    <div class="drop-badge"><span class="dot"></span>June drop — coming soon</div>
+    <h1>Small-batch cakes,<br><em>made with intention.</em></h1>
+    <p class="hero-sub">Real ingredients. Limited quantities.<br>Pickup the following week.</p>
+    <p class="hero-detail">Made with butter, avocado oil, and zero shortcuts.</p>
+    <div class="btn-row">
+      <!-- ===== STAN STORE LINK: Replace href="#drop" with your Stan Store order link when ready ===== -->
+      <button class="btn-dark" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'})">Order the June drop</button>
+      <button class="btn-ghost" onclick="document.getElementById('cakes').scrollIntoView({behavior:'smooth'})">View our cakes</button>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section how" id="how">
+  <div class="container">
+    <p class="eyebrow">How it works</p>
+    <div class="gold-rule"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Menu drops on the 27th</div>
+        <p class="step-desc">A new menu every 27th — three cake flavors and a couple of curated treats. Limited quantities, no overbaking.</p>
+        <p class="step-detail">Drop date · May 27</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Preorder your desserts</div>
+        <p class="step-desc">Choose your flavors and pay upfront. Your order is locked in — no guessing, no sell-outs after the fact.</p>
+        <p class="step-detail">Slices from $8 · Treats from $4</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Pickup the following week</div>
+        <p class="step-desc">Swing by during your pickup window — usually a Saturday or Sunday, 12–2 PM in Madison, WI.</p>
+        <p class="step-detail">Madison, WI · Pickup TBD</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CURRENT DROP -->
+<div class="section drop-section" id="drop">
+  <div class="container">
+    <div class="drop-header">
+      <div>
+        <p class="eyebrow">Current drop</p>
+        <p class="drop-title">June drop</p>
+      </div>
+      <div class="drop-meta">Orders open: <strong>May 27</strong><br>Pickup: <strong>TBD · 12–2 PM</strong><br>Location: <strong>Madison, WI</strong></div>
+    </div>
+    <div class="menu-label">Cake slices &nbsp;·&nbsp; 8" two-layer &nbsp;·&nbsp; ~12 slices per cake</div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="item-img ph" style="background:#F5EDE0;">Photo</div>
+        <div class="item-body">
+          <div>
+            <p class="item-tag">Balanced · Signature</p>
+            <p class="item-name">Brown Butter Vanilla</p>
+            <p class="item-desc">Classic but elevated — rich brown butter cake with silky vanilla buttercream.</p>
+          </div>
+          <div class="item-footer">
+            <p class="item-price">$8</p>
+            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-img ph" style="background:#F7E0E6;">Photo</div>
+        <div class="item-body">
+          <div>
+            <p class="item-tag">Light · Bright</p>
+            <p class="item-name">Strawberry Buttercream</p>
+            <p class="item-desc">Freeze-dried strawberries folded into a bright, fruity buttercream on a soft vanilla base.</p>
+          </div>
+          <div class="item-footer">
+            <p class="item-price">$8</p>
+            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-img ph" style="background:#E8DDD6;">Photo</div>
+        <div class="item-body">
+          <div>
+            <p class="item-tag">Rich · Decadent</p>
+            <p class="item-name">Chocolate Mocha</p>
+            <p class="item-desc">Deep chocolate cake layered with mocha buttercream. For the ones who mean it.</p>
+          </div>
+          <div class="item-footer">
+            <p class="item-price">$9</p>
+            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-label" style="margin-top:2rem;">Supporting treats</div>
+    <div class="item-grid">
+      <div class="item-card">
+        <div class="item-img ph" style="background:#F0EAD8;">Photo</div>
+        <div class="item-body">
+          <div>
+            <p class="item-tag">Cookie</p>
+            <p class="item-name">Brown Butter Chocolate Chip Cookie</p>
+            <p class="item-desc">Nutty, chewy, and studded with quality chocolate. Made with browned butter throughout.</p>
+          </div>
+          <div class="item-footer">
+            <p class="item-price">$4</p>
+            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="item-card">
+        <div class="item-img ph" style="background:#EDE8D8;"><img src="photo-crispy.jpg" alt="Rice Crispy Treat" style="width:100%;height:100%;object-fit:cover;" /></div>
+        <div class="item-body">
+          <div>
+            <p class="item-tag">Treat</p>
+            <p class="item-name">Salted Brown Butter Rice Crispy Treat</p>
+            <p class="item-desc">Gooey, buttery, and finished with flaky sea salt. A grown-up classic.</p>
+          </div>
+          <div class="item-footer">
+            <p class="item-price">$4</p>
+            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER BAR -->
+<div class="order-bar">
+  <div class="order-bar-inner">
+    <div>
+      <strong id="orderCount">0 items · $0.00</strong>
+      <p>Pickup: June · 12–2 PM · Madison, WI</p>
+    </div>
+    <!-- ===== STAN STORE LINK: Replace onclick with window.location='YOUR_STAN_STORE_URL' ===== -->
+    <button class="order-checkout" onclick="alert('Stan Store link coming soon!')">Checkout →</button>
+  </div>
+</div>
+
+<!-- SIGNATURE CAKES -->
+<div class="section signature" id="cakes">
+  <div class="container">
+    <div class="sig-header">
+      <p class="eyebrow">Our cakes</p>
+      <div class="gold-rule"></div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:400;">Three flavors. Every drop.</h2>
+      <p class="sig-desc">Every Sweetery 27 drop features the same three cake profiles — each one perfected over time. Clean, smooth buttercream finish. Real ingredients. No shortcuts.</p>
+    </div>
+    <div class="flavor-grid">
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="photo-cake-blush.jpg" alt="Brown Butter Vanilla" /></div>
+        <div class="flavor-body"><p class="flavor-type">Balanced · Signature</p><p class="flavor-name">Brown Butter Vanilla</p><p class="flavor-note">The one everyone comes back for. Subtle, rich, and endlessly satisfying.</p></div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="photo-cake-slice.jpg" alt="Strawberry Buttercream" style="object-position:center;" /></div>
+        <div class="flavor-body"><p class="flavor-type">Light · Bright</p><p class="flavor-name">Strawberry Buttercream</p><p class="flavor-note">Made with real freeze-dried strawberries. Bright flavor, no artificial anything.</p></div>
+      </div>
+      <div class="flavor-card">
+        <div class="flavor-img"><img src="photo-cake-kiana.jpg" alt="Chocolate Mocha" style="object-position:center top;" /></div>
+        <div class="flavor-body"><p class="flavor-type">Rich · Decadent</p><p class="flavor-name">Chocolate Mocha</p><p class="flavor-note">Bold and unapologetic. For the people who want dessert to mean something.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL SIGNUP -->
+<div class="email-section" id="list">
+  <p class="eyebrow">Early access</p>
+  <h2>Join <em>the 27 list.</em></h2>
+  <p class="email-sub">Get notified before each drop goes public.<br>No spam — just the 27th, every month.</p>
+  <div class="email-form">
+    <input type="email" placeholder="your@email.com" />
+    <button>Get early access</button>
+  </div>
+  <div class="email-perks">
+    <span class="email-perk">Early drop access</span>
+    <span class="email-perk">Monthly menu preview</span>
+    <span class="email-perk">No daily emails</span>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Sweetery<span> 27</span></div>
+    <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
+  </div>
+</footer>
+
+<script>
+  const prices=[8,8,9,4,4];
+  const qtys=[0,0,0,0,0];
+  function adj(btn,delta){
+    const card=btn.closest('.item-card');
+    const all=[...document.querySelectorAll('.item-card')];
+    const idx=all.indexOf(card);
+    qtys[idx]=Math.max(0,qtys[idx]+delta);
+    card.querySelector('.qty span').textContent=qtys[idx];
+    const total=qtys.reduce((s,q,i)=>s+q*prices[i],0);
+    const count=qtys.reduce((s,q)=>s+q,0);
+    document.getElementById('orderCount').textContent=count===0?'0 items · $0.00':`${count} item${count!==1?'s':''} · $${total.toFixed(2)}`;
+  }
+  function toggleMenu(){
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

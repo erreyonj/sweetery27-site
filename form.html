@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Custom Cake Inquiry — Sweetery 27</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --plum:#7B3F61; --blush:#EFE3E9; --linen:#C8B89A; --bg:#F5F0EC; --white:#fff; --dark:#1A1A1A; --mid:#777; --light:#E8E2DC; --gold:#C9AD7A; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--dark); -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.97); box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+    .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.04em; color: var(--dark); }
+    .nav-logo span { color: var(--plum); }
+    .nav-links { display: none; }
+    .hamburger { background: none; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; gap: 5px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--dark); border-radius: 2px; }
+    .mobile-menu { display: none; background: var(--white); border-top: 1px solid var(--light); padding: 1rem 1.5rem; flex-direction: column; gap: 1rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); padding: 0.4rem 0; border-bottom: 1px solid var(--light); }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    .wrap { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+    .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.75rem; }
+    .form-title { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: var(--dark); margin-bottom: 0.5rem; line-height: 1.15; }
+    .form-title em { font-style: italic; color: var(--plum); }
+    .form-sub { font-size: 14px; color: var(--mid); line-height: 1.7; }
+    .gold-rule { width: 24px; height: 1px; background: var(--gold); opacity: 0.8; margin: 1.25rem 0; }
+
+    .notice { background: var(--white); border-left: 3px solid var(--plum); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .notice-title { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--plum); margin-bottom: 0.5rem; }
+    .notice p { font-size: 13px; color: var(--mid); line-height: 1.7; }
+    .smb-notice { background: var(--blush); border-radius: 8px; padding: 1rem 1.25rem; font-size: 13px; color: var(--plum); line-height: 1.6; margin-bottom: 2rem; }
+
+    .form-tabs { display: flex; gap: 0; margin-bottom: 2.5rem; border: 1px solid var(--light); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .form-tab { flex: 1; padding: 0.85rem 1rem; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; background: var(--white); color: var(--mid); border: none; transition: all 0.2s; text-align: center; }
+    .form-tab:first-child { border-right: 1px solid var(--light); }
+    .form-tab.active { background: var(--plum); color: #fff; }
+    .form-tab:hover:not(.active) { background: var(--bg); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .progress-wrap { margin-bottom: 2rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); margin-bottom: 6px; }
+    .progress-bar { height: 3px; background: var(--light); border-radius: 2px; }
+    .progress-fill { height: 100%; background: var(--gold); border-radius: 2px; width: 0%; transition: width 0.3s; }
+
+    .form-section { margin-bottom: 2.5rem; }
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--linen); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--light); }
+    .field { margin-bottom: 1.1rem; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+    .req { color: var(--plum); }
+    .hint { font-size: 12px; color: var(--linen); margin-bottom: 6px; display: block; line-height: 1.5; }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.7rem 1rem; border: 1px solid var(--light); border-radius: 6px; background: var(--white); color: var(--dark); font-size: 14px; font-family: 'Nunito', sans-serif; transition: border-color 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--plum); }
+    .field textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+    .field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23C8B89A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .cake-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.6rem; margin-top: 0.5rem; }
+    .cake-opt { border: 1px solid var(--light); border-radius: 8px; padding: 0.75rem; cursor: pointer; background: var(--white); transition: all 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .cake-opt:hover { border-color: var(--linen); }
+    .cake-opt.selected { border-color: var(--plum); background: #faf5f8; }
+    .cake-opt-name { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 400; color: var(--dark); margin-bottom: 2px; }
+    .cake-opt-title { font-size: 11px; color: var(--plum); font-style: italic; }
+
+    .format-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.6rem; margin-top: 0.5rem; }
+    .format-opt { border: 1px solid var(--light); border-radius: 8px; padding: 0.85rem; cursor: pointer; background: var(--white); text-align: center; transition: all 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .format-opt:hover { border-color: var(--linen); }
+    .format-opt.selected { border-color: var(--plum); background: #faf5f8; }
+    .format-size { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--dark); margin-bottom: 3px; }
+    .format-desc { font-size: 11px; color: var(--mid); }
+
+    .radio-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .radio-pill { border: 1px solid var(--light); border-radius: 20px; padding: 0.4rem 1rem; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--dark); background: var(--white); transition: all 0.15s; user-select: none; }
+    .radio-pill.selected { background: var(--plum); color: #fff; border-color: var(--plum); }
+
+    .check-group { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.5rem; }
+    .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .check-item input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--plum); cursor: pointer; flex-shrink: 0; }
+    .check-item span { font-size: 13px; color: var(--dark); }
+
+    .toggle-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.5rem; }
+    .toggle-opt { border: 1px solid var(--light); border-radius: 8px; padding: 1rem; cursor: pointer; background: var(--white); text-align: center; transition: all 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .toggle-opt.selected { border-color: var(--plum); background: #faf5f8; }
+    .toggle-opt-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 400; color: var(--dark); margin-bottom: 3px; }
+    .toggle-opt-sub { font-size: 12px; color: var(--mid); }
+    .delivery-detail { display: none; margin-top: 1rem; }
+    .delivery-detail.visible { display: block; }
+
+    .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.5rem; }
+    .budget-opt { border: 1px solid var(--light); border-radius: 8px; padding: 0.85rem; cursor: pointer; background: var(--white); transition: all 0.15s; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .budget-opt:hover { border-color: var(--linen); }
+    .budget-opt.selected { border-color: var(--plum); background: #faf5f8; }
+    .budget-range { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 400; color: var(--dark); margin-bottom: 2px; }
+    .budget-desc { font-size: 11px; color: var(--mid); line-height: 1.4; }
+    .budget-note { background: var(--blush); border-radius: 6px; padding: 0.85rem 1rem; font-size: 12px; color: var(--mid); line-height: 1.6; margin-top: 0.75rem; }
+
+    .email-note { display: flex; align-items: flex-start; gap: 10px; background: var(--blush); border-radius: 8px; padding: 1rem 1.1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .email-note-text { font-size: 13px; color: var(--mid); line-height: 1.6; }
+    .email-note-text a { color: var(--plum); text-decoration: none; font-weight: 600; }
+
+    .tier-fields { display: none; flex-direction: column; gap: 0.85rem; margin-top: 1rem; }
+    .tier-fields.visible { display: flex; }
+    .tier-field-row { background: var(--white); border: 1px solid var(--light); border-radius: 8px; padding: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .tier-field-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--linen); margin-bottom: 6px; }
+    .tier-field-row input { width: 100%; padding: 0.6rem 0.85rem; border: 1px solid var(--light); border-radius: 6px; background: var(--bg); color: var(--dark); font-size: 13px; font-family: 'Nunito', sans-serif; }
+    .tier-field-row input:focus { outline: none; border-color: var(--plum); }
+    .tier-intro { font-size: 12px; color: var(--linen); margin-bottom: 0.75rem; line-height: 1.5; }
+    .tier-note-msg { background: var(--blush); border-radius: 6px; padding: 0.85rem 1rem; font-size: 12px; color: var(--mid); line-height: 1.6; margin-top: 0.85rem; display: none; }
+
+    .submit-wrap { padding-top: 1.5rem; border-top: 1px solid var(--light); }
+    .submit-note { font-size: 12px; color: var(--linen); margin-bottom: 1.25rem; line-height: 1.6; }
+    .submit-btn { width: 100%; background: var(--dark); color: #fff; border: none; padding: 1rem; border-radius: 6px; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .submit-btn:hover { background: var(--plum); }
+
+    .success { display: none; text-align: center; padding: 3rem 2rem; background: var(--white); border-radius: 12px; box-shadow: 0 8px 36px rgba(0,0,0,0.1); margin-top: 2rem; }
+    .success-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--blush); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; }
+    .success-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--dark); margin-bottom: 0.5rem; }
+    .success-sub { font-size: 14px; color: var(--mid); line-height: 1.7; }
+
+    footer { background: var(--white); border-top: 1px solid var(--light); }
+    .footer-inner { max-width: 1080px; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 15px; letter-spacing: 0.04em; color: var(--dark); }
+    .footer-logo span { color: var(--plum); }
+    .footer-copy { font-size: 11px; color: var(--linen); }
+
+    @media (min-width: 540px) {
+      .cake-grid { grid-template-columns: repeat(3,1fr); }
+      .format-grid { grid-template-columns: repeat(4,1fr); }
+    }
+
+    .menu-category { margin-bottom: 1.75rem; border: 1px solid var(--light); border-radius: 10px; overflow: hidden; background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .menu-cat-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--dark); padding: 0.6rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+    .menu-cat-price { font-size: 10px; font-weight: 400; letter-spacing: 0.06em; opacity: 0.6; text-transform: none; }
+    .menu-category .check-group { padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+    .menu-category .check-item span strong { float: right; color: var(--plum); font-weight: 700; }
+    .menu-category .check-item span em { font-size: 11px; color: var(--linen); font-style: italic; margin-left: 4px; }
+    .addons { background: var(--bg); border-top: 1px solid var(--light); padding: 0.75rem 1rem; }
+    .addon-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.5rem; }
+    .check-item.addon span { font-size: 12px; color: var(--mid); }
+    .check-item.addon span strong { float: right; color: var(--linen); font-weight: 600; }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+      .nav-links a { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mid); transition: color 0.2s; }
+      .nav-links a:hover { color: var(--dark); }
+      .hamburger { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Sweetery<span> 27</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="custom.html">Custom cakes & catering</a></li>
+      <li><a href="index.html#list">Join the list</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="about.html" onclick="toggleMenu()">About</a>
+    <a href="custom.html" onclick="toggleMenu()">Custom cakes & catering</a>
+    <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <p class="eyebrow">Inquire</p>
+  <h1 class="form-title">Let's build something<br><em>made for you.</em></h1>
+  <p class="form-sub">Choose what you're inquiring about below. We'll get back to you within 24–48 hours.</p>
+  <div class="gold-rule"></div>
+
+  <div class="form-tabs">
+    <button class="form-tab active" onclick="switchTab('cake')">Custom cake inquiry</button>
+    <button class="form-tab" onclick="switchTab('catering')">Catering inquiry</button>
+  </div>
+
+  <!-- CAKE INQUIRY TAB -->
+  <div class="tab-panel active" id="tab-cake">
+
+  <div class="notice">
+    <p class="notice-title">Important — please read before submitting</p>
+    <p>This form provides an initial overview of your cake order. All pricing is subject to change based on final specifications, design complexity, ingredients, and delivery requirements. A formal quote will be provided within 24–48 hours. Orders are not confirmed until quote approval and deposit are received.</p>
+  </div>
+  <div class="smb-notice">All cakes feature Swiss meringue buttercream covering. Design requests are subject to approval. Custom designs and specialty techniques will be quoted separately.</div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Your progress</span><span id="progressPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+  </div>
+
+  <form id="inquiryForm" action="https://formspree.io/f/mdapljgj" method="POST">
+
+    <div class="form-section">
+      <p class="section-label">01 — Contact info</p>
+      <div class="row">
+        <div class="field"><label>First name <span class="req">*</span></label><input type="text" name="first_name" required placeholder="Your first name" oninput="updateProgress()" /></div>
+        <div class="field"><label>Last name <span class="req">*</span></label><input type="text" name="last_name" required placeholder="Your last name" oninput="updateProgress()" /></div>
+      </div>
+      <div class="row">
+        <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="email" required placeholder="your@email.com" oninput="updateProgress()" /></div>
+        <div class="field"><label>Phone</label><input type="tel" name="phone" placeholder="(555) 000-0000" /></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">02 — Event details</p>
+      <div class="row">
+        <div class="field"><label>Event date <span class="req">*</span></label><input type="date" name="event_date" required oninput="updateProgress()" /></div>
+        <div class="field"><label>Occasion <span class="req">*</span></label>
+          <select name="occasion" required onchange="updateProgress()">
+            <option value="">Select an occasion</option>
+            <option>Birthday</option><option>Wedding</option><option>Anniversary</option>
+            <option>Baby shower</option><option>Bridal shower</option>
+            <option>Corporate event</option><option>Just because</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Approximate guest count</label>
+        <select name="guest_count">
+          <option value="">Select a range</option>
+          <option>1–10 guests</option><option>11–25 guests</option>
+          <option>26–50 guests</option><option>51–100 guests</option><option>100+ guests</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">03 — Cake selection</p>
+      <div class="field">
+        <label>Which cake? <span class="req">*</span></label>
+        <span class="hint">Select from our signature collection or choose fully custom below.</span>
+        <input type="hidden" name="cake_selection" id="cakeInput" />
+        <div class="cake-grid">
+          <div class="cake-opt" onclick="selectCake(this,'Alina — The Visionary')"><p class="cake-opt-name">Alina</p><p class="cake-opt-title">"The Visionary"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Phoenix — The Joyful One')"><p class="cake-opt-name">Phoenix</p><p class="cake-opt-title">"The Joyful One"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Shiloh — The Zesty One')"><p class="cake-opt-name">Shiloh</p><p class="cake-opt-title">"The Zesty One"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Nyla — The Bold Beauty')"><p class="cake-opt-name">Nyla</p><p class="cake-opt-title">"The Bold Beauty"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Qwantese — The Catalyst')"><p class="cake-opt-name">Qwantese</p><p class="cake-opt-title">"The Catalyst"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Kiana — The Rare Gem')"><p class="cake-opt-name">Kiana</p><p class="cake-opt-title">"The Rare Gem"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Danielle — The Comforter')"><p class="cake-opt-name">Danielle</p><p class="cake-opt-title">"The Comforter"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Bria — The Gentle Heart')"><p class="cake-opt-name">Bria</p><p class="cake-opt-title">"The Gentle Heart"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Jamie — The Trailblazer')"><p class="cake-opt-name">Jamie</p><p class="cake-opt-title">"The Trailblazer"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Tierra — The Powerhouse')"><p class="cake-opt-name">Tierra</p><p class="cake-opt-title">"The Powerhouse"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Kevi — The Prayerful Heart')"><p class="cake-opt-name">Kevi</p><p class="cake-opt-title">"The Prayerful Heart"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Tai — The Prophetess')"><p class="cake-opt-name">Tai</p><p class="cake-opt-title">"The Prophetess"</p></div>
+          <div class="cake-opt" style="grid-column:span 2;" onclick="selectCake(this,'Fully custom')"><p class="cake-opt-name">Fully custom</p><p class="cake-opt-title">I have my own vision in mind</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Daneen — The Island Heart')"><p class="cake-opt-name">Daneen</p><p class="cake-opt-title">"The Island Heart"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Laura-Lee — The Loud Love')"><p class="cake-opt-name">Laura-Lee</p><p class="cake-opt-title">"The Loud Love"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'Sade — The Devoted Beauty')"><p class="cake-opt-name">Sade 🖤</p><p class="cake-opt-title">"The Devoted Beauty"</p></div>
+          <div class="cake-opt" onclick="selectCake(this,'The Unshakable')"><p class="cake-opt-name">The Unshakable</p><p class="cake-opt-title">"Bold. Grounded. Unwavering."</p></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Cake size <span class="req">*</span></label>
+        <input type="hidden" name="cake_format" id="cake_format" />
+        <div class="format-grid">
+          <div class="format-opt" onclick="selectFormat(this,'6 inch')"><p class="format-size">6"</p><p class="format-desc">Serves 6–8</p></div>
+          <div class="format-opt" onclick="selectFormat(this,'8 inch')"><p class="format-size">8"</p><p class="format-desc">Serves 10–14</p></div>
+          <div class="format-opt" onclick="selectFormat(this,'10 inch')"><p class="format-size">10"</p><p class="format-desc">Serves 20–25</p></div>
+          <div class="format-opt" onclick="selectFormat(this,'Half sheet')"><p class="format-size">½ Sheet</p><p class="format-desc">Serves 48–54</p></div>
+        </div>
+      </div>
+      <div class="field">
+        <label>How many tiers? <span class="req">*</span></label>
+        <div class="radio-group" id="tierGroup">
+          <div class="radio-pill" onclick="selectTiers(this,1)">1 tier</div>
+          <div class="radio-pill" onclick="selectTiers(this,2)">2 tiers</div>
+          <div class="radio-pill" onclick="selectTiers(this,3)">3 tiers</div>
+          <div class="radio-pill" onclick="selectTiers(this,4)">4 tiers</div>
+          <div class="radio-pill" onclick="selectTiers(this,0)">Not sure yet</div>
+        </div>
+        <input type="hidden" name="tier_count" id="tier_count" />
+        <div class="tier-fields" id="tierFields">
+          <p class="tier-intro">Reference any of our named cakes or describe your own flavor.</p>
+          <div id="tierInputs"></div>
+        </div>
+        <div class="tier-note-msg" id="tierNoteMsg">No problem — we'll discuss tiers when we send your quote.</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">04 — Design & specifications</p>
+      <div class="field">
+        <label>Describe your cake design <span class="req">*</span></label>
+        <span class="hint">Be specific — include colors, decorations, text/sayings, and themes.</span>
+        <textarea name="design_description" required placeholder="e.g. Soft blush and ivory tones, minimal floral design with dried flowers, gold leaf accents, and 'Happy Birthday' in cursive..." oninput="updateProgress()"></textarea>
+      </div>
+      <div class="field">
+        <label>Photo references</label>
+        <span class="hint">Have inspiration photos? Send them after submitting this form.</span>
+        <div class="email-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p class="email-note-text">Email inspiration photos to <a href="/cdn-cgi/l/email-protection#d9aaaebcbcadbcaba0ebee99beb4b8b0b5f7bab6b4"><span class="__cf_email__" data-cfemail="9eede9fbfbeafbece7aca9def9f3fff7f2b0fdf1f3">[email&#160;protected]</span></a> after submitting. Include your name and event date in the subject line.</p>
+        </div>
+      </div>
+      <div class="field"><label>Message on cake?</label><input type="text" name="cake_message" placeholder="e.g. Happy Birthday Alina!" maxlength="60" /></div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">05 — Pickup or delivery</p>
+      <div class="field">
+        <label>How would you like to receive your order? <span class="req">*</span></label>
+        <div class="toggle-group">
+          <div class="toggle-opt" id="opt-pickup" onclick="selectFulfillment('pickup')"><p class="toggle-opt-title">Pickup</p><p class="toggle-opt-sub">Madison, WI · Date TBD</p></div>
+          <div class="toggle-opt" id="opt-delivery" onclick="selectFulfillment('delivery')"><p class="toggle-opt-title">Delivery</p><p class="toggle-opt-sub">Local · Fee may apply</p></div>
+        </div>
+        <input type="hidden" name="fulfillment" id="fulfillment" />
+      </div>
+      <div class="delivery-detail" id="deliveryDetail">
+        <div class="field"><label>Delivery address</label><input type="text" name="delivery_address" placeholder="Street address, city, zip" /></div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">06 — Budget range</p>
+      <div class="field">
+        <label>Approximate budget? <span class="req">*</span></label>
+        <input type="hidden" name="budget" id="budgetInput" />
+        <div class="budget-grid">
+          <div class="budget-opt" onclick="selectBudget(this,'$100–$175')"><p class="budget-range">$100–$175</p><p class="budget-desc">Petite or simple single-tier</p></div>
+          <div class="budget-opt" onclick="selectBudget(this,'$175–$300')"><p class="budget-range">$175–$300</p><p class="budget-desc">Standard 8" with moderate design</p></div>
+          <div class="budget-opt" onclick="selectBudget(this,'$300–$500')"><p class="budget-range">$300–$500</p><p class="budget-desc">Detailed designs, larger cakes</p></div>
+          <div class="budget-opt" onclick="selectBudget(this,'$500–$750')"><p class="budget-range">$500–$750</p><p class="budget-desc">Tiered cakes, complex decoration</p></div>
+          <div class="budget-opt" onclick="selectBudget(this,'$750–$1,000')"><p class="budget-range">$750–$1,000</p><p class="budget-desc">Multi-tier, wedding cakes</p></div>
+          <div class="budget-opt" onclick="selectBudget(this,'$1,000+')"><p class="budget-range">$1,000+</p><p class="budget-desc">Grand tiered, dessert tables</p></div>
+        </div>
+        <div class="budget-note">These are estimates only. Final pricing depends on your specific design, size, flavors, and timeline. A detailed quote will follow.</div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <p class="section-label">07 — Dietary & additional info</p>
+      <div class="field"><label>Dietary needs or allergies</label>
+        <div class="check-group">
+          <label class="check-item"><input type="checkbox" name="dietary[]" value="Gluten-free" /><span>Gluten-free option</span></label>
+          <label class="check-item"><input type="checkbox" name="dietary[]" value="Nut allergy" /><span>Nut allergy (no nuts)</span></label>
+          <label class="check-item"><input type="checkbox" name="dietary[]" value="Dairy-free" /><span>Dairy-free option</span></label>
+          <label class="check-item"><input type="checkbox" name="dietary[]" value="None" /><span>No dietary restrictions</span></label>
+        </div>
+      </div>
+      <div class="field"><label>Additional information</label>
+        <span class="hint">Anything else we should know — timeline concerns, questions, or special circumstances.</span>
+        <textarea name="additional_info" placeholder="Share any extra details or questions..."></textarea>
+      </div>
+      <div class="field"><label>How did you hear about Sweetery 27?</label>
+        <div class="radio-group" id="hearGroup">
+          <div class="radio-pill" onclick="selectPill(this,'hearGroup','heard_from')">Instagram</div>
+          <div class="radio-pill" onclick="selectPill(this,'hearGroup','heard_from')">TikTok</div>
+          <div class="radio-pill" onclick="selectPill(this,'hearGroup','heard_from')">Word of mouth</div>
+          <div class="radio-pill" onclick="selectPill(this,'hearGroup','heard_from')">Google</div>
+          <div class="radio-pill" onclick="selectPill(this,'hearGroup','heard_from')">A past customer</div>
+          <div class="radio-pill" onclick="selectPill(this,'hearGroup','heard_from')">Other</div>
+        </div>
+        <input type="hidden" name="heard_from" id="heard_from" />
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <p class="submit-note">By submitting you're starting the conversation — not placing a confirmed order. We'll reach out within 24–48 hours with a formal quote. A deposit is required to secure your date.</p>
+      <button type="submit" class="submit-btn">Submit my inquiry →</button>
+    </div>
+  </form>
+
+  <div class="success" id="successMsg">
+    <div class="success-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <p class="success-title">Inquiry received!</p>
+    <p class="success-sub">Thank you for reaching out to Sweetery 27. We'll be in touch within 24–48 hours.<br><br>Don't forget to email your inspiration photos to <a href="/cdn-cgi/l/email-protection#710206141405140308434631161c10181d5f121e1c" style="color:var(--plum);"><span class="__cf_email__" data-cfemail="63101406061706111a515423040e020a0f4d000c0e">[email&#160;protected]</span></a> with your name and event date in the subject line.</p>
+  </div>
+
+  </div><!-- end tab-cake -->
+
+  <!-- CATERING INQUIRY TAB -->
+  <div class="tab-panel" id="tab-catering">
+    <div class="notice">
+      <p class="notice-title">Important — please read before submitting</p>
+      <p>This form provides an initial overview of your catering request. All pricing is subject to change based on your event size, items selected, and quantities. A formal quote will be provided within 24–48 hours. Orders are not confirmed until quote approval and deposit are received.</p>
+    </div>
+
+        <form id="cateringForm" action="https://formspree.io/f/mdapljgj" method="POST">
+      <input type="hidden" name="form_type" value="Catering Inquiry" />
+
+      <div class="form-section">
+        <p class="section-label">01 — Contact info</p>
+        <div class="row">
+          <div class="field"><label>First name <span class="req">*</span></label><input type="text" name="cat_first_name" required placeholder="Your first name" /></div>
+          <div class="field"><label>Last name <span class="req">*</span></label><input type="text" name="cat_last_name" required placeholder="Your last name" /></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Email <span class="req">*</span></label><input type="email" name="cat_email" required placeholder="your@email.com" /></div>
+          <div class="field"><label>Phone</label><input type="tel" name="cat_phone" placeholder="(555) 000-0000" /></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <p class="section-label">02 — Event details</p>
+        <div class="row">
+          <div class="field"><label>Event date <span class="req">*</span></label><input type="date" name="cat_event_date" required /></div>
+          <div class="field"><label>Occasion <span class="req">*</span></label>
+            <select name="cat_occasion" required>
+              <option value="">Select an occasion</option>
+              <option>Birthday</option><option>Wedding</option><option>Baby shower</option>
+              <option>Bridal shower</option><option>Corporate event</option>
+              <option>Graduation</option><option>Holiday party</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Approximate guest count</label>
+          <select name="cat_guest_count">
+            <option value="">Select a range</option>
+            <option>1–10 guests</option><option>11–25 guests</option>
+            <option>26–50 guests</option><option>51–100 guests</option><option>100+ guests</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <p class="section-label">03 — Menu selections</p>
+        <span class="hint" style="display:block;margin-bottom:1.25rem;">Select everything you're interested in. We'll confirm availability and send a formal quote.</span>
+
+        <!-- COOKIES -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Cookies <span class="menu-cat-price">per dozen</span></p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Levain Chocolate Chip — $35/dozen" /><span>Levain Chocolate Chip <strong>$35</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Triple Choc — $35/dozen" /><span>Triple Choc <strong>$35</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Brown Butter Dark Choc — $35/dozen" /><span>Brown Butter Dark Choc <strong>$35</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="PB Double Choc — $35/dozen" /><span>PB Double Choc <strong>$35</strong></span></label>
+            <!-- <label class="check-item"><input type="checkbox" name="cat_items[]" value="PB Honey Cookies (clean option) — $25/dozen" /><span>PB Honey Cookies <em>clean option</em> <strong>$25</strong></span></label> -->
+          </div>
+          <div class="addons">
+            <p class="addon-label">Cookie add-ons</p>
+            <label class="check-item addon"><input type="checkbox" name="cat_addons[]" value="Cookies: Individual bagging +$5" /><span>Individual bagging <strong>+$5</strong></span></label>
+          </div>
+        </div>
+
+        <!-- CLEAN BAKES -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Clean Bakes</p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Oat Flour Banana Bread — $30" /><span>Oat Flour Banana Bread <strong>$30</strong></span></label>
+          </div>
+        </div>
+
+        <!-- TRAY BAKES -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Tray Bakes <span class="menu-cat-price">Party 30 / Classic 20 / Jumbo 12</span></p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Brown Butter Rice Crispy Treats — $34" /><span>Brown Butter Rice Crispy Treats <strong>$34</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Sugar Cookie Bars — $30" /><span>Sugar Cookie Bars <strong>$30</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Brownies Classic — $30" /><span>Brownies Classic <strong>$30</strong></span></label>
+          </div>
+          <div class="addons">
+            <p class="addon-label">Rice Crispy Treat add-ons</p>
+            <label class="check-item addon"><input type="checkbox" name="cat_addons[]" value="Rice Crispy: White choc drizzle +$5" /><span>White choc drizzle <strong>+$5</strong></span></label>
+            <label class="check-item addon"><input type="checkbox" name="cat_addons[]" value="Rice Crispy: Semi-sweet drizzle +$5" /><span>Semi-sweet drizzle <strong>+$5</strong></span></label>
+            <label class="check-item addon"><input type="checkbox" name="cat_addons[]" value="Rice Crispy: Freeze dried strawberries +$8" /><span>Freeze dried strawberries <strong>+$8</strong></span></label>
+            <label class="check-item addon"><input type="checkbox" name="cat_addons[]" value="Rice Crispy: Individual bagging (Classic cut only) +$12" /><span>Individual bagging — Classic cut only <strong>+$12</strong></span></label>
+          </div>
+        </div>
+
+        <!-- PIES -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Pies</p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Cookie Butter Pie — $40" /><span>Cookie Butter Pie <strong>$40</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Key Lime Pie — $40" /><span>Key Lime Pie <strong>$40</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Chocolate PB Cup Pie — $40" /><span>Chocolate PB Cup Pie <strong>$40</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Oreo Silk Pie — $45" /><span>Oreo Silk Pie <strong>$45</strong></span></label>
+          </div>
+        </div>
+
+        <!-- DESSERT SHOOTERS -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Dessert Shooters <span class="menu-cat-price">set of 12</span></p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Strawberry & Blueberry Cheesecake Shooters — $45/set of 12" /><span>Strawberry & Blueberry Cheesecake <strong>$45</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Cookie Butter Shooters — $65/set of 12" /><span>Cookie Butter <strong>$65</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Oreo Silk Shooters — $65/set of 12" /><span>Oreo Silk <strong>$65</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Key Lime Shooters — $65/set of 12" /><span>Key Lime <strong>$65</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Choc PB Cup Shooters — $65/set of 12" /><span>Choc PB Cup <strong>$65</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Banana Pudding Classic Shooters — $75/set of 12" /><span>Banana Pudding Classic <strong>$75</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Banana Pudding Biscoff Shooters — $75/set of 12" /><span>Banana Pudding Biscoff <strong>$75</strong></span></label>
+          </div>
+        </div>
+
+        <!-- POUNDCAKE -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Poundcake</p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Vanilla Poundcake — $27" /><span>Vanilla <strong>$27</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Lemon Poundcake — $27" /><span>Lemon <strong>$27</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Almond Poundcake — $27" /><span>Almond <strong>$27</strong></span></label>
+          </div>
+          <div class="addons">
+            <p class="addon-label">Poundcake add-ons</p>
+            <label class="check-item addon"><input type="checkbox" name="cat_addons[]" value="Poundcake: Individual bagging +$5" /><span>Individual bagging <strong>+$5</strong></span></label>
+          </div>
+        </div>
+
+        <!-- CINNAMON ROLLS -->
+        <div class="menu-category">
+          <p class="menu-cat-label">Cinnamon Rolls <span class="menu-cat-price">batch of 8</span></p>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Cinnamon Rolls — Cream Cheese Buttercream — $34" /><span>Cream Cheese Buttercream <strong>$34</strong></span></label>
+            <label class="check-item"><input type="checkbox" name="cat_items[]" value="Cinnamon Rolls — Brown Butter Cream Cheese — $37" /><span>Brown Butter Cream Cheese <strong>$37</strong></span></label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-section">
+        <p class="section-label">04 — Pickup or delivery</p>
+        <div class="field">
+          <label>How would you like to receive your order? <span class="req">*</span></label>
+          <div class="toggle-group">
+            <div class="toggle-opt" id="cat-opt-pickup" onclick="selectCatFulfillment('pickup')"><p class="toggle-opt-title">Pickup</p><p class="toggle-opt-sub">Madison, WI · Date TBD</p></div>
+            <div class="toggle-opt" id="cat-opt-delivery" onclick="selectCatFulfillment('delivery')"><p class="toggle-opt-title">Delivery</p><p class="toggle-opt-sub">Local · Fee may apply</p></div>
+          </div>
+          <input type="hidden" name="cat_fulfillment" id="cat_fulfillment" />
+        </div>
+        <div class="delivery-detail" id="catDeliveryDetail">
+          <div class="field"><label>Delivery address</label><input type="text" name="cat_delivery_address" placeholder="Street address, city, zip" /></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <p class="section-label">05 — Additional info</p>
+        <div class="field">
+          <label>Anything else we should know?</label>
+          <span class="hint">Special requests, dietary restrictions, quantities, or questions.</span>
+          <textarea name="cat_notes" placeholder="Tell us about your event, any dietary needs, specific quantities, or anything else that will help us build your quote..."></textarea>
+        </div>
+        <div class="field"><label>How did you hear about Sweetery 27?</label>
+          <div class="radio-group" id="catHearGroup">
+            <div class="radio-pill" onclick="selectPill(this,'catHearGroup','cat_heard_from')">Instagram</div>
+            <div class="radio-pill" onclick="selectPill(this,'catHearGroup','cat_heard_from')">TikTok</div>
+            <div class="radio-pill" onclick="selectPill(this,'catHearGroup','cat_heard_from')">Word of mouth</div>
+            <div class="radio-pill" onclick="selectPill(this,'catHearGroup','cat_heard_from')">Google</div>
+            <div class="radio-pill" onclick="selectPill(this,'catHearGroup','cat_heard_from')">A past customer</div>
+            <div class="radio-pill" onclick="selectPill(this,'catHearGroup','cat_heard_from')">Other</div>
+          </div>
+          <input type="hidden" name="cat_heard_from" id="cat_heard_from" />
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <p class="submit-note">By submitting you're starting the conversation — not placing a confirmed order. We'll reach out within 24–48 hours with a formal quote. A deposit is required to confirm your order.</p>
+        <button type="submit" class="submit-btn">Submit catering inquiry →</button>
+      </div>
+    </form>
+
+    <div class="success" id="cateringSuccessMsg" style="display:none;">
+      <div class="success-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <p class="success-title">Catering inquiry received!</p>
+      <p class="success-sub">Thank you for reaching out to Sweetery 27. We'll be in touch within 24–48 hours with a quote based on your selections.</p>
+    </div>
+  </div><!-- end tab-catering -->
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Sweetery<span> 27</span></div>
+    <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+  function switchTab(tab){
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.form-tab').forEach(t=>t.classList.remove('active'));
+    document.getElementById('tab-'+tab).classList.add('active');
+    document.querySelectorAll('.form-tab')[tab==='cake'?0:1].classList.add('active');
+  }
+  function selectCake(el,value){ document.querySelectorAll('.cake-opt').forEach(o=>o.classList.remove('selected')); el.classList.add('selected'); document.getElementById('cakeInput').value=value; updateProgress(); }
+  function selectFormat(el,value){ document.querySelectorAll('.format-opt').forEach(o=>o.classList.remove('selected')); el.classList.add('selected'); document.getElementById('cake_format').value=value; updateProgress(); }
+  function selectPill(el,groupId,inputId){ document.querySelectorAll('#'+groupId+' .radio-pill').forEach(p=>p.classList.remove('selected')); el.classList.add('selected'); document.getElementById(inputId).value=el.textContent.trim(); updateProgress(); }
+  function selectBudget(el,value){ document.querySelectorAll('.budget-opt').forEach(o=>o.classList.remove('selected')); el.classList.add('selected'); document.getElementById('budgetInput').value=value; updateProgress(); }
+  function selectFulfillment(type){ document.getElementById('opt-pickup').classList.remove('selected'); document.getElementById('opt-delivery').classList.remove('selected'); document.getElementById('opt-'+type).classList.add('selected'); document.getElementById('fulfillment').value=type; document.getElementById('deliveryDetail').classList.toggle('visible',type==='delivery'); updateProgress(); }
+  function selectTiers(el,count){
+    document.querySelectorAll('#tierGroup .radio-pill').forEach(p=>p.classList.remove('selected')); el.classList.add('selected'); document.getElementById('tier_count').value=el.textContent.trim();
+    const fields=document.getElementById('tierFields'); const inputs=document.getElementById('tierInputs'); const note=document.getElementById('tierNoteMsg');
+    inputs.innerHTML=''; note.style.display='none';
+    if(count===0){ fields.classList.remove('visible'); note.style.display='block'; return; }
+    fields.classList.add('visible');
+    for(let i=1;i<=count;i++){ const div=document.createElement('div'); div.className='tier-field-row'; div.innerHTML=`<p class="tier-field-label">Tier ${i} — flavor & cake</p><input type="text" name="tier_${i}_flavor" placeholder='e.g. "Nyla" or chocolate cake with ganache and raspberry buttercream' />`; inputs.appendChild(div); }
+    updateProgress();
+  }
+  function updateProgress(){
+    const checks=[document.querySelector('[name="first_name"]')?.value.trim(),document.querySelector('[name="last_name"]')?.value.trim(),document.querySelector('[name="email"]')?.value.trim(),document.querySelector('[name="event_date"]')?.value.trim(),document.querySelector('[name="occasion"]')?.value.trim(),document.getElementById('cakeInput')?.value.trim(),document.getElementById('cake_format')?.value.trim(),document.getElementById('tier_count')?.value.trim(),document.querySelector('[name="design_description"]')?.value.trim(),document.getElementById('fulfillment')?.value.trim(),document.getElementById('budgetInput')?.value.trim()];
+    const filled=checks.filter(Boolean).length; const pct=Math.round((filled/checks.length)*100);
+    document.getElementById('progress').style.width=pct+'%'; document.getElementById('progressPct').textContent=pct+'%';
+  }
+  document.getElementById('inquiryForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!document.getElementById('cakeInput').value){alert('Please select a cake.');return;}
+    if(!document.getElementById('cake_format').value){alert('Please select a cake size.');return;}
+    if(!document.getElementById('tier_count').value){alert('Please select number of tiers.');return;}
+    if(!document.querySelector('[name="design_description"]').value.trim()){alert('Please describe your cake design.');return;}
+    if(!document.getElementById('fulfillment').value){alert('Please select pickup or delivery.');return;}
+    if(!document.getElementById('budgetInput').value){alert('Please select a budget range.');return;}
+    document.getElementById('inquiryForm').style.display='none';
+    document.getElementById('successMsg').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  function selectCatFulfillment(type){
+    document.getElementById('cat-opt-pickup').classList.remove('selected');
+    document.getElementById('cat-opt-delivery').classList.remove('selected');
+    document.getElementById('cat-opt-'+type).classList.add('selected');
+    document.getElementById('cat_fulfillment').value=type;
+    document.getElementById('catDeliveryDetail').classList.toggle('visible',type==='delivery');
+  }
+  document.getElementById('cateringForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!document.getElementById('cat_fulfillment').value){alert('Please select pickup or delivery.');return;}
+    document.getElementById('cateringForm').style.display='none';
+    document.getElementById('cateringSuccessMsg').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
