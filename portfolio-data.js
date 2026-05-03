@@ -27,8 +27,8 @@
 // Replace YOUR_IMAGEKIT_ID with the ID shown in your ImageKit dashboard URL
 // (e.g. https://imagekit.io/dashboard/media-library → the segment after /ik/)
 var IMAGEKIT_CONFIG = {
-  urlEndpoint: 'https://ik.imagekit.io/s27',
-  publicKey:   'public_+wJi3Tr2udlpNzyMBl1LeVy9nCE='
+  urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT,
+  publicKey:   process.env.IMAGEKIT_PUBLIC_KEY
 };
 
 // ─── Image manifest (scaffold) ───────────────────────────────────────────────
