@@ -7,7 +7,7 @@
  * ─────
  * 1. Log in at https://imagekit.io/dashboard → Developer → API Keys
  * 2. Add to .env: VITE_IMAGEKIT_URL_ENDPOINT, VITE_IMAGEKIT_PUBLIC_KEY
- * 3. Upload portfolio images to the `s27portfolio` folder (or set IMAGEKIT_PORTFOLIO_PATH in .env)
+ * 3. Upload portfolio images to your ImageKit folder; set IMAGEKIT_PORTFOLIO_PATH in Netlify / .env for the function
  * 4. Optional: edit PORTFOLIO_IMAGES_FALLBACK for offline / non-Netlify previews
  *
  * SECURITY NOTE

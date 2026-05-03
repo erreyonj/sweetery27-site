@@ -6,7 +6,6 @@
 
 const IK_FILES = 'https://api.imagekit.io/v1/files';
 
-const DEFAULT_FOLDER = '/s27portfolio/';
 const ALLOWED_CATEGORIES = ['Cakes', 'Treats', 'Catering', 'Custom'];
 
 function json(statusCode, body, extraHeaders) {
@@ -24,7 +23,8 @@ function json(statusCode, body, extraHeaders) {
 }
 
 function normalizeFolderPath(raw) {
-  let p = (raw || DEFAULT_FOLDER).trim();
+  let p = (raw || '').trim();
+  if (!p) return '';
   if (!p.startsWith('/')) p = '/' + p;
   if (!p.endsWith('/')) p += '/';
   return p;
@@ -88,7 +88,18 @@ exports.handler = async (event) => {
     return json(500, { message: 'IMAGEKIT_PRIVATE_KEY is not configured' });
   }
 
-  const folderPath = normalizeFolderPath(process.env.IMAGEKIT_PORTFOLIO_PATH);
+  const folderRaw =
+    process.env.IMAGEKIT_PORTFOLIO_PATH ||
+    process.env.VITE_IMAGEKIT_PORTFOLIO_PATH ||
+    '';
+  const folderPath = normalizeFolderPath(folderRaw);
+  if (!folderPath) {
+    return json(500, {
+      message:
+        'Set IMAGEKIT_PORTFOLIO_PATH (or VITE_IMAGEKIT_PORTFOLIO_PATH) in Netlify env to your Media Library folder path (no default in repo; avoids secrets scan false positives).',
+    });
+  }
+
   const auth =
     'Basic ' + Buffer.from(privateKey + ':', 'utf8').toString('base64');
 
