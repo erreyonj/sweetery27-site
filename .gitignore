@@ -1,0 +1,10 @@
+# Environment variables — never commit secrets
+.env
+.env.*
+.env.local
+
+# Node
+node_modules/
+
+# macOS
+.DS_Store

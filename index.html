@@ -86,7 +86,24 @@
     .qty span { font-size: 12px; min-width: 14px; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 600; }
 
     /* ORDER BAR */
-    .order-bar { background: var(--dark); color: #fff; padding: 0.85rem 0; position: sticky; bottom: 0; z-index: 50; box-shadow: 0 -4px 20px rgba(0,0,0,0.15); }
+    .order-bar {
+      background: var(--dark);
+      color: #fff;
+      padding: 0.85rem 0;
+      position: sticky;
+      bottom: 0;
+      z-index: 50;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
+    }
+    .order-bar.order-bar--pinned {
+      background: rgba(26, 26, 26, 0.52);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 -2px 28px rgba(0,0,0,0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
     .order-bar-inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
     .order-bar strong { font-size: 13px; font-weight: 600; }
     .order-bar p { font-size: 11px; opacity: 0.55; margin-top: 1px; }
@@ -145,7 +162,7 @@
       .item-card { flex-direction: column; }
       .item-img { width: 100%; height: 160px; }
       .flavor-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
-      .email-section { margin: 0 2rem 2rem; }
+      .email-section { margin: 2rem; }
     }
 
     /* DESKTOP */
@@ -175,7 +192,7 @@
     <ul class="nav-links">
       <li><a href="#how">How it works</a></li>
       <li><a href="#drop">This drop</a></li>
-      <li><a href="#cakes">Our cakes</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="custom.html">Custom & catering</a></li>
       <!-- ===== STAN STORE LINK: Replace href below with your Stan Store link ===== -->
@@ -188,7 +205,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#how" onclick="toggleMenu()">How it works</a>
     <a href="#drop" onclick="toggleMenu()">This drop</a>
-    <a href="#cakes" onclick="toggleMenu()">Our cakes</a>
+    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
     <a href="about.html" onclick="toggleMenu()">About</a>
     <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
     <a href="#list" onclick="toggleMenu()">Join the list</a>
@@ -209,7 +226,7 @@
     <div class="btn-row">
       <!-- ===== STAN STORE LINK: Replace href="#drop" with your Stan Store order link when ready ===== -->
       <button class="btn-dark" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'})">Order the June drop</button>
-      <button class="btn-ghost" onclick="document.getElementById('cakes').scrollIntoView({behavior:'smooth'})">View our cakes</button>
+      <button class="btn-ghost" onclick="document.location='custom.html'">Custom & Catering</button>
     </div>
   </div>
 </div>
@@ -297,7 +314,7 @@
         </div>
       </div>
     </div>
-    <div class="menu-label" style="margin-top:2rem;">Supporting treats</div>
+    <!-- <div class="menu-label" style="margin-top:2rem;">Supporting treats</div>
     <div class="item-grid">
       <div class="item-card">
         <div class="item-img ph" style="background:#F0EAD8;">Photo</div>
@@ -327,12 +344,12 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </div>
 </div>
 
 <!-- ORDER BAR -->
-<div class="order-bar">
+<div class="order-bar" id="orderBar">
   <div class="order-bar-inner">
     <div>
       <strong id="orderCount">0 items · $0.00</strong>
@@ -344,7 +361,7 @@
 </div>
 
 <!-- SIGNATURE CAKES -->
-<div class="section signature" id="cakes">
+  <!-- <div class="section signature" id="cakes">
   <div class="container">
     <div class="sig-header">
       <p class="eyebrow">Our cakes</p>
@@ -367,7 +384,7 @@
       </div>
     </div>
   </div>
-</div>
+</div> -->
 
 <!-- EMAIL SIGNUP -->
 <div class="email-section" id="list">
@@ -416,6 +433,20 @@
   function toggleMenu(){
     document.getElementById('mobileMenu').classList.toggle('open');
   }
+
+  (function () {
+    var bar = document.getElementById('orderBar');
+    if (!bar) return;
+    function updateOrderBarPinned() {
+      var rect = bar.getBoundingClientRect();
+      var tol = 2;
+      var pinned = Math.abs(rect.bottom - window.innerHeight) < tol;
+      bar.classList.toggle('order-bar--pinned', pinned);
+    }
+    updateOrderBarPinned();
+    window.addEventListener('scroll', updateOrderBarPinned, { passive: true });
+    window.addEventListener('resize', updateOrderBarPinned);
+  })();
 </script>
 </body>
 </html>
