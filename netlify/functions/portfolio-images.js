@@ -2,12 +2,6 @@
  * Lists image files from an ImageKit Media Library folder and returns JSON
  * shaped for portfolio.html (path, title, category, tags).
  *
- * Env (Netlify UI or .env for `netlify dev`):
- *   IMAGEKIT_PRIVATE_KEY   — required (Basic auth username, empty password)
- *   IMAGEKIT_PORTFOLIO_PATH — optional, default "/s27portfolio/"
- *
- * ImageKit: GET https://api.imagekit.io/v1/files
- * https://docs.imagekit.io/api-reference/api-introduction/authentication
  */
 
 const IK_FILES = 'https://api.imagekit.io/v1/files';
