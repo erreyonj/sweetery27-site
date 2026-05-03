@@ -1,0 +1,25 @@
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { defineConfig } from 'vite'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const rootSrc = path.resolve(__dirname, 'src')
+
+export default defineConfig({
+  root: rootSrc,
+  publicDir: path.resolve(__dirname, 'public'),
+  build: {
+    outDir: path.resolve(__dirname, 'dist'),
+    emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        index: path.resolve(rootSrc, 'index.html'),
+        about: path.resolve(rootSrc, 'about.html'),
+        custom: path.resolve(rootSrc, 'custom.html'),
+        form: path.resolve(rootSrc, 'form.html'),
+        portfolio: path.resolve(rootSrc, 'portfolio.html'),
+        privacy: path.resolve(rootSrc, 'privacy.html'),
+      },
+    },
+  },
+})
