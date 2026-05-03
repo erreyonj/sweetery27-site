@@ -127,6 +127,13 @@
     .footer-logo span { color: var(--plum); }
     .footer-copy { font-size: 11px; color: var(--linen); }
 
+    .site-links-wrap { background: none; box-shadow: none; padding: 1rem 1rem 1rem; text-align: center; }
+    .site-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 500; }
+    .site-links li { display: inline-flex; align-items: center; }
+    .site-links li:not(:last-child)::after { content: "·"; color: var(--linen); margin: 0 0.65rem; font-weight: 400; pointer-events: none; }
+    .site-links a { color: var(--mid); text-decoration: underline; text-underline-offset: 0.12em; transition: color 0.2s; }
+    .site-links a:hover { color: var(--plum); }
+
     @media (min-width: 600px) {
       .all-grid { grid-template-columns: repeat(3,1fr); }
       .menu-grid { display: grid; grid-template-columns: repeat(2,1fr); }
@@ -148,7 +155,7 @@
       .all-grid { grid-template-columns: repeat(4,1fr); }
       .cake-detail { display: grid; grid-template-columns: 1fr 1fr; }
       .cake-detail-img { height: auto; min-height: 320px; }
-      .cta-card { margin: 0 2rem 2rem; }
+      .cta-card { margin: 1rem; }
     }
   </style>
 </head>
@@ -156,7 +163,7 @@
 
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo">Sweetery<span> 27</span></div>
+    <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html">About</a></li>
@@ -523,6 +530,14 @@
     <button class="btn-gold" onclick="window.location='form.html'">Submit a custom order inquiry →</button>
     <p class="cta-note">Your slot is not confirmed until we respond and a deposit is received.</p>
   </div>
+
+  <nav class="container site-links-wrap" aria-label="Site links">
+    <ul class="site-links">
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">FAQ</a></li>
+    </ul>
+  </nav>
 
   <footer>
     <div class="footer-inner">
