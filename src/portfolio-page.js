@@ -113,15 +113,15 @@ function initGrid() {
   gridObserver.observe(sentinel)
 }
 
-document.getElementById('filterBar').addEventListener('click', function (e) {
-  var pill = e.target.closest('.filter-pill')
-  if (!pill) return
-  var pills = document.querySelectorAll('.filter-pill')
-  for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active')
-  pill.classList.add('active')
-  currentFilter = pill.dataset.filter
-  initGrid()
-})
+// document.getElementById('filterBar').addEventListener('click', function (e) {
+//   var pill = e.target.closest('.filter-pill')
+//   if (!pill) return
+//   var pills = document.querySelectorAll('.filter-pill')
+//   for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active')
+//   pill.classList.add('active')
+//   currentFilter = pill.dataset.filter
+//   initGrid()
+// })
 
 function toggleMenu() {
   document.getElementById('mobileMenu').classList.toggle('open')

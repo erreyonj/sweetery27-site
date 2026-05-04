@@ -16,7 +16,7 @@ nav { backdrop-filter: blur(8px); }
 .hero-cta-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
 /* FILTER BAR */
-.filter-section { padding: 0 1.5rem 1.75rem; }
+.filter-section { padding: 0 2rem 1.75rem; }
 .filter-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.75rem; }
 .filter-bar { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .filter-pill { font-family: 'Nunito', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; background: var(--white); color: var(--mid); border: 1px solid var(--light); padding: 0.45rem 1rem; border-radius: 100px; cursor: pointer; transition: all 0.18s; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05); }
@@ -24,7 +24,7 @@ nav { backdrop-filter: blur(8px); }
 .filter-pill.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 2px 8px rgba(123, 63, 97, 0.22); }
 
 /* GRID */
-.portfolio-section { padding: 0 1.5rem 4rem; }
+.portfolio-section { padding: 0 2rem 4rem; }
 .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 
 /* PHOTO CARD */
@@ -68,8 +68,6 @@ nav { backdrop-filter: blur(8px); }
 @media (min-width: 640px) {
   .portfolio-hero { margin: 2rem; padding: 3rem 2.5rem; }
   .portfolio-hero h1 { font-size: 42px; }
-  .filter-section { padding: 0 2rem 1.75rem; }
-  .portfolio-section { padding: 0 2rem 4rem; }
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 }
 
@@ -78,5 +76,5 @@ nav { backdrop-filter: blur(8px); }
   .nav-cta { display: block; background: var(--plum); color: #fff !important; padding: 0.5rem 1.1rem; border-radius: 2px; font-size: 10px !important; font-weight: 700 !important; letter-spacing: 0.1em !important; }
   .portfolio-hero { margin: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
   .portfolio-hero h1 { font-size: 48px; }
-  .portfolio-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .portfolio-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 }
