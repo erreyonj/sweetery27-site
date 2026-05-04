@@ -1,0 +1,124 @@
+/* ============================================================
+   Home page (index.html)
+   ============================================================ */
+
+/* HERO */
+.hero-card { margin: 1.5rem; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12); background: var(--white); }
+.hero-photo { height: 300px; overflow: hidden; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero-content { padding: 2.5rem 2rem; }
+.hero-content h1 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
+.hero-content h1 em { font-style: italic; color: var(--plum); }
+.hero-body { font-size: 14px; color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; }
+.hero-text { padding: 2.5rem 2rem; }
+
+.drop-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--blush); color: var(--plum); font-size: 10px; font-weight: 700; padding: 0.35rem 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; border-radius: 2px; }
+.drop-badge .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--plum); animation: pulse 2s infinite; flex-shrink: 0; }
+
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
+.hero h1 em { font-style: italic; color: var(--plum); }
+.hero-sub { font-size: 14px; color: var(--mid); line-height: 1.75; margin-bottom: 0.4rem; }
+.hero-detail { font-size: 12px; color: var(--linen); font-style: italic; margin-bottom: 2rem; }
+
+/* HOW IT WORKS */
+.how { background: var(--bg); }
+.steps { display: flex; gap: 1rem; margin-top: 1.5rem; }
+.step { background: var(--white); border-radius: 10px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+.step-num { font-family: 'Playfair Display', serif; font-size: 30px; color: var(--light); margin-bottom: 0.6rem; line-height: 1; }
+.step-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--dark); margin-bottom: 0.4rem; }
+.step-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+.step-detail { font-size: 11px; color: var(--plum); font-weight: 600; margin-top: 0.5rem; }
+
+/* DROP MENU */
+.drop-section { background: var(--bg); }
+.drop-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; gap: 1rem; flex-wrap: wrap; }
+.drop-meta { font-size: 12px; color: var(--mid); text-align: right; line-height: 1.7; }
+.drop-meta strong { color: var(--plum); font-weight: 600; }
+.drop-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--dark); }
+.menu-label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--linen); border-bottom: 1px solid var(--light); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+
+.item-grid { display: flex; gap: 0.85rem; }
+.item-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); display: flex; }
+.item-img { width: 110px; min-height: 110px; flex-shrink: 0; overflow: hidden; }
+.item-img img { width: 100%; height: 100%; object-fit: cover; }
+.item-img.ph { display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--linen); }
+.item-body { padding: 1rem 1.1rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.item-tag { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.25rem; }
+.item-name { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 400; color: var(--dark); margin-bottom: 0.25rem; }
+.item-desc { font-size: 12px; color: var(--mid); line-height: 1.5; margin-bottom: 0.75rem; }
+.item-footer { display: flex; justify-content: space-between; align-items: center; }
+.item-price { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--dark); }
+
+.qty { display: flex; align-items: center; gap: 6px; }
+.qty button { width: 26px; height: 26px; border: 1px solid var(--light); background: transparent; cursor: pointer; font-size: 15px; color: var(--dark); display: flex; align-items: center; justify-content: center; border-radius: 2px; font-family: 'Nunito', sans-serif; }
+.qty button:hover { border-color: var(--plum); color: var(--plum); }
+.qty span { font-size: 12px; min-width: 14px; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 600; }
+
+/* PANEL */
+.panel { background: var(--white); border-radius: 12px; padding: 2rem 1.75rem; box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08); margin: 0 1.5rem 1.5rem; max-width: 1080px; }
+.panel h2 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; margin-bottom: 0.5rem; }
+.panel h2 em { font-style: italic; color: var(--plum); }
+.panel p { font-size: 14px; color: var(--mid); line-height: 1.75; margin-bottom: 1.25rem; }
+.panel-wrap { max-width: 1080px; margin: 0 auto; }
+
+/* ORDER BAR */
+.order-bar { background: var(--dark); color: #fff; padding: 0.85rem 0; position: sticky; bottom: 0; z-index: 50; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15); }
+.order-bar-inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.order-bar strong { font-size: 13px; font-weight: 600; }
+.order-bar p { font-size: 11px; opacity: 0.55; margin-top: 1px; }
+.order-checkout { background: var(--white); color: var(--dark); border: none; padding: 0.55rem 1.25rem; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; white-space: nowrap; }
+
+/* SIGNATURE CAKES */
+.signature { background: var(--bg); }
+.sig-header { margin-bottom: 1.5rem; }
+.sig-header h2 { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 400; color: var(--dark); margin-bottom: 0.35rem; }
+.sig-desc { font-size: 13px; color: var(--mid); line-height: 1.7; margin-top: 0.75rem; }
+.flavor-grid { display: flex; flex-direction: column; gap: 0.85rem; }
+.flavor-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); }
+.flavor-img { height: 220px; overflow: hidden; }
+.flavor-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.flavor-card:hover .flavor-img img { transform: scale(1.03); }
+.flavor-body { padding: 1rem 1.25rem 1.25rem; }
+.flavor-type { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--linen); margin-bottom: 0.25rem; }
+.flavor-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 400; color: var(--dark); margin-bottom: 0.25rem; }
+.flavor-note { font-size: 12px; color: var(--mid); line-height: 1.55; }
+
+/* EMAIL */
+.email-section { background: var(--white); margin: 1.5rem; border-radius: 12px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1); padding: 3rem 2rem; text-align: center; }
+.email-section h2 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; color: var(--dark); margin-bottom: 0.6rem; }
+.email-section h2 em { font-style: italic; color: var(--plum); }
+.email-sub { font-size: 13px; color: var(--mid); margin-bottom: 2rem; line-height: 1.7; }
+.email-form { display: flex; max-width: 400px; margin: 0 auto 1.25rem; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08); border-radius: 3px; overflow: hidden; }
+.email-form input { flex: 1; padding: 0.75rem 1rem; border: 1px solid var(--light); border-right: none; font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--dark); outline: none; background: var(--white); min-width: 0; }
+.email-form input::placeholder { color: var(--linen); }
+.email-form button { background: var(--dark); color: #fff; border: none; padding: 0.75rem 1.1rem; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+.email-form button:hover { background: var(--plum); }
+.email-perks { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.email-perk { font-size: 11px; color: var(--linen); }
+
+/* LIST FORM */
+.list-form { display: flex; flex-direction: column; gap: 0.75rem; max-width: 420px; }
+.list-form input[type="email"] { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--light); border-radius: 6px; font-family: 'Nunito', sans-serif; font-size: 14px; }
+.list-form input:focus { outline: none; border-color: var(--plum); }
+.list-form button[type="submit"] { align-self: flex-start; }
+
+/* TABLET */
+@media (min-width: 640px) {
+  .hero-card { margin: 2rem; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-photo { height: auto; min-height: 420px; }
+  .hero-content { padding: 4rem 3rem; display: flex; flex-direction: column; justify-content: center; }
+  .hero-content h1 { font-size: 42px; }
+  .panel { margin: 0 2rem 2rem; padding: 2.5rem 2.5rem; }
+}
+
+/* DESKTOP */
+@media (min-width: 900px) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; margin: 2rem; }
+  .hero-photo { height: 560px; }
+  .hero-text { padding: 4rem 3.5rem; }
+  .hero h1 { font-size: 48px; }
+  .item-grid { grid-template-columns: repeat(3, 1fr); }
+  .item-card { flex-direction: column; }
+  .item-img { width: 100%; height: 180px; }
+  .drop-title { font-size: 32px; }
+}
