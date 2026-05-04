@@ -1,0 +1,50 @@
+/* ============================================================
+   Success page (success.html)
+   Uses the simple header and a centered confirmation card.
+   ============================================================ */
+
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+
+.simple-header { position: sticky; top: 0; z-index: 100; background: rgba(255, 255, 255, 0.97); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07); backdrop-filter: blur(8px); }
+.simple-header-inner { max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.nav-home { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); transition: color 0.2s; white-space: nowrap; }
+.nav-home:hover { color: var(--plum); }
+
+.success-wrap { flex: 1; padding: 2rem 1rem 2.5rem; display: flex; align-items: flex-start; justify-content: center; }
+.success-card { width: 100%; max-width: 560px; background: var(--white); border-radius: 14px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); padding: 2rem 1.5rem 2.25rem; text-align: center; }
+
+.success-check { color: var(--plum); margin: 0 auto 0.5rem; display: inline-flex; }
+
+.success-card h1 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; line-height: 1.15; color: var(--dark); margin: 0.4rem 0 0.65rem; }
+.success-sub { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 1.5rem; }
+
+.success-summary { margin: 0 0 1.25rem; border: 1px solid var(--light); border-radius: 10px; padding: 1rem 1.1rem; background: var(--bg); text-align: left; }
+
+.success-items { list-style: none; margin: 0; padding: 0; }
+.success-item { display: grid; grid-template-columns: 1fr auto auto; gap: 0.85rem; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px dashed var(--light); font-size: 13px; color: var(--dark); }
+.success-item:last-child { border-bottom: none; }
+.success-item-name { font-weight: 500; }
+.success-item-qty { color: var(--mid); font-size: 12px; font-weight: 600; }
+.success-item-amount { font-weight: 600; }
+
+.success-total { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 0.75rem; margin-bottom: 0.5rem; border-bottom: 1px solid var(--light); }
+.success-total-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); }
+.success-total-amount { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--dark); }
+
+.success-email { font-size: 12px; color: var(--mid); margin: 0.75rem 0 0; }
+
+.success-note { font-size: 12px; color: var(--mid); background: var(--bg); border-left: 3px solid var(--linen); padding: 0.65rem 0.85rem; border-radius: 4px; text-align: left; margin-bottom: 1.25rem; }
+.success-error { font-size: 13px; color: #842029; background: #fdecec; border: 1px solid #f5c2c7; padding: 0.6rem 0.8rem; border-radius: 6px; margin-bottom: 1rem; }
+
+.success-actions { display: flex; justify-content: center; }
+.success-actions .btn-dark { padding: 0.9rem 1.5rem; font-size: 12px; }
+
+.success-card[data-state="loading"] .success-check { opacity: 0.35; }
+
+footer { margin-top: auto; }
+
+@media (min-width: 640px) {
+  .success-wrap { padding: 3rem 1.5rem 3rem; }
+  .success-card { padding: 2.5rem 2.5rem 2.75rem; }
+  .success-card h1 { font-size: 34px; }
+}

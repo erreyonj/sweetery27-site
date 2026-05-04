@@ -66,7 +66,9 @@
 .order-bar-inner { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .order-bar strong { font-size: 13px; font-weight: 600; }
 .order-bar p { font-size: 11px; opacity: 0.55; margin-top: 1px; }
-.order-checkout { background: var(--white); color: var(--dark); border: none; padding: 0.55rem 1.25rem; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; white-space: nowrap; }
+.order-checkout { background: var(--white); color: var(--dark); border: none; padding: 0.55rem 1.25rem; font-family: 'Nunito', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 2px; white-space: nowrap; transition: opacity 0.15s ease; }
+.order-checkout:disabled { opacity: 0.6; cursor: progress; }
+.order-error { color: #ffb3b3; font-size: 11px; margin-top: 4px; }
 
 /* SIGNATURE CAKES */
 .signature { background: var(--bg); }

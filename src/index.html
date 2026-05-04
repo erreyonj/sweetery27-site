@@ -94,7 +94,7 @@
     </div>
     <div class="menu-label">Cake slices &nbsp;·&nbsp; 8" two-layer &nbsp;·&nbsp; ~12 slices per cake</div>
     <div class="item-grid">
-      <div class="item-card">
+      <div class="item-card" data-item-id="bb-vanilla">
         <div class="item-img ph" style="background:#F5EDE0;">Photo</div>
         <div class="item-body">
           <div>
@@ -104,11 +104,11 @@
           </div>
           <div class="item-footer">
             <p class="item-price">$8</p>
-            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+            <div class="qty"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><span>0</span><button type="button" data-delta="+1" aria-label="Increase quantity">+</button></div>
           </div>
         </div>
       </div>
-      <div class="item-card">
+      <div class="item-card" data-item-id="strawberry-bc">
         <div class="item-img ph" style="background:#F7E0E6;">Photo</div>
         <div class="item-body">
           <div>
@@ -118,11 +118,11 @@
           </div>
           <div class="item-footer">
             <p class="item-price">$8</p>
-            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+            <div class="qty"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><span>0</span><button type="button" data-delta="+1" aria-label="Increase quantity">+</button></div>
           </div>
         </div>
       </div>
-      <div class="item-card">
+      <div class="item-card" data-item-id="chocolate-mocha">
         <div class="item-img ph" style="background:#E8DDD6;">Photo</div>
         <div class="item-body">
           <div>
@@ -132,7 +132,7 @@
           </div>
           <div class="item-footer">
             <p class="item-price">$9</p>
-            <div class="qty"><button onclick="adj(this,-1)">−</button><span>0</span><button onclick="adj(this,1)">+</button></div>
+            <div class="qty"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><span>0</span><button type="button" data-delta="+1" aria-label="Increase quantity">+</button></div>
           </div>
         </div>
       </div>
@@ -146,9 +146,9 @@
     <div>
       <strong id="orderCount">0 items · $0.00</strong>
       <p>Pickup: June · 12–2 PM · Madison, WI</p>
+      <p id="orderError" class="order-error" role="alert" hidden></p>
     </div>
-    <!-- ===== STAN STORE LINK: Replace onclick with window.location='YOUR_STAN_STORE_URL' ===== -->
-    <button class="order-checkout" onclick="alert('Stan Store link coming soon!')">Checkout →</button>
+    <button type="button" id="checkoutBtn" class="order-checkout">Checkout →</button>
   </div>
 </div>
 
@@ -186,22 +186,6 @@
 <script>
   function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
 </script>
-<script>
-  const prices=[8,8,9,4,4];
-  const qtys=[0,0,0,0,0];
-  function adj(btn,delta){
-    const card=btn.closest('.item-card');
-    const all=[...document.querySelectorAll('.item-card')];
-    const idx=all.indexOf(card);
-    qtys[idx]=Math.max(0,qtys[idx]+delta);
-    card.querySelector('.qty span').textContent=qtys[idx];
-    const total=qtys.reduce((s,q,i)=>s+q*prices[i],0);
-    const count=qtys.reduce((s,q)=>s+q,0);
-    document.getElementById('orderCount').textContent=count===0?'0 items · $0.00':`${count} item${count!==1?'s':''} · $${total.toFixed(2)}`;
-  }
-  function toggleMenu(){
-    document.getElementById('mobileMenu').classList.toggle('open');
-  }
-</script>
+<script type="module" src="./checkout.js"></script>
 </body>
 </html>
