@@ -18,145 +18,98 @@
     <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
     <!-- <div class="nav-logo"><img src="sw27-logo-icon.png" /></div> -->
     <ul class="nav-links">
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#drop">This drop</a></li>
+      <li><a href="index.html" class="active">Home</a></li>
       <li><a href="portfolio.html">Portfolio</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="custom.html">Custom & catering</a></li>
-      <!-- ===== STAN STORE LINK: Replace href below with your Stan Store link ===== -->
-      <li><a href="#list" class="nav-cta">Join the list</a></li>
+      <li><a href="index.html#list" class="nav-cta">Join the list</a></li>
     </ul>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#how" onclick="toggleMenu()">How it works</a>
-    <a href="#drop" onclick="toggleMenu()">This drop</a>
+    <a href="index.html" class="active" onclick="toggleMenu()">Home</a>
     <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
     <a href="about.html" onclick="toggleMenu()">About</a>
     <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
-    <a href="#list" onclick="toggleMenu()">Join the list</a>
+    <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<div class="hero-card">
-  <div class="hero-photo"><img src="./photo-cake-tiered.jpg" alt="Celebration cake by Sweetery 27" /></div>
-  <div class="hero-content">
+<section class="hero-card" aria-label="Celebration cake by Sweetery 27">
+  <div class="hero-content-card">
     <p class="eyebrow">Madison, WI · Small-batch studio</p>
-    <h1>Desserts worth<br><em>slowing down for.</em></h1>
-    <p class="hero-body">Monthly drops on the 27th, a signature cake collection, and limited custom &amp; catering orders — all made with real ingredients and zero shortcuts.</p>
+    <h1>Your elevated<br><em>bakery.</em></h1>
+    <p class="hero-body">Sweetery 27 is your elevated bakery. Sophisticated, but always flavor first. We bake with butter and avocado oil. No seed oils, ever. Because who needs the added inflammation?</p>
     <div class="btn-row">
-      <button type="button" class="btn-dark" onclick="window.location='index.html#drop'">View the drop</button>
-      <button type="button" class="btn-ghost" onclick="window.location='index.html#list'">Join the list</button>
+      <button type="button" class="btn-dark" onclick="window.location='portfolio.html'">View our work →</button>
+      <button type="button" class="btn-ghost" onclick="window.location='form.html'">Get in touch →</button>
     </div>
   </div>
-</div>
+</section>
 
-<!-- HOW IT WORKS -->
-<div class="section how" id="how">
+<!-- PORTFOLIO STRIP -->
+<div class="section work-strip">
   <div class="container">
-    <p class="eyebrow">How it works</p>
+    <div class="work-strip-head">
+      <p class="eyebrow">Our work</p>
+      <a class="work-strip-link" href="portfolio.html">View full portfolio →</a>
+    </div>
     <div class="gold-rule"></div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-title">Menu drops on the 27th</div>
-        <p class="step-desc">A new menu every 27th — three cake flavors and a couple of curated treats. Limited quantities, no overbaking.</p>
-        <p class="step-detail">Drop date · May 27</p>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-title">Preorder your desserts</div>
-        <p class="step-desc">Choose your flavors and pay upfront. Your order is locked in — no guessing, no sell-outs after the fact.</p>
-        <p class="step-detail">Slices from $8 · Treats from $4</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-title">Pickup the following week</div>
-        <p class="step-desc">Swing by during your pickup window — usually a Saturday or Sunday, 12–2 PM in Madison, WI.</p>
-        <p class="step-detail">Madison, WI · Pickup TBD</p>
-      </div>
-    </div>
+  </div>
+  <div class="work-track">
+    <figure class="work-item">
+      <img src="./photo-cake-tiered.jpg" alt="Tiered celebration cake" />
+      <figcaption>Cakes</figcaption>
+    </figure>
+    <figure class="work-item">
+      <img src="./photo-cookies.jpg" alt="Cookies" />
+      <figcaption>Cookies</figcaption>
+    </figure>
+    <figure class="work-item">
+      <img src="./photo-crispy.jpg" alt="Tray bakes and bars" />
+      <figcaption>Bars</figcaption>
+    </figure>
+    <figure class="work-item">
+      <img src="./photo-poundcake.jpg" alt="Pound cake loaf" />
+      <figcaption>Loaves</figcaption>
+    </figure>
+    <figure class="work-item">
+      <img src="./photo-shooters-1.jpg" alt="Dessert shooters" />
+      <figcaption>Shooters</figcaption>
+    </figure>
   </div>
 </div>
 
-<!-- CURRENT DROP -->
-<div class="section drop-section" id="drop">
+<!-- HOW TO WORK WITH US -->
+<div class="section work-with-us">
   <div class="container">
-    <div class="drop-header">
-      <div>
-        <p class="eyebrow">Current drop</p>
-        <p class="drop-title">June drop</p>
+    <p class="eyebrow">How to work with us</p>
+    <div class="gold-rule"></div>
+    <h2 class="wwu-title">How to work with us</h2>
+    <p class="wwu-sub">Whether you're ordering for a special occasion or looking for a wholesale partner, we'd love to hear from you.</p>
+    <div class="wwu-cards">
+      <div class="wwu-card">
+        <p class="wwu-card-title">For individuals</p>
+        <p class="wwu-card-body">Custom cakes, catering spreads, and treats for any occasion. Submit an inquiry and we'll get back to you within 48 hours.</p>
+        <a class="btn-dark" href="form.html">Get in touch →</a>
       </div>
-      <div class="drop-meta">Orders open: <strong>May 27</strong><br>Pickup: <strong>TBD · 12–2 PM</strong><br>Location: <strong>Madison, WI</strong></div>
-    </div>
-    <div class="menu-label">Cake slices &nbsp;·&nbsp; 8" two-layer &nbsp;·&nbsp; ~12 slices per cake</div>
-    <div class="item-grid">
-      <div class="item-card" data-item-id="bb-vanilla">
-        <div class="item-img ph" style="background:#F5EDE0;">Photo</div>
-        <div class="item-body">
-          <div>
-            <p class="item-tag">Balanced · Signature</p>
-            <p class="item-name">Brown Butter Vanilla</p>
-            <p class="item-desc">Classic but elevated — rich brown butter cake with silky vanilla buttercream.</p>
-          </div>
-          <div class="item-footer">
-            <p class="item-price">$8</p>
-            <div class="qty"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><span>0</span><button type="button" data-delta="+1" aria-label="Increase quantity">+</button></div>
-          </div>
-        </div>
-      </div>
-      <div class="item-card" data-item-id="strawberry-bc">
-        <div class="item-img ph" style="background:#F7E0E6;">Photo</div>
-        <div class="item-body">
-          <div>
-            <p class="item-tag">Light · Bright</p>
-            <p class="item-name">Strawberry Buttercream</p>
-            <p class="item-desc">Freeze-dried strawberries folded into a bright, fruity buttercream on a soft vanilla base.</p>
-          </div>
-          <div class="item-footer">
-            <p class="item-price">$8</p>
-            <div class="qty"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><span>0</span><button type="button" data-delta="+1" aria-label="Increase quantity">+</button></div>
-          </div>
-        </div>
-      </div>
-      <div class="item-card" data-item-id="chocolate-mocha">
-        <div class="item-img ph" style="background:#E8DDD6;">Photo</div>
-        <div class="item-body">
-          <div>
-            <p class="item-tag">Rich · Decadent</p>
-            <p class="item-name">Chocolate Mocha</p>
-            <p class="item-desc">Deep chocolate cake layered with mocha buttercream. For the ones who mean it.</p>
-          </div>
-          <div class="item-footer">
-            <p class="item-price">$9</p>
-            <div class="qty"><button type="button" data-delta="-1" aria-label="Decrease quantity">−</button><span>0</span><button type="button" data-delta="+1" aria-label="Increase quantity">+</button></div>
-          </div>
-        </div>
+      <div class="wwu-card">
+        <p class="wwu-card-title">For wholesale</p>
+        <p class="wwu-card-body">We're actively looking for kitchen partnerships in the Madison area. If you're a café, restaurant, or event space interested in carrying Sweetery 27 products, let's talk.</p>
+        <a class="btn-ghost" href="form.html">Let's talk →</a>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- ORDER BAR -->
-<div class="order-bar">
-  <div class="order-bar-inner">
-    <div>
-      <strong id="orderCount">0 items · $0.00</strong>
-      <p>Pickup: June · 12–2 PM · Madison, WI</p>
-      <p id="orderError" class="order-error" role="alert" hidden></p>
-    </div>
-    <button type="button" id="checkoutBtn" class="order-checkout">Checkout →</button>
   </div>
 </div>
 
 <!-- EMAIL SIGNUP -->
 <div class="email-section" id="list">
   <p class="eyebrow">Early access</p>
-  <h2>Join <em>the 27 list.</em></h2>
-  <p class="email-sub">Get notified before each drop goes public.<br>No spam — just the 27th, every month.</p>
+  <h2>Stay in <em>the loop.</em></h2>
+  <p class="email-sub">New menus, open order windows, pop-ups, and the occasional test kitchen update. No spam, just the good stuff.</p>
   <div class="email-form">
     <input type="email" placeholder="your@email.com" />
     <button>Get early access</button>
@@ -168,24 +121,38 @@
   </div>
 </div>
 
-<nav class="container site-links-wrap" aria-label="Site links">
-  <ul class="site-links">
-    <li><a href="privacy.html">Privacy</a></li>
-    <li><a href="#">Contact Us</a></li>
-    <li><a href="#">FAQ</a></li>
-  </ul>
-</nav>
-
-<footer>
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div class="footer-brand">
+      <div class="footer-logo">Sweetery<span> 27</span></div>
+      <p class="footer-tagline">Small-batch cake studio · Madison, WI</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Explore</p>
+      <ul class="footer-col-links">
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="custom.html">Custom &amp; catering</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-col-links">
+        <li><a href="form.html">Get in touch</a></li>
+        <li><a href="mailto:sweetery27@gmail.com">sweetery27@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
   <div class="footer-inner">
-    <div class="footer-logo">Sweetery<span> 27</span></div>
-    <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
+    <div class="footer-copy">Sweetery 27 LLC · Madison, WI · © 2026</div>
+    <ul class="footer-legal">
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
   </div>
 </footer>
 
 <script>
   function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
 </script>
-<script type="module" src="./checkout.js"></script>
 </body>
 </html>

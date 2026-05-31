@@ -23,8 +23,30 @@ nav { backdrop-filter: blur(8px); }
 .filter-pill:hover { border-color: var(--plum); color: var(--plum); }
 .filter-pill.active { background: var(--plum); color: #fff; border-color: var(--plum); box-shadow: 0 2px 8px rgba(123, 63, 97, 0.22); }
 
-/* GRID */
+/* ACCORDION SECTIONS */
 .portfolio-section { padding: 0 2rem 4rem; }
+.accordion { margin-bottom: 1.5rem; }
+.accordion-header {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--light);
+  padding: 0.65rem 0;
+  cursor: pointer;
+  text-align: left;
+}
+.accordion-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--dark); }
+.accordion-carat { font-size: 16px; line-height: 1; color: var(--plum); transition: transform 0.25s ease; }
+.accordion.collapsed .accordion-carat { transform: rotate(-90deg); }
+.accordion-panel { display: none; padding-top: 1.5rem; }
+.accordion-panel.open { display: block; }
+
+/* GRID */
 .portfolio-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
 
 /* PHOTO CARD */

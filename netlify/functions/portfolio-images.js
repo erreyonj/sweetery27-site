@@ -37,7 +37,14 @@ function stripExtension(filename) {
   return filename.slice(0, i).replace(/[-_]+/g, ' ').trim();
 }
 
-function mapItem(file) {
+function joinFolder(base, sub) {
+  let b = (base || '').replace(/\/+$/, '');
+  let s = (sub || '').replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!s) return b ? b + '/' : '/';
+  return (b ? b + '/' : '/') + s + '/';
+}
+
+function mapItem(file, folder) {
   const meta = file.customMetadata && typeof file.customMetadata === 'object'
     ? file.customMetadata
     : {};
@@ -63,6 +70,7 @@ function mapItem(file) {
     path: file.filePath,
     title,
     category,
+    folder: folder || '',
     tags,
   };
 }
@@ -92,13 +100,19 @@ exports.handler = async (event) => {
     process.env.IMAGEKIT_PORTFOLIO_PATH ||
     process.env.VITE_IMAGEKIT_PORTFOLIO_PATH ||
     '';
-  const folderPath = normalizeFolderPath(folderRaw);
-  if (!folderPath) {
+  const basePath = normalizeFolderPath(folderRaw);
+  if (!basePath) {
     return json(500, {
       message:
         'Set IMAGEKIT_PORTFOLIO_PATH (or VITE_IMAGEKIT_PORTFOLIO_PATH) in Netlify env to your Media Library folder path (no default in repo; avoids secrets scan false positives).',
     });
   }
+
+  // Optional ?folder= subfolder (e.g. "wedding-cakes" or "catering").
+  // Reject path traversal / absolute escapes; only allow simple segments.
+  const subFolderRaw = (event.queryStringParameters && event.queryStringParameters.folder) || '';
+  const subFolder = String(subFolderRaw).replace(/[^a-zA-Z0-9/_-]/g, '').replace(/\.\.+/g, '');
+  const folderPath = subFolder ? joinFolder(basePath, subFolder) : basePath;
 
   const auth =
     'Basic ' + Buffer.from(privateKey + ':', 'utf8').toString('base64');
@@ -147,7 +161,7 @@ exports.handler = async (event) => {
 
       for (const item of data) {
         if (item && item.type === 'file' && item.fileType === 'image') {
-          aggregated.push(mapItem(item));
+          aggregated.push(mapItem(item, subFolder));
         }
       }
 

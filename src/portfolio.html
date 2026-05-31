@@ -15,9 +15,9 @@
     <div class="nav-logo"><img src="./sw27-logo-icon.png" alt="Sweetery 27" /></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="custom.html">Custom &amp; Catering</a></li>
       <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="custom.html">Custom & catering</a></li>
       <li><a href="index.html#list" class="nav-cta">Join the list</a></li>
     </ul>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -26,9 +26,9 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="index.html" onclick="toggleMenu()">Home</a>
-    <a href="about.html" onclick="toggleMenu()">About</a>
-    <a href="custom.html" onclick="toggleMenu()">Custom &amp; Catering</a>
     <a href="portfolio.html" class="active" onclick="toggleMenu()">Portfolio</a>
+    <a href="about.html" onclick="toggleMenu()">About</a>
+    <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
     <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
   </div>
 </nav>
@@ -44,7 +44,7 @@
     <p>From monthly drop flavors to fully custom celebration cakes — here's a look at what we make. Real ingredients, intentional design, and always made fresh.</p>
     <div class="hero-cta-row">
       <button class="btn-dark" onclick="window.location='form.html'">Request a custom order</button>
-      <button class="btn-ghost" onclick="window.location='index.html#drop'">View current drop</button>
+      <button class="btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View our work</button>
     </div>
   </div>
 </div>
@@ -66,31 +66,53 @@
   </div>
 </div> -->
 
-<!-- PORTFOLIO GRID -->
-<div class="portfolio-section">
-  <div class="portfolio-grid" id="portfolioGrid"></div>
+<!-- PORTFOLIO SECTIONS -->
+<div class="portfolio-section" id="work">
 
-  <div class="portfolio-empty" id="portfolioEmpty">
-    <p class="portfolio-empty-title">Nothing here yet.</p>
-    <p class="portfolio-empty-sub">Check back soon — more work is on the way.</p>
-  </div>
+  <!-- WEDDING CAKES -->
+  <section class="accordion" id="weddingAccordion">
+    <button class="accordion-header" type="button" aria-expanded="true" data-target="weddingPanel">
+      <span class="accordion-title">Wedding Cakes</span>
+      <span class="accordion-carat" aria-hidden="true">˅</span>
+    </button>
+    <div class="accordion-panel open" id="weddingPanel">
+      <div class="portfolio-grid" id="weddingGrid"></div>
+      <div class="portfolio-empty" id="weddingEmpty">
+        <p class="portfolio-empty-title">Nothing here yet.</p>
+        <p class="portfolio-empty-sub">Check back soon — more work is on the way.</p>
+      </div>
+      <div class="load-sentinel" id="weddingSentinel"></div>
+    </div>
+  </section>
 
-  <!-- Sentinel watched by IntersectionObserver to trigger the next batch -->
-  <div class="load-sentinel" id="loadSentinel"></div>
+  <!-- CATERING -->
+  <section class="accordion" id="cateringAccordion">
+    <button class="accordion-header" type="button" aria-expanded="true" data-target="cateringPanel">
+      <span class="accordion-title">Catering</span>
+      <span class="accordion-carat" aria-hidden="true">˅</span>
+    </button>
+    <div class="accordion-panel open" id="cateringPanel">
+      <div class="portfolio-grid" id="cateringGrid"></div>
+      <div class="portfolio-empty" id="cateringEmpty">
+        <p class="portfolio-empty-title">Nothing here yet.</p>
+        <p class="portfolio-empty-sub">Check back soon — more work is on the way.</p>
+      </div>
+      <div class="load-sentinel" id="cateringSentinel"></div>
+    </div>
+  </section>
+
 </div>
 
 <nav class="container site-links-wrap" aria-label="Site links">
   <ul class="site-links">
     <li><a href="privacy.html">Privacy</a></li>
-    <li><a href="#">Contact Us</a></li>
-    <li><a href="#">FAQ</a></li>
   </ul>
 </nav>
 
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">Sweetery<span> 27</span></div>
-    <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
+    <div class="footer-copy">Sweetery 27 LLC · Madison, WI · © 2026</div>
   </div>
 </footer>
 
