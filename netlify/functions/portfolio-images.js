@@ -108,7 +108,7 @@ exports.handler = async (event) => {
     });
   }
 
-  // Optional ?folder= subfolder (e.g. "wedding-cakes" or "catering").
+  // Optional ?folder= subfolder (e.g. "cakes" or "catering").
   // Reject path traversal / absolute escapes; only allow simple segments.
   const subFolderRaw = (event.queryStringParameters && event.queryStringParameters.folder) || '';
   const subFolder = String(subFolderRaw).replace(/[^a-zA-Z0-9/_-]/g, '').replace(/\.\.+/g, '');

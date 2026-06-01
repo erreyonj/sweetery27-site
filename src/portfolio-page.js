@@ -3,7 +3,7 @@ import { IMAGEKIT_CONFIG, PORTFOLIO_IMAGES } from './portfolio-data.js'
 var PAGE_SIZE = 8
 
 var SECTIONS = [
-  { folder: 'wedding-cakes', gridId: 'weddingGrid', emptyId: 'weddingEmpty', sentinelId: 'weddingSentinel', data: [], page: 0, observer: null },
+  { folder: 'cakes', gridId: 'cakesGrid', emptyId: 'cakesEmpty', sentinelId: 'cakesSentinel', data: [], page: 0, observer: null },
   { folder: 'catering', gridId: 'cateringGrid', emptyId: 'cateringEmpty', sentinelId: 'cateringSentinel', data: [], page: 0, observer: null },
 ]
 
