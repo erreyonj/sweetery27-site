@@ -170,52 +170,12 @@
 .wwu-card-body { font-size: var(--text-sm); color: var(--mid); line-height: 1.7; margin-bottom: 1.25rem; }
 .wwu-card .btn-dark, .wwu-card .btn-ghost { display: inline-block; }
 
-/* FOOTER COLUMNS */
-.site-footer {
-  min-height: 350px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: var(--plum);
-  color: #fff;
-  border-top: none;
-}
-.site-footer .footer-logo { color: #fff; }
-.site-footer .footer-logo span { color: var(--blush); }
-.site-footer .footer-tagline { color: rgba(255, 255, 255, 0.72); }
-.site-footer .footer-col-title { color: rgba(255, 255, 255, 0.55); }
-.site-footer .footer-col-links a { color: rgba(255, 255, 255, 0.88); }
-.site-footer .footer-col-links a:hover { color: #fff; }
-.footer-cols { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.5rem 1.5rem; display: grid; grid-template-columns: 1fr; gap: 2rem; width: 100%; }
-.footer-brand .footer-logo { margin-bottom: 0.5rem; }
-.footer-tagline { font-size: var(--text-xs); line-height: 1.6; }
-.footer-col-title { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.85rem; }
-.footer-col-links { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; padding: 0; margin: 0; }
-.footer-col-links a { font-size: var(--text-sm); transition: color 0.2s; }
-.site-footer .footer-inner {
-  max-width: 1080px;
-  margin: 0 auto;
-  width: 100%;
-  padding: 1.25rem 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-}
-.site-footer .footer-copy { color: rgba(255, 255, 255, 0.55); font-size: var(--text-xs); }
-.footer-legal { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; padding: 0; margin: 0; font-size: var(--text-sm); }
-.footer-legal a { color: rgba(255, 255, 255, 0.72); text-decoration: underline; text-underline-offset: 0.12em; transition: color 0.2s; }
-.footer-legal a:hover { color: #fff; }
-
 /* TABLET */
 @media (min-width: 640px) {
   .hero-card { min-height: 560px; padding: 3rem 2rem; }
   .hero-content-card { max-width: 480px; padding: 3rem 2.5rem; }
   .panel { margin: 0 2rem 2rem; padding: 2.5rem 2.5rem; }
   .wwu-cards { grid-template-columns: 1fr 1fr; }
-  .footer-cols { grid-template-columns: 2fr 1fr 1fr; }
   .work-item, .work-item img { width: 260px; }
   .work-item img { height: 320px; }
 }
