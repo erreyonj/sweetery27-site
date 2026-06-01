@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "gen:deposit-link": "node scripts/gen-deposit-link.js"
   },
   "devDependencies": {
     "vite": "^8.0.10"

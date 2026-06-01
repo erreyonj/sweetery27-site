@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay Your Deposit — Sweetery 27</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/global.css" />
+  <link rel="stylesheet" href="./styles/pay-deposit.css" />
+</head>
+<body>
+
+<header class="simple-header">
+  <div class="simple-header-inner">
+    <a href="index.html" class="nav-logo">Sweetery<span> 27</span></a>
+    <a href="index.html" class="nav-home">Home</a>
+  </div>
+</header>
+
+<main class="deposit-wrap">
+  <article class="deposit-card" aria-labelledby="deposit-title">
+    <p class="eyebrow">Custom order</p>
+    <h1 id="deposit-title">Confirm your <em>deposit</em></h1>
+    <p class="deposit-sub">Review your deposit details below, then continue to our secure Stripe payment page.</p>
+
+    <dl class="deposit-details" data-empty="true">
+      <div class="deposit-row">
+        <dt>Order reference</dt>
+        <dd data-field="order">—</dd>
+      </div>
+      <div class="deposit-row">
+        <dt>Deposit amount</dt>
+        <dd data-field="amount">—</dd>
+      </div>
+      <div class="deposit-row">
+        <dt>Email on file</dt>
+        <dd data-field="email">—</dd>
+      </div>
+      <div class="deposit-row">
+        <dt>Link expires</dt>
+        <dd data-field="exp">—</dd>
+      </div>
+    </dl>
+
+    <p class="deposit-note" data-field="note" hidden></p>
+    <p class="deposit-error" data-field="error" role="alert" hidden></p>
+
+    <div class="deposit-actions">
+      <button type="button" id="payDepositBtn" class="btn-dark" disabled>
+        Continue to secure payment →
+      </button>
+      <p class="deposit-small">You'll be redirected to Stripe to complete your deposit. Your card info never touches our servers.</p>
+    </div>
+  </article>
+</main>
+
+<div id="site-footer"></div>
+
+<script type="module" src="./layout.js"></script>
+<script type="module" src="./pay-deposit.js"></script>
+
+</body>
+</html>

@@ -9,6 +9,11 @@
   status = 200
 
 [[redirects]]
+  from = "/deposit"
+  to = "/pay-deposit.html"
+  status = 301
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200

@@ -1,9 +1,11 @@
-import { IMAGEKIT_CONFIG, PORTFOLIO_IMAGES, replacePortfolioImages } from './portfolio-data.js'
+import { IMAGEKIT_CONFIG, PORTFOLIO_IMAGES } from './portfolio-data.js'
 
-var currentFilter = 'All'
-var currentPage = 0
 var PAGE_SIZE = 8
-var gridObserver = null
+
+var SECTIONS = [
+  { folder: 'cakes', gridId: 'cakesGrid', emptyId: 'cakesEmpty', sentinelId: 'cakesSentinel', data: [], page: 0, observer: null },
+  { folder: 'catering', gridId: 'cateringGrid', emptyId: 'cateringEmpty', sentinelId: 'cateringSentinel', data: [], page: 0, observer: null },
+]
 
 function isLocalAssetPath(p) {
   return typeof p === 'string' && (p.startsWith('./') || p.startsWith('../'))
@@ -13,13 +15,6 @@ function ikUrl(path, w, h) {
   var base = (IMAGEKIT_CONFIG.urlEndpoint || '').replace(/\/$/, '')
   var p = path.charAt(0) === '/' ? path : '/' + path
   return base + p + '?tr=w-' + w + ',h-' + h + ',q-auto,f-auto,fo-auto'
-}
-
-function getFilteredImages() {
-  if (currentFilter === 'All') return PORTFOLIO_IMAGES
-  return PORTFOLIO_IMAGES.filter(function (img) {
-    return img.category === currentFilter
-  })
 }
 
 function createPhotoCard(item) {
@@ -53,94 +48,100 @@ function createPhotoCard(item) {
     card.classList.remove('skeleton')
   })
 
-  var overlay = document.createElement('div')
-  overlay.className = 'photo-card-overlay'
-  overlay.innerHTML =
-    '<p class="photo-overlay-title">' + (item.title || '') + '</p>' +
-    '<span class="photo-overlay-tag">' + (item.category || '') + '</span>'
-
   wrap.appendChild(img)
-  wrap.appendChild(overlay)
-
-  var meta = document.createElement('div')
-  meta.className = 'photo-card-meta'
-  meta.innerHTML =
-    '<p class="photo-meta-title">' + (item.title || '') + '</p>' +
-    '<span class="photo-meta-tag">' + (item.category || '') + '</span>'
-
   card.appendChild(wrap)
-  card.appendChild(meta)
   return card
 }
 
-function loadNextBatch() {
-  var data = getFilteredImages()
-  var start = currentPage * PAGE_SIZE
-  var slice = data.slice(start, start + PAGE_SIZE)
+function loadNextBatch(section) {
+  var start = section.page * PAGE_SIZE
+  var slice = section.data.slice(start, start + PAGE_SIZE)
 
-  if (slice.length === 0 && currentPage === 0) {
-    document.getElementById('portfolioEmpty').style.display = 'block'
-    if (gridObserver) gridObserver.disconnect()
+  if (slice.length === 0 && section.page === 0) {
+    var empty = document.getElementById(section.emptyId)
+    if (empty) empty.style.display = 'block'
+    if (section.observer) section.observer.disconnect()
     return
   }
 
-  var grid = document.getElementById('portfolioGrid')
+  var grid = document.getElementById(section.gridId)
   for (var i = 0; i < slice.length; i++) {
     grid.appendChild(createPhotoCard(slice[i]))
   }
-  currentPage++
+  section.page++
 
-  if (currentPage * PAGE_SIZE >= data.length) {
-    if (gridObserver) gridObserver.disconnect()
+  if (section.page * PAGE_SIZE >= section.data.length) {
+    if (section.observer) section.observer.disconnect()
   }
 }
 
-function initGrid() {
-  currentPage = 0
-  if (gridObserver) gridObserver.disconnect()
+function initSectionGrid(section) {
+  section.page = 0
+  if (section.observer) section.observer.disconnect()
 
-  var grid = document.getElementById('portfolioGrid')
-  var empty = document.getElementById('portfolioEmpty')
+  var grid = document.getElementById(section.gridId)
+  var empty = document.getElementById(section.emptyId)
+  if (!grid) return
   grid.innerHTML = ''
-  empty.style.display = 'none'
+  if (empty) empty.style.display = 'none'
 
-  loadNextBatch()
+  loadNextBatch(section)
 
-  var sentinel = document.getElementById('loadSentinel')
-  gridObserver = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) loadNextBatch()
+  var sentinel = document.getElementById(section.sentinelId)
+  if (!sentinel) return
+  section.observer = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) loadNextBatch(section)
   }, { rootMargin: '300px' })
-  gridObserver.observe(sentinel)
+  section.observer.observe(sentinel)
 }
 
-// document.getElementById('filterBar').addEventListener('click', function (e) {
-//   var pill = e.target.closest('.filter-pill')
-//   if (!pill) return
-//   var pills = document.querySelectorAll('.filter-pill')
-//   for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active')
-//   pill.classList.add('active')
-//   currentFilter = pill.dataset.filter
-//   initGrid()
-// })
+function fallbackForFolder(folder) {
+  return PORTFOLIO_IMAGES.filter(function (img) {
+    return img.folder === folder
+  })
+}
+
+async function fetchFolder(folder) {
+  var endpoint = '/.netlify/functions/portfolio-images?folder=' + encodeURIComponent(folder)
+  var res = await fetch(endpoint, { method: 'GET' })
+  if (!res.ok) throw new Error('HTTP ' + res.status)
+  var data = await res.json()
+  if (!Array.isArray(data)) throw new Error('Unexpected response shape')
+  return data
+}
+
+function initAccordions() {
+  var headers = document.querySelectorAll('.accordion-header')
+  for (var i = 0; i < headers.length; i++) {
+    headers[i].addEventListener('click', function () {
+      var panel = document.getElementById(this.dataset.target)
+      if (!panel) return
+      var open = panel.classList.toggle('open')
+      this.setAttribute('aria-expanded', open ? 'true' : 'false')
+      var section = this.closest('.accordion')
+      if (section) section.classList.toggle('collapsed', !open)
+    })
+  }
+}
 
 function toggleMenu() {
   document.getElementById('mobileMenu').classList.toggle('open')
 }
 window.toggleMenu = toggleMenu
 
-async function bootPortfolioGrid() {
-  var endpoint = '/.netlify/functions/portfolio-images'
-  try {
-    var res = await fetch(endpoint, { method: 'GET' })
-    if (!res.ok) throw new Error('HTTP ' + res.status)
-    var data = await res.json()
-    if (Array.isArray(data) && data.length > 0) {
-      replacePortfolioImages(data)
+async function bootPortfolioGrids() {
+  for (var i = 0; i < SECTIONS.length; i++) {
+    var section = SECTIONS[i]
+    try {
+      var rows = await fetchFolder(section.folder)
+      section.data = rows.length > 0 ? rows : fallbackForFolder(section.folder)
+    } catch (err) {
+      console.warn('Portfolio images API unavailable for "' + section.folder + '", using static fallback.', err)
+      section.data = fallbackForFolder(section.folder)
     }
-  } catch (err) {
-    console.warn('Portfolio images API unavailable, using static fallback.', err)
+    initSectionGrid(section)
   }
-  initGrid()
 }
 
-bootPortfolioGrid()
+initAccordions()
+bootPortfolioGrids()

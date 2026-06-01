@@ -19,6 +19,8 @@ export default defineConfig({
         form: path.resolve(rootSrc, 'form.html'),
         portfolio: path.resolve(rootSrc, 'portfolio.html'),
         privacy: path.resolve(rootSrc, 'privacy.html'),
+        success: path.resolve(rootSrc, 'success.html'),
+        payDeposit: path.resolve(rootSrc, 'pay-deposit.html'),
       },
     },
   },

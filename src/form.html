@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom Cake Inquiry — Sweetery 27</title>
+  <title>Order Inquiry — Sweetery 27</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/global.css" />
   <link rel="stylesheet" href="./styles/form.css" />
@@ -15,8 +15,9 @@
     <div class="nav-logo">Sweetery<span> 27</span></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="custom.html">Custom cakes & catering</a></li>
+      <li><a href="custom.html">Custom & catering</a></li>
       <li><a href="index.html#list">Join the list</a></li>
     </ul>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
@@ -25,8 +26,9 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
     <a href="about.html" onclick="toggleMenu()">About</a>
-    <a href="custom.html" onclick="toggleMenu()">Custom cakes & catering</a>
+    <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
     <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
   </div>
 </nav>
@@ -34,7 +36,7 @@
 <div class="wrap">
   <p class="eyebrow">Inquire</p>
   <h1 class="form-title">Let's build something<br><em>made for you.</em></h1>
-  <p class="form-sub">Choose what you're inquiring about below. We'll get back to you within 24–48 hours.</p>
+  <p class="form-sub">Tell us what you're looking for. Whether it's a custom cake or a full catering spread, fill out the form and we'll get back to you within 24 to 48 hours.</p>
   <div class="gold-rule"></div>
 
   <div class="form-tabs">
@@ -46,10 +48,10 @@
   <div class="tab-panel active" id="tab-cake">
 
   <div class="notice">
-    <p class="notice-title">Important — please read before submitting</p>
-    <p>This form provides an initial overview of your cake order. All pricing is subject to change based on final specifications, design complexity, ingredients, and delivery requirements. A formal quote will be provided within 24–48 hours. Orders are not confirmed until quote approval and deposit are received.</p>
+    <p class="notice-title">Heads up before you submit.</p>
+    <p>This form starts the conversation. Pricing may change based on your design, size, and any specialty requests. We'll send a formal quote within 24 to 48 hours. Nothing is confirmed until the quote is approved and a deposit is paid.</p>
   </div>
-  <div class="smb-notice">All cakes feature Swiss meringue buttercream covering. Design requests are subject to approval. Custom designs and specialty techniques will be quoted separately.</div>
+  <div class="smb-notice">All of our cakes are finished with Swiss meringue buttercream. Have a specific design in mind? Tell us in the description and we'll let you know what's possible.</div>
 
   <div class="progress-wrap">
     <div class="progress-label"><span>Your progress</span><span id="progressPct">0%</span></div>
@@ -158,7 +160,7 @@
         <span class="hint">Have inspiration photos? Send them after submitting this form.</span>
         <div class="email-note">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <p class="email-note-text">Email inspiration photos to <a href="/cdn-cgi/l/email-protection#d9aaaebcbcadbcaba0ebee99beb4b8b0b5f7bab6b4"><span class="__cf_email__" data-cfemail="9eede9fbfbeafbece7aca9def9f3fff7f2b0fdf1f3">[email&#160;protected]</span></a> after submitting. Include your name and event date in the subject line.</p>
+          <p class="email-note-text">Email inspiration photos to <a href="mailto:sweetery27@gmail.com">sweetery27@gmail.com</a> after submitting. Include your name and event date in the subject line.</p>
         </div>
       </div>
       <div class="field"><label>Message on cake?</label><input type="text" name="cake_message" placeholder="e.g. Happy Birthday Alina!" maxlength="60" /></div>
@@ -233,8 +235,8 @@
     <div class="success-icon">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
-    <p class="success-title">Inquiry received!</p>
-    <p class="success-sub">Thank you for reaching out to Sweetery 27. We'll be in touch within 24–48 hours.<br><br>Don't forget to email your inspiration photos to <a href="/cdn-cgi/l/email-protection#710206141405140308434631161c10181d5f121e1c" style="color:var(--plum);"><span class="__cf_email__" data-cfemail="63101406061706111a515423040e020a0f4d000c0e">[email&#160;protected]</span></a> with your name and event date in the subject line.</p>
+    <p class="success-title">We got it!</p>
+    <p class="success-sub">Thanks for reaching out to Sweetery 27. We'll be in touch within 24 to 48 hours with a formal quote. If you have inspiration photos, send them to <a href="mailto:sweetery27@gmail.com" style="color:var(--plum);">sweetery27@gmail.com</a> with your name and event date in the subject line.</p>
   </div>
 
   </div><!-- end tab-cake -->
@@ -242,8 +244,8 @@
   <!-- CATERING INQUIRY TAB -->
   <div class="tab-panel" id="tab-catering">
     <div class="notice">
-      <p class="notice-title">Important — please read before submitting</p>
-      <p>This form provides an initial overview of your catering request. All pricing is subject to change based on your event size, items selected, and quantities. A formal quote will be provided within 24–48 hours. Orders are not confirmed until quote approval and deposit are received.</p>
+      <p class="notice-title">Heads up before you submit.</p>
+      <p>This form starts the conversation. Pricing is subject to change based on your selections, quantities, and event details. We'll follow up with a formal quote within 24 to 48 hours.</p>
     </div>
 
         <form id="cateringForm" action="https://formspree.io/f/mdapljgj" method="POST">
@@ -423,20 +425,16 @@
       <div class="success-icon">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7B3F61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <p class="success-title">Catering inquiry received!</p>
-      <p class="success-sub">Thank you for reaching out to Sweetery 27. We'll be in touch within 24–48 hours with a quote based on your selections.</p>
+      <p class="success-title">We got it!</p>
+      <p class="success-sub">Thanks for reaching out. We'll be in touch within 24 to 48 hours with a quote based on what you selected.</p>
     </div>
   </div><!-- end tab-catering -->
 
 </div>
 
-<footer>
-  <div class="footer-inner">
-    <div class="footer-logo">Sweetery<span> 27</span></div>
-    <div class="footer-copy">Small-batch cake studio · Madison, WI · © 2026</div>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
+<script type="module" src="./layout.js"></script>
 <script>
   function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
   function switchTab(tab){
