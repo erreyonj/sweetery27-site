@@ -11,7 +11,7 @@ export function renderFooter() {
       <p class="footer-col-title">Explore</p>
       <ul class="footer-col-links">
         <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="custom.html">Custom &amp; catering</a></li>
+        <li><a href="custom.html">Custom &amp; Catering</a></li>
         <li><a href="about.html">About</a></li>
       </ul>
     </div>

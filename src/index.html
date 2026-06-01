@@ -58,27 +58,31 @@
       <a class="work-strip-link" href="portfolio.html">View full portfolio →</a>
     </div>
   </div>
-  <div class="work-track">
-    <figure class="work-item">
-      <img src="./photo-cake-tiered.jpg" alt="Tiered celebration cake" />
-      <figcaption>Cakes</figcaption>
-    </figure>
-    <figure class="work-item">
-      <img src="./photo-cookies.jpg" alt="Cookies" />
-      <figcaption>Cookies</figcaption>
-    </figure>
-    <figure class="work-item">
-      <img src="./crispy-treats.jpg" alt="Tray bakes and bars" />
-      <figcaption>Bars</figcaption>
-    </figure>
-    <figure class="work-item">
-      <img src="./photo-poundcake.jpg" alt="Pound cake loaf" />
-      <figcaption>Loaves</figcaption>
-    </figure>
-    <figure class="work-item">
-      <img src="./photo-shooters-1.jpg" alt="Dessert shooters" />
-      <figcaption>Shooters</figcaption>
-    </figure>
+  <div class="carousel-wrapper">
+    <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous">&#8592;</button>
+    <div class="work-track" id="workTrack">
+      <figure class="work-item">
+        <img src="./photo-cake-tiered.jpg" alt="Tiered celebration cake" />
+        <figcaption>Cakes</figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="./photo-cookies.jpg" alt="Cookies" />
+        <figcaption>Cookies</figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="./crispy-treats.jpg" alt="Tray bakes and bars" />
+        <figcaption>Bars</figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="./photo-poundcake.jpg" alt="Pound cake loaf" />
+        <figcaption>Loaves</figcaption>
+      </figure>
+      <figure class="work-item">
+        <img src="./photo-shooters-1.jpg" alt="Dessert shooters" />
+        <figcaption>Shooters</figcaption>
+      </figure>
+    </div>
+    <button class="carousel-btn carousel-next" id="carouselNext" aria-label="Next">&#8594;</button>
   </div>
 </div>
 
@@ -124,6 +128,93 @@
 <script type="module" src="./layout.js"></script>
 <script>
   function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
+<script>
+(function () {
+  const track = document.getElementById('workTrack');
+  const prevBtn = document.getElementById('carouselPrev');
+  const nextBtn = document.getElementById('carouselNext');
+  if (!track || !prevBtn || !nextBtn) return;
+
+  // Clone all original items and append for seamless looping
+  const originals = Array.from(track.querySelectorAll('.work-item'));
+  const total = originals.length;
+  originals.forEach(function (item) {
+    track.appendChild(item.cloneNode(true));
+  });
+
+  let currentIndex = 0;
+  let isJumping = false;
+
+  function scrollToIndex(index, behavior) {
+    const items = track.querySelectorAll('.work-item');
+    if (!items[index]) return;
+    const trackRect = track.getBoundingClientRect();
+    const itemRect = items[index].getBoundingClientRect();
+    const offset = itemRect.left - trackRect.left + track.scrollLeft;
+    track.scrollTo({ left: offset, behavior: behavior || 'smooth' });
+  }
+
+  nextBtn.addEventListener('click', function () {
+    currentIndex += 1;
+    if (currentIndex < total * 2) {
+      scrollToIndex(currentIndex, 'smooth');
+      // After reaching clones, silently jump back to original
+      if (currentIndex >= total) {
+        setTimeout(function () {
+          isJumping = true;
+          currentIndex = currentIndex - total;
+          scrollToIndex(currentIndex, 'instant');
+          setTimeout(function () { isJumping = false; }, 50);
+        }, 420);
+      }
+    }
+  });
+
+  prevBtn.addEventListener('click', function () {
+    if (currentIndex <= 0) {
+      // Jump to the last original item silently, then animate back one
+      isJumping = true;
+      currentIndex = total;
+      scrollToIndex(currentIndex, 'instant');
+      setTimeout(function () {
+        isJumping = false;
+        currentIndex -= 1;
+        scrollToIndex(currentIndex, 'smooth');
+      }, 50);
+    } else {
+      currentIndex -= 1;
+      scrollToIndex(currentIndex, 'smooth');
+    }
+  });
+
+  // Sync index on native swipe scroll-end
+  let scrollTimer;
+  track.addEventListener('scroll', function () {
+    if (isJumping) return;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      const items = Array.from(track.querySelectorAll('.work-item'));
+      const trackLeft = track.scrollLeft;
+      const trackPad = parseFloat(getComputedStyle(track).paddingLeft) || 24;
+      let closest = 0;
+      let minDist = Infinity;
+      items.forEach(function (item, i) {
+        const dist = Math.abs(item.offsetLeft - trackPad - trackLeft);
+        if (dist < minDist) { minDist = dist; closest = i; }
+      });
+      if (closest >= total) {
+        // Landed on a clone — jump to original silently
+        isJumping = true;
+        currentIndex = closest - total;
+        scrollToIndex(currentIndex, 'instant');
+        setTimeout(function () { isJumping = false; }, 50);
+      } else {
+        currentIndex = closest;
+      }
+    }, 150);
+  });
+})();
 </script>
 </body>
 </html>

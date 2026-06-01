@@ -11,6 +11,7 @@ nav { backdrop-filter: blur(8px); }
 .portfolio-hero h1 { margin-top: 2rem; font-family: 'Playfair Display', serif; font-size: var(--text-giant); font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 0.6rem; }
 .portfolio-hero h1 em { font-style: italic; color: var(--plum); }
 .portfolio-hero p { font-size: var(--text-sm); color: var(--mid); line-height: 1.8; }
+.portfolio-hero-body { padding: 0 1.5rem; font-size: var(--text-sm); color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; }
 .hero-cta-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
 /* FILTER BAR */
@@ -73,7 +74,7 @@ nav { backdrop-filter: blur(8px); }
 @media (min-width: 640px) {
   /* .portfolio-hero { margin: 1rem; padding: 1rem 1.5rem; } */
   .portfolio-hero h1 { font-size: var(--text-2xl); }
-  .portfolio-hero-body { font-size: var(--text-sm); color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; }
+  /* .portfolio-hero-body { font-size: var(--text-sm); color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; } */
   .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 }
 
