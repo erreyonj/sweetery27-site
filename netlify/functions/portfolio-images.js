@@ -6,7 +6,7 @@
 
 const IK_FILES = 'https://api.imagekit.io/v1/files';
 
-const ALLOWED_CATEGORIES = ['Cakes', 'Treats', 'Catering', 'Custom'];
+const ALLOWED_CATEGORIES = ['cakes', 'treats', 'catering', 'custom'];
 
 function json(statusCode, body, extraHeaders) {
   return {
@@ -55,7 +55,7 @@ function mapItem(file, folder) {
     '';
 
   if (!ALLOWED_CATEGORIES.includes(category)) {
-    category = 'Cakes';
+    category = 'cakes';
   }
 
   const title =

@@ -12,7 +12,7 @@
 
 <nav>
   <div class="nav-inner">
-    <div class="nav-logo"><img src="./sw27-logo-icon.png" alt="Sweetery 27" /></div>
+    <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="portfolio.html" class="active">Portfolio</a></li>
@@ -35,9 +35,7 @@
 
 <!-- HERO -->
 <div class="portfolio-hero">
-  <div>
-    <p class="eyebrow">Sweetery 27 &nbsp;·&nbsp; Madison, WI</p>
-    <div class="gold-rule"></div>
+  <!-- <div>
     <h1>Every cake,<br><em>a small work<br>of art.</em></h1>
   </div>
   <div>
@@ -46,7 +44,9 @@
       <button class="btn-dark" onclick="window.location='form.html'">Request a custom order</button>
       <button class="btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View our work</button>
     </div>
-  </div>
+  </div> -->
+  <h1>Portfolio</h1>
+  <p class="portfolio-hero-body">From elegant wedding cakes to fully custom catering orders — here's a look at what we make. Real ingredients, intentional design, and always made fresh.</p>
 </div>
 
 <!-- FILTER BAR -->
@@ -72,8 +72,14 @@
   <!-- CAKES -->
   <section class="accordion" id="cakesAccordion">
     <button class="accordion-header" type="button" aria-expanded="true" data-target="cakesPanel">
-      <span class="accordion-title">Cakes</span>
-      <span class="accordion-carat" aria-hidden="true">˅</span>
+      <span class="accordion-title-wrap">
+        <span class="accordion-title">Cakes</span>
+      </span>
+      <span class="accordion-carat" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </span>
     </button>
     <div class="accordion-panel open" id="cakesPanel">
       <div class="portfolio-grid" id="cakesGrid"></div>
@@ -88,8 +94,14 @@
   <!-- CATERING -->
   <section class="accordion" id="cateringAccordion">
     <button class="accordion-header" type="button" aria-expanded="true" data-target="cateringPanel">
-      <span class="accordion-title">Catering</span>
-      <span class="accordion-carat" aria-hidden="true">˅</span>
+      <span class="accordion-title-wrap">
+        <span class="accordion-title">Catering</span>
+      </span>
+      <span class="accordion-carat" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </span>
     </button>
     <div class="accordion-panel open" id="cateringPanel">
       <div class="portfolio-grid" id="cateringGrid"></div>
@@ -103,16 +115,33 @@
 
 </div>
 
-<nav class="container site-links-wrap" aria-label="Site links">
-  <ul class="site-links">
-    <li><a href="privacy.html">Privacy</a></li>
-  </ul>
-</nav>
-
-<footer>
+<footer class="site-footer">
+  <div class="footer-cols">
+    <div class="footer-brand">
+      <div class="footer-logo">Sweetery<span> 27</span></div>
+      <p class="footer-tagline">Small-batch cake studio · Madison, WI</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Explore</p>
+      <ul class="footer-col-links">
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="custom.html">Custom &amp; catering</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-col-links">
+        <li><a href="form.html">Get in touch</a></li>
+        <li><a href="mailto:sweetery27@gmail.com">sweetery27@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
   <div class="footer-inner">
-    <div class="footer-logo">Sweetery<span> 27</span></div>
     <div class="footer-copy">Sweetery 27 LLC · Madison, WI · © 2026</div>
+    <ul class="footer-legal">
+      <li><a href="privacy.html">Privacy</a></li>
+    </ul>
   </div>
 </footer>
 

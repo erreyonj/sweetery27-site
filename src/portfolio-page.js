@@ -48,23 +48,8 @@ function createPhotoCard(item) {
     card.classList.remove('skeleton')
   })
 
-  var overlay = document.createElement('div')
-  overlay.className = 'photo-card-overlay'
-  overlay.innerHTML =
-    '<p class="photo-overlay-title">' + (item.title || '') + '</p>' +
-    '<span class="photo-overlay-tag">' + (item.category || '') + '</span>'
-
   wrap.appendChild(img)
-  wrap.appendChild(overlay)
-
-  var meta = document.createElement('div')
-  meta.className = 'photo-card-meta'
-  meta.innerHTML =
-    '<p class="photo-meta-title">' + (item.title || '') + '</p>' +
-    '<span class="photo-meta-tag">' + (item.category || '') + '</span>'
-
   card.appendChild(wrap)
-  card.appendChild(meta)
   return card
 }
 
