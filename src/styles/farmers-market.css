@@ -68,7 +68,22 @@
   max-width: 640px;
 }
 
-.fm-menu { background: var(--white); }
+.fm-getting-there { background: var(--white); }
+.fm-transit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.fm-transit .fm-info-label { margin-bottom: 0.4rem; }
+.fm-visit-note {
+  font-size: var(--text-sm);
+  color: var(--plum);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.fm-menu { background: var(--bg); }
 .fm-section-sub {
   font-size: var(--text-sm);
   color: var(--mid);
@@ -85,7 +100,7 @@
   border: 1px dashed var(--light);
   border-radius: 10px;
   padding: 1.5rem;
-  background: var(--bg);
+  background: var(--white);
 }
 .fm-placeholder-tag {
   font-size: var(--text-xs);
@@ -113,7 +128,7 @@
   color: var(--linen);
 }
 
-.fm-preorder { background: var(--bg); padding-top: 0; }
+.fm-preorder { background: var(--white); padding-top: 0; }
 .fm-preorder-card {
   max-width: 640px;
   padding: 2.5rem 0 1rem;
@@ -123,6 +138,7 @@
 @media (min-width: 640px) {
   .fm-hero h1 { font-size: var(--text-2xl); }
   .fm-info-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .fm-transit-grid { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
   .fm-placeholder-grid { grid-template-columns: repeat(3, 1fr); }
   .fm-heading { font-size: var(--text-2xl); }
 }
