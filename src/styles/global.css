@@ -78,8 +78,12 @@ img { display: block; max-width: 100%; }
 /* NAV (shared across all main pages; privacy uses its own header) */
 nav { position: sticky; top: 0; z-index: 100; background: var(--white); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07); }
 .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
-.nav-logo { font-family: 'Playfair Display', serif; font-size: var(--text-md); font-weight: 400; letter-spacing: 0.04em; color: var(--dark); }
-.nav-logo span { color: var(--plum); }
+.nav-logo a { display: block; line-height: 0; }
+.nav-logo img {
+  display: block;
+  height: 2rem;
+  width: auto;
+}
 .nav-links { display: none; }
 
 .hamburger { background: none; border: none; cursor: pointer; padding: 4px; display: flex; flex-direction: column; gap: 5px; }

@@ -1,4 +1,4 @@
-/** Site footer markup — keep in sync with index.html reference. */
+/** Site footer markup — mounted by layout.js. */
 export function renderFooter() {
   return `
 <footer class="site-footer">

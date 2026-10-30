@@ -10,30 +10,7 @@
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="farmers-market.html">Farmers Market</a></li>
-      <li><a href="catering.html">Catering</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="form.html">Contact</a></li>
-    </ul>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html" onclick="toggleMenu()">Home</a>
-    <a href="farmers-market.html" onclick="toggleMenu()">Farmers Market</a>
-    <a href="catering.html" onclick="toggleMenu()">Catering</a>
-    <a href="about.html" onclick="toggleMenu()">About</a>
-    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
-    <a href="form.html" onclick="toggleMenu()">Contact</a>
-  </div>
-</nav>
+<div id="site-header"></div>
 
 <div class="faq-hero">
   <p class="eyebrow">FAQ</p>
@@ -84,8 +61,6 @@
 
 <script type="module" src="./layout.js"></script>
 <script>
-  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
-
   document.querySelectorAll('.accordion-header').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var accordion = btn.closest('.accordion');

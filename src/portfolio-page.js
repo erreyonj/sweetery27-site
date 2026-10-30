@@ -124,11 +124,6 @@ function initAccordions() {
   }
 }
 
-function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open')
-}
-window.toggleMenu = toggleMenu
-
 async function bootPortfolioGrids() {
   for (var i = 0; i < SECTIONS.length; i++) {
     var section = SECTIONS[i]

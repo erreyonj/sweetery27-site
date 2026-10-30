@@ -12,31 +12,7 @@
 
 
 <body>
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="farmers-market.html">Farmers Market</a></li>
-      <li><a href="catering.html">Catering</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="form.html">Contact</a></li>
-    </ul>
-    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html" class="active" onclick="toggleMenu()">Home</a>
-    <a href="farmers-market.html" onclick="toggleMenu()">Farmers Market</a>
-    <a href="catering.html" onclick="toggleMenu()">Catering</a>
-    <a href="about.html" onclick="toggleMenu()">About</a>
-    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
-    <a href="form.html" onclick="toggleMenu()">Contact</a>
-  </div>
-</nav>
+<div id="site-header"></div>
 
 <!-- HERO -->
 <section class="hero-card" aria-label="Celebration cake by Sweetery 27">
@@ -105,8 +81,8 @@
   <div class="container">
     <div class="more-to-come-inner">
       <p class="eyebrow section-title">There's So Much More to Come.</p>
-      <p class="more-to-come-body">Sweetery 27 is growing, and our ideas are growing with it. We're dreaming up new flavors, exploring more elaborate creations, and working toward a future where there's even more room to bake, experiment, and share.</p>
-      <p class="more-to-come-body">Follow along as we bring those ideas to life, one sweet creation at a time.</p>
+      <p class="more-to-come-body">Right now, we're Cottage Food Approved only, so some pieces in our portfolio may not currently be available for order, but they show what we're capable of as we grow with your support!</p>
+      <p class="more-to-come-body">Follow our journey below.</p>
       <a class="btn-ghost" href="https://www.instagram.com/sweetery27/" target="_blank" rel="noopener noreferrer">Follow @sweetery27 →</a>
     </div>
   </div>
@@ -130,9 +106,6 @@
 <div id="site-footer"></div>
 
 <script type="module" src="./layout.js"></script>
-<script>
-  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
-</script>
 <script>
 (function () {
   const track = document.getElementById('workTrack');
