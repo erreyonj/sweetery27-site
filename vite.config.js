@@ -7,6 +7,8 @@ const rootSrc = path.resolve(__dirname, 'src')
 
 export default defineConfig({
   root: rootSrc,
+  // .env lives at the repo root (next to this config), not under src/
+  envDir: path.resolve(__dirname),
   publicDir: path.resolve(__dirname, 'public'),
   build: {
     outDir: path.resolve(__dirname, 'dist'),
