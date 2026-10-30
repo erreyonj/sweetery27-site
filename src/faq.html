@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Sweetery 27</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/global.css" />
+  <link rel="stylesheet" href="./styles/faq.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="farmers-market.html">Farmers Market</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="form.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="farmers-market.html" onclick="toggleMenu()">Farmers Market</a>
+    <a href="catering.html" onclick="toggleMenu()">Catering</a>
+    <a href="about.html" onclick="toggleMenu()">About</a>
+    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
+    <a href="form.html" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<div class="faq-hero">
+  <p class="eyebrow">FAQ</p>
+  <h1>Questions,<br><em>answered.</em></h1>
+  <p class="faq-hero-body">A little more about how we bake, how we grow, and what to expect from Sweetery 27.</p>
+</div>
+
+<div class="faq-section">
+  <div class="container">
+    <section class="accordion" id="faqScratch">
+      <button class="accordion-header" type="button" aria-expanded="true" data-target="faqScratchPanel">
+        <span class="accordion-title-wrap">
+          <span class="accordion-title">Do you make everything from scratch?</span>
+        </span>
+        <span class="accordion-carat" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </span>
+      </button>
+      <div class="accordion-panel open" id="faqScratchPanel">
+        <div class="faq-answer">
+          <p>Our goal is to make as much as possible from scratch as Sweetery 27 grows. We love the care, creativity, and flexibility that come with making things ourselves, from developing recipes to creating our own signature flavors.</p>
+          <p>Some recipes may incorporate thoughtfully selected commercial ingredients to achieve the flavor and experience we want to share. As we grow, we're continually exploring ways to make more components from scratch while balancing quality, flavor, and affordability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="accordion collapsed" id="faqFuture">
+      <button class="accordion-header" type="button" aria-expanded="false" data-target="faqFuturePanel">
+        <span class="accordion-title-wrap">
+          <span class="accordion-title">Will you offer more desserts in the future?</span>
+        </span>
+        <span class="accordion-carat" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </span>
+      </button>
+      <div class="accordion-panel" id="faqFuturePanel">
+        <div class="faq-answer">
+          <p>Absolutely! What you see on our menu today is just a small taste of what we dream of creating at Sweetery 27.</p>
+          <p>From specialty cakes and indulgent, perishable desserts to new flavor combinations and more elaborate creations, there's so much we'd love to bring to life. As our business grows and we expand into a suitable commercial kitchen, we'll have more opportunities to explore new recipes, broaden our offerings, and share even more of what inspires us.</p>
+          <p>We're growing thoughtfully, one delicious step at a time. We can't wait to share what's next with you!</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script type="module" src="./layout.js"></script>
+<script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  document.querySelectorAll('.accordion-header').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var accordion = btn.closest('.accordion');
+      var panel = document.getElementById(btn.getAttribute('data-target'));
+      var isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open', !isOpen);
+      accordion.classList.toggle('collapsed', isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+</script>
+</body>
+</html>

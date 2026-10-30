@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmers Market — Sweetery 27</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/global.css" />
+  <link rel="stylesheet" href="./styles/farmers-market.css" />
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="farmers-market.html" class="active">Farmers Market</a></li>
+      <li><a href="catering.html">Catering</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="form.html">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="farmers-market.html" class="active" onclick="toggleMenu()">Farmers Market</a>
+    <a href="catering.html" onclick="toggleMenu()">Catering</a>
+    <a href="about.html" onclick="toggleMenu()">About</a>
+    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
+    <a href="form.html" onclick="toggleMenu()">Contact</a>
+  </div>
+</nav>
+
+<div class="fm-hero">
+  <p class="eyebrow">Find us in person</p>
+  <h1>Farmers<br><em>Market.</em></h1>
+  <p class="fm-hero-body">Come shop Sweetery 27 treats, local goods, and a little holiday cheer at Madison Public Market.</p>
+</div>
+
+<div class="section fm-details">
+  <div class="container">
+    <p class="eyebrow">This season</p>
+    <div class="gold-rule"></div>
+    <h2 class="fm-heading">Madison Public Market</h2>
+    <div class="fm-info-grid">
+      <div class="fm-info">
+        <p class="fm-info-label">When</p>
+        <p class="fm-info-value">Wednesdays, November 4 – December 28</p>
+        <p class="fm-info-sub">4:00–9:00 PM</p>
+      </div>
+      <div class="fm-info">
+        <p class="fm-info-label">Where</p>
+        <p class="fm-info-value">202 N First St</p>
+        <p class="fm-info-sub">Madison, WI 53704</p>
+      </div>
+    </div>
+    <p class="fm-note">We're so excited to kick off our next market season — shopping, local goods, and holiday cheer, every Wednesday evening.</p>
+  </div>
+</div>
+
+<div class="section fm-menu">
+  <div class="container">
+    <p class="eyebrow">Market menu</p>
+    <div class="gold-rule"></div>
+    <h2 class="fm-heading">What's at the booth</h2>
+    <p class="fm-section-sub">Current products and prices will be listed here as they become available. Check back before you visit — offerings may change week to week.</p>
+    <div class="fm-placeholder-grid">
+      <div class="fm-placeholder-card">
+        <p class="fm-placeholder-tag">Coming soon</p>
+        <p class="fm-placeholder-name">Product name</p>
+        <p class="fm-placeholder-desc">Short description of this market treat.</p>
+        <p class="fm-placeholder-price">$—</p>
+      </div>
+      <div class="fm-placeholder-card">
+        <p class="fm-placeholder-tag">Coming soon</p>
+        <p class="fm-placeholder-name">Product name</p>
+        <p class="fm-placeholder-desc">Short description of this market treat.</p>
+        <p class="fm-placeholder-price">$—</p>
+      </div>
+      <div class="fm-placeholder-card">
+        <p class="fm-placeholder-tag">Coming soon</p>
+        <p class="fm-placeholder-name">Product name</p>
+        <p class="fm-placeholder-desc">Short description of this market treat.</p>
+        <p class="fm-placeholder-price">$—</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section fm-preorder">
+  <div class="container">
+    <div class="fm-preorder-card">
+      <p class="eyebrow">Preorders</p>
+      <h2 class="fm-heading">Online ordering</h2>
+      <p class="fm-section-sub">Preorder details for market pickup will appear here once online ordering is active. In the meantime, find us Wednesday evenings at Madison Public Market.</p>
+      <a class="btn-ghost" href="form.html">Questions? Contact us →</a>
+    </div>
+  </div>
+</div>
+
+<div id="site-footer"></div>
+
+<script type="module" src="./layout.js"></script>
+<script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="p:domain_verify" content="336054749cb2ee8dbefe2770b157717c"/>
-  <title>Sweetery 27 — Small-batch cakes · Madison, WI</title>
+  <title>Sweetery 27 — Thoughtful Ingredients. Familiar Favorites. · Madison, WI</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles/global.css" />
   <link rel="stylesheet" href="./styles/index.css" />
@@ -16,13 +16,13 @@
 <nav>
   <div class="nav-inner">
     <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
-    <!-- <div class="nav-logo"><img src="sw27-logo-icon.png" /></div> -->
     <ul class="nav-links">
       <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="farmers-market.html">Farmers Market</a></li>
+      <li><a href="catering.html">Catering</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="custom.html">Custom & catering</a></li>
-      <li><a href="index.html#list" class="nav-cta">Join the list</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="form.html">Contact</a></li>
     </ul>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -30,10 +30,11 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="index.html" class="active" onclick="toggleMenu()">Home</a>
-    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
+    <a href="farmers-market.html" onclick="toggleMenu()">Farmers Market</a>
+    <a href="catering.html" onclick="toggleMenu()">Catering</a>
     <a href="about.html" onclick="toggleMenu()">About</a>
-    <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
-    <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
+    <a href="portfolio.html" onclick="toggleMenu()">Portfolio</a>
+    <a href="form.html" onclick="toggleMenu()">Contact</a>
   </div>
 </nav>
 
@@ -41,11 +42,11 @@
 <section class="hero-card" aria-label="Celebration cake by Sweetery 27">
   <div class="hero-content-card">
     <p class="eyebrow">Madison, WI · Small-batch studio</p>
-    <h1>Your elevated<br><em>bakery.</em></h1>
-    <p class="hero-body">Sweetery 27 is your elevated bakery. Sophisticated, but always flavor first. We bake with butter and avocado oil. No seed oils, ever. Because who needs the added inflammation?</p>
+    <h1>Thoughtful Ingredients.<br><em>Familiar Favorites.</em></h1>
+    <p class="hero-body">We prioritize butter and avocado oil while bringing a little extra intention to the treats you already love.</p>
     <div class="btn-row">
-      <button type="button" class="btn-dark" onclick="window.location='portfolio.html'">View our work →</button>
-      <button type="button" class="btn-ghost" onclick="window.location='form.html'">Get in touch →</button>
+      <button type="button" class="btn-dark" onclick="window.location='farmers-market.html'">Farmers Market →</button>
+      <button type="button" class="btn-ghost" onclick="window.location='portfolio.html'">View our work →</button>
     </div>
   </div>
 </section>
@@ -86,24 +87,27 @@
   </div>
 </div>
 
-<!-- HOW TO WORK WITH US -->
-<div class="section work-with-us">
+<!-- WHAT MAKES SWEETERY 27 DIFFERENT -->
+<div class="section different-section">
   <div class="container">
-    <div class="wwu-head">
-      <p class="eyebrow section-title">How to work with us</p>
-      <p class="wwu-sub">Whether you're ordering for a special occasion or looking for a wholesale partner, we'd love to hear from you.</p>
+    <div class="different-inner">
+      <p class="eyebrow">What Makes Sweetery 27 Different?</p>
+      <div class="gold-rule"></div>
+      <h2 class="different-heading">A Little More Thought<br><em>in Every Bite.</em></h2>
+      <p class="different-body">At Sweetery 27, we believe the desserts you know and love deserve a little extra thought. We prioritize butter and avocado oil while thoughtfully selecting ingredients that bring our nostalgic favorites to life.</p>
+      <p class="different-body">Our goal is simple: to create beautiful, delicious treats that feel familiar, taste special, and are made with care.</p>
     </div>
-    <div class="wwu-cards">
-      <div class="wwu-card">
-        <p class="wwu-card-title">For individuals</p>
-        <p class="wwu-card-body">Custom cakes, catering spreads, and treats for any occasion. Submit an inquiry and we'll get back to you within 48 hours.</p>
-        <a class="btn-dark" href="form.html">Get in touch →</a>
-      </div>
-      <div class="wwu-card">
-        <p class="wwu-card-title">For wholesale</p>
-        <p class="wwu-card-body">We're actively looking for kitchen partnerships in the Madison area. If you're a café, restaurant, or event space interested in carrying Sweetery 27 products, let's talk.</p>
-        <a class="btn-ghost" href="form.html">Let's talk →</a>
-      </div>
+  </div>
+</div>
+
+<!-- THERE'S SO MUCH MORE TO COME -->
+<div class="section more-to-come">
+  <div class="container">
+    <div class="more-to-come-inner">
+      <p class="eyebrow section-title">There's So Much More to Come.</p>
+      <p class="more-to-come-body">Sweetery 27 is growing, and our ideas are growing with it. We're dreaming up new flavors, exploring more elaborate creations, and working toward a future where there's even more room to bake, experiment, and share.</p>
+      <p class="more-to-come-body">Follow along as we bring those ideas to life, one sweet creation at a time.</p>
+      <a class="btn-ghost" href="https://www.instagram.com/sweetery27/" target="_blank" rel="noopener noreferrer">Follow @sweetery27 →</a>
     </div>
   </div>
 </div>
@@ -111,14 +115,14 @@
 <!-- EMAIL SIGNUP -->
 <div class="email-section" id="list">
   <p class="eyebrow section-title">Stay in the loop.</p>
-  <p class="email-sub">New menus, open order windows, pop-ups, and the occasional test kitchen update. No spam, just the good stuff.</p>
+  <p class="email-sub">New menus, market dates, pop-ups, and the occasional test kitchen update. No spam, just the good stuff.</p>
   <div class="email-form">
     <input type="email" placeholder="your@email.com" />
     <button>Get early access</button>
   </div>
   <div class="email-perks">
-    <span class="email-perk">Early drop access</span>
-    <span class="email-perk">Monthly menu preview</span>
+    <span class="email-perk">Market updates</span>
+    <span class="email-perk">Menu previews</span>
     <span class="email-perk">No daily emails</span>
   </div>
 </div>

@@ -14,6 +14,16 @@
   status = 301
 
 [[redirects]]
+  from = "/custom"
+  to = "/catering.html"
+  status = 301
+
+[[redirects]]
+  from = "/custom.html"
+  to = "/catering.html"
+  status = 301
+
+[[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200

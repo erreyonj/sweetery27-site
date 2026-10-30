@@ -15,7 +15,9 @@ export default defineConfig({
       input: {
         index: path.resolve(rootSrc, 'index.html'),
         about: path.resolve(rootSrc, 'about.html'),
-        custom: path.resolve(rootSrc, 'custom.html'),
+        catering: path.resolve(rootSrc, 'catering.html'),
+        farmersMarket: path.resolve(rootSrc, 'farmers-market.html'),
+        faq: path.resolve(rootSrc, 'faq.html'),
         form: path.resolve(rootSrc, 'form.html'),
         portfolio: path.resolve(rootSrc, 'portfolio.html'),
         privacy: path.resolve(rootSrc, 'privacy.html'),

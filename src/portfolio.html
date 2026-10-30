@@ -15,10 +15,11 @@
     <div class="nav-logo"><a href="index.html">Sweetery<span> 27</span></a></div>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="farmers-market.html">Farmers Market</a></li>
+      <li><a href="catering.html">Catering</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="custom.html">Custom & catering</a></li>
-      <li><a href="index.html#list" class="nav-cta">Join the list</a></li>
+      <li><a href="portfolio.html" class="active">Portfolio</a></li>
+      <li><a href="form.html">Contact</a></li>
     </ul>
     <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -26,45 +27,19 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <a href="index.html" onclick="toggleMenu()">Home</a>
-    <a href="portfolio.html" class="active" onclick="toggleMenu()">Portfolio</a>
+    <a href="farmers-market.html" onclick="toggleMenu()">Farmers Market</a>
+    <a href="catering.html" onclick="toggleMenu()">Catering</a>
     <a href="about.html" onclick="toggleMenu()">About</a>
-    <a href="custom.html" onclick="toggleMenu()">Custom & catering</a>
-    <a href="index.html#list" onclick="toggleMenu()">Join the list</a>
+    <a href="portfolio.html" class="active" onclick="toggleMenu()">Portfolio</a>
+    <a href="form.html" onclick="toggleMenu()">Contact</a>
   </div>
 </nav>
 
 <!-- HERO -->
 <div class="portfolio-hero">
-  <!-- <div>
-    <h1>Every cake,<br><em>a small work<br>of art.</em></h1>
-  </div>
-  <div>
-    <p>From monthly drop flavors to fully custom celebration cakes — here's a look at what we make. Real ingredients, intentional design, and always made fresh.</p>
-    <div class="hero-cta-row">
-      <button class="btn-dark" onclick="window.location='form.html'">Request a custom order</button>
-      <button class="btn-ghost" onclick="document.getElementById('work').scrollIntoView({behavior:'smooth'})">View our work</button>
-    </div>
-  </div> -->
   <h1>Portfolio</h1>
-  <p class="portfolio-hero-body">From elegant wedding cakes to fully custom catering orders, here's a look at what we make. Real ingredients, intentional design, and always made fresh.</p>
+  <p class="portfolio-hero-body">A look at past work from Sweetery 27 — celebration cakes, catering spreads, and treats made with care. Custom designer cake orders are temporarily unavailable.</p>
 </div>
-
-<!-- FILTER BAR -->
-<!--
-  erre.Task: rebuild filter to work with tags from imagekit files. 
-  in PORTFOLIO_IMAGES (portfolio-data.js). Remove this entire block or set
-  .filter-section { display: none } if filtering is not needed.
--->
-<!-- <div class="filter-section" id="filterSection">
-  <p class="filter-label">Browse by category</p>
-  <div class="filter-bar" id="filterBar">
-    <button class="filter-pill active" data-filter="All">All</button>
-    <button class="filter-pill" data-filter="Cakes">Cakes</button>
-    <button class="filter-pill" data-filter="Treats">Treats &amp; Cookies</button>
-    <button class="filter-pill" data-filter="Catering">Catering</button>
-    <button class="filter-pill" data-filter="Custom">Custom</button>
-  </div>
-</div> -->
 
 <!-- PORTFOLIO SECTIONS -->
 <div class="portfolio-section" id="work">
@@ -119,6 +94,8 @@
 
 <script type="module" src="./layout.js"></script>
 <script type="module" src="./portfolio-page.js"></script>
-
+<script>
+  function toggleMenu(){ document.getElementById('mobileMenu').classList.toggle('open'); }
+</script>
 </body>
 </html>
