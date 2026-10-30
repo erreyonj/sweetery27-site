@@ -1,3 +1,7 @@
+import crypto from 'crypto';
+import { json, requireMethod, requireEnv, readJson, baseUrl } from './_lib/http';
+import { getStripe } from './_lib/stripe';
+
 /**
  * POST /api/create-checkout
  *
@@ -8,10 +12,6 @@
  *
  * The browser never sees price IDs - it only sends opaque itemIds.
  */
-
-const crypto = require('crypto');
-const { json, requireMethod, requireEnv, readJson, baseUrl } = require('./_lib/http');
-const { getStripe } = require('./_lib/stripe');
 
 /**
  * Whitelist of purchasable drop items -> env var holding the Stripe Price ID.

@@ -5,10 +5,10 @@
  * Resend emails (customer receipt + internal ops notification).
  */
 
-const { Resend } = require('resend');
+import { Resend } from 'resend';
 
-const { text, requireMethod, requireEnv, readRawBody } = require('./_lib/http');
-const { getStripe } = require('./_lib/stripe');
+import { text, requireMethod, requireEnv, readRawBody } from './_lib/http';
+import { getStripe } from './_lib/stripe';
 
 const OPS_EMAIL = process.env.OPS_EMAIL || 'hello@sweetery27.com';
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'orders@sweetery27.com';

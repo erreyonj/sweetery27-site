@@ -6,8 +6,8 @@
  * render on success.html without leaking sensitive data.
  */
 
-const { json, requireMethod, requireEnv } = require('./_lib/http');
-const { getStripe } = require('./_lib/stripe');
+import { json, requireMethod, requireEnv } from './_lib/http';
+import { getStripe } from './_lib/stripe';
 
 function shapeLineItem(li) {
   if (!li) return null;
