@@ -6,8 +6,8 @@
  * render on success.html without leaking sensitive data.
  */
 
-import { json, requireMethod, requireEnv } from './_lib/http';
-import { getStripe } from './_lib/stripe';
+import { json, requireMethod, requireEnv } from './_lib/http.js';
+import { getStripe } from './_lib/stripe.js';
 
 function shapeLineItem(li) {
   if (!li) return null;
@@ -34,7 +34,7 @@ function shapeSession(session) {
   };
 }
 
-exports.handler = async (event) => {
+export async function handler(event) {
   const method = requireMethod(event, 'GET');
   if (method.preflight) return method.preflight;
   if (method.error) return method.error;

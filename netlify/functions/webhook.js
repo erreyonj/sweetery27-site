@@ -7,8 +7,8 @@
 
 import { Resend } from 'resend';
 
-import { text, requireMethod, requireEnv, readRawBody } from './_lib/http';
-import { getStripe } from './_lib/stripe';
+import { text, requireMethod, requireEnv, readRawBody } from './_lib/http.js';
+import { getStripe } from './_lib/stripe.js';
 
 const OPS_EMAIL = process.env.OPS_EMAIL || 'hello@sweetery27.com';
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'orders@sweetery27.com';
@@ -88,7 +88,7 @@ async function sendNotifications(session) {
   await Promise.all(tasks);
 }
 
-exports.handler = async (event) => {
+export async function handler(event) {
   const method = requireMethod(event, 'POST');
   if (method.preflight) return method.preflight;
   if (method.error) return method.error;

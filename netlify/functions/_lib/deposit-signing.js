@@ -5,7 +5,7 @@
  * where amountCents is an integer and exp is a unix timestamp (seconds).
  */
 
-const crypto = require('crypto');
+import crypto from 'crypto';
 
 function getSecret() {
   const secret = process.env.DEPOSIT_SIGNING_SECRET;
@@ -17,19 +17,19 @@ function getSecret() {
   return secret;
 }
 
-function toAmountCents(amount) {
+export function toAmountCents(amount) {
   const n = typeof amount === 'string' ? Number(amount) : amount;
   if (!Number.isFinite(n)) return NaN;
   return Math.round(n * 100);
 }
 
-function canonicalPayload({ order, amount, email, exp }) {
+export function canonicalPayload({ order, amount, email, exp }) {
   const amountCents = toAmountCents(amount);
   const emailLower = String(email || '').trim().toLowerCase();
   return `${String(order || '').trim()}|${amountCents}|${emailLower}|${String(exp)}`;
 }
 
-function sign(params) {
+export function sign(params) {
   const secret = getSecret();
   const payload = canonicalPayload(params);
   const mac = crypto.createHmac('sha256', secret).update(payload).digest('hex');
@@ -45,7 +45,7 @@ function timingSafeEqualHex(a, b) {
   }
 }
 
-function verify(params, sig) {
+export function verify(params, sig) {
   if (!sig) return { ok: false, reason: 'missing_signature' };
   let expected;
   try {
@@ -62,5 +62,3 @@ function verify(params, sig) {
   if (exp < now) return { ok: false, reason: 'expired' };
   return { ok: true };
 }
-
-module.exports = { sign, verify, canonicalPayload, toAmountCents };

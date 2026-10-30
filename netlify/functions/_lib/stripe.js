@@ -5,11 +5,13 @@
  * so Stripe API upgrades don't silently change server behavior.
  */
 
-const STRIPE_API_VERSION = '2024-06-20';
+import Stripe from 'stripe';
+
+export const STRIPE_API_VERSION = '2024-06-20';
 
 let cached = null;
 
-function getStripe() {
+export function getStripe() {
   if (cached) return cached;
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) {
@@ -17,7 +19,6 @@ function getStripe() {
     err.code = 'stripe_key_missing';
     throw err;
   }
-  const Stripe = require('stripe');
   cached = Stripe(key, {
     apiVersion: STRIPE_API_VERSION,
     maxNetworkRetries: 2,
@@ -25,5 +26,3 @@ function getStripe() {
   });
   return cached;
 }
-
-module.exports = { getStripe, STRIPE_API_VERSION };

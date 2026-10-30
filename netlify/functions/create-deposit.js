@@ -1,6 +1,3 @@
-import crypto from 'crypto';
-import { json, requireMethod, requireEnv, readJson, baseUrl } from './_lib/http';
-import { getStripe } from './_lib/stripe';
 /**
  * POST /api/create-deposit
  *
@@ -14,9 +11,9 @@ import { getStripe } from './_lib/stripe';
  * scripts/gen-deposit-link.js and emailed to the customer.
  */
 
-const { json, requireMethod, requireEnv, readJson, isValidEmail, baseUrl } = require('./_lib/http');
-const { getStripe } = require('./_lib/stripe');
-const { verify, toAmountCents } = require('./_lib/deposit-signing');
+import { json, requireMethod, requireEnv, readJson, isValidEmail, baseUrl } from './_lib/http.js';
+import { getStripe } from './_lib/stripe.js';
+import { verify, toAmountCents } from './_lib/deposit-signing.js';
 
 const MIN_DEPOSIT_CENTS = 25 * 100;
 const MAX_DEPOSIT_CENTS = 5000 * 100;
@@ -40,7 +37,7 @@ function validateBody(body) {
   return { order, email, exp, sig, amountCents };
 }
 
-exports.handler = async (event) => {
+export async function handler(event) {
   const method = requireMethod(event, 'POST');
   if (method.preflight) return method.preflight;
   if (method.error) return method.error;
@@ -110,4 +107,4 @@ exports.handler = async (event) => {
       message: 'Unable to start deposit checkout. Please try again.',
     });
   }
-};
+}

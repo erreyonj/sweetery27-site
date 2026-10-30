@@ -1,5 +1,3 @@
-import { json, requireMethod, requireEnv, readJson, baseUrl } from './_lib/http';
-import { getStripe } from './_lib/stripe';
 /**
  * Lists image files from an ImageKit Media Library folder and returns JSON
  * shaped for portfolio.html (path, title, category, tags).
@@ -77,7 +75,7 @@ function mapItem(file, folder) {
   };
 }
 
-exports.handler = async (event) => {
+export async function handler(event) {
   if (event.httpMethod === 'OPTIONS') {
     return {
       statusCode: 204,

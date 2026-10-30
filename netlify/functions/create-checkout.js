@@ -1,6 +1,6 @@
 import crypto from 'crypto';
-import { json, requireMethod, requireEnv, readJson, baseUrl } from './_lib/http';
-import { getStripe } from './_lib/stripe';
+import { json, requireMethod, requireEnv, readJson, baseUrl } from './_lib/http.js';
+import { getStripe } from './_lib/stripe.js';
 
 /**
  * POST /api/create-checkout
@@ -42,7 +42,7 @@ function resolveLineItems(items) {
   return { lineItems };
 }
 
-exports.handler = async (event) => {
+export async function handler(event) {
   const method = requireMethod(event, 'POST');
   if (method.preflight) return method.preflight;
   if (method.error) return method.error;
