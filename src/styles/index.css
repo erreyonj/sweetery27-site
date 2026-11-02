@@ -32,7 +32,7 @@
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
 }
-.hero-content-card h1 { font-family: 'Playfair Display', serif; font-size: var(--text-giant); font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
+.hero-content-card h1 { font-family: 'Playfair Display', serif; font-size: var(--text-jumbo); font-weight: 400; line-height: 1.1; color: var(--dark); margin-bottom: 1rem; }
 .hero-content-card h1 em { font-style: italic; color: var(--plum); }
 .hero-content-card .hero-body { font-size: var(--text-md); color: var(--mid); line-height: 1.8; margin-bottom: 1.5rem; }
 .hero-content-card .eyebrow { color: var(--plum); opacity: 0.85; }
