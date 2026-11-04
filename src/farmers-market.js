@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import { resolveMarketPhoto } from './market-photos.js'
 
 const url = import.meta.env.VITE_SUPABASE_URL
 const key =
@@ -13,38 +14,69 @@ function emptyState(message) {
   grid.innerHTML = ''
   const card = document.createElement('div')
   card.className = 'fm-menu-card fm-menu-card--empty'
+  const body = document.createElement('div')
+  body.className = 'fm-menu-card-body'
   const tag = document.createElement('p')
   tag.className = 'fm-placeholder-tag'
   tag.textContent = 'Coming soon'
   const name = document.createElement('p')
-  name.className = 'fm-placeholder-name'
+  name.className = 'fm-menu-card-title'
   name.textContent = message
-  card.append(tag, name)
+  body.append(tag, name)
+  card.appendChild(body)
   grid.appendChild(card)
 }
 
-function renderItems(items) {
+function createCardShell(item) {
+  const card = document.createElement('div')
+  card.className = 'fm-menu-card'
+  if (item?.id) card.dataset.itemId = item.id
+
+  const media = document.createElement('div')
+  media.className = 'fm-menu-card-media fm-menu-card-media--logo'
+
+  const body = document.createElement('div')
+  body.className = 'fm-menu-card-body'
+
+  const title = document.createElement('p')
+  title.className = 'fm-menu-card-title'
+  title.textContent = item.brand_name || item.name || ''
+
+  body.appendChild(title)
+  card.append(media, body)
+  return { card, media, title }
+}
+
+async function fillCardPhoto(media, item) {
+  const photo = await resolveMarketPhoto(item)
+  media.classList.toggle('fm-menu-card-media--logo', photo.isLogo)
+  media.classList.toggle('fm-menu-card-media--photo', !photo.isLogo)
+
+  const img = document.createElement('img')
+  img.src = photo.src
+  img.alt = photo.isLogo ? '' : item.brand_name || item.name || ''
+  img.loading = 'lazy'
+  img.decoding = 'async'
+  if (photo.isLogo) {
+    img.className = 'fm-menu-card-logo'
+  }
+  media.replaceChildren(img)
+}
+
+async function renderItems(items) {
   if (!grid) return
   grid.innerHTML = ''
-  for (const item of items) {
-    const card = document.createElement('div')
-    card.className = 'fm-menu-card'
-    card.dataset.itemId = item.id
 
-    if (item.flavor_tag) {
-      const tag = document.createElement('p')
-      tag.className = 'fm-placeholder-tag'
-      tag.textContent = item.flavor_tag
-      card.appendChild(tag)
-    }
+  const shells = items.map((item) => {
+    const shell = createCardShell(item)
+    grid.appendChild(shell.card)
+    return { item, shell }
+  })
 
-    const name = document.createElement('p')
-    name.className = 'fm-placeholder-name'
-    name.textContent = item.name
-    card.appendChild(name)
+  await Promise.all(
+    shells.map(({ item, shell }) => fillCardPhoto(shell.media, item))
+  )
 
-    grid.appendChild(card)
-  }
   if (sectionSub) {
     sectionSub.textContent =
       'Offerings may change week to week — this list is what we’re planning to bring.'
@@ -70,7 +102,7 @@ async function loadMarketMenu() {
       emptyState('Products and flavors will be listed here as they become available.')
       return
     }
-    renderItems(items)
+    await renderItems(items)
   } catch (err) {
     console.error('Market menu load failed', err)
     emptyState('Products and flavors will be listed here as they become available.')
@@ -78,3 +110,10 @@ async function loadMarketMenu() {
 }
 
 loadMarketMenu()
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') loadMarketMenu()
+})
+window.addEventListener('focus', () => {
+  loadMarketMenu()
+})
