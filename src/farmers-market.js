@@ -8,7 +8,7 @@ const key =
 const sectionsRoot = document.querySelector('.fm-menu-sections')
 const sectionSub = document.querySelector('.fm-menu .fm-section-sub')
 
-const SECTION_ORDER = ['Cakes', 'Bars', 'Loaves', 'Cookies', 'Other']
+const SECTION_ORDER = ['Bars', 'Cakes', 'Cookies', 'Loaves', 'Other']
 
 function marketSection(item) {
   const category = String(item.category || '').toLowerCase()
@@ -31,39 +31,10 @@ function marketSection(item) {
 function emptyState(message) {
   if (!sectionsRoot) return
   sectionsRoot.innerHTML = ''
-  const grid = document.createElement('div')
-  grid.className = 'fm-placeholder-grid'
-  const card = document.createElement('div')
-  card.className = 'fm-menu-card fm-menu-card--empty'
-  const body = document.createElement('div')
-  body.className = 'fm-menu-card-body'
-  const tag = document.createElement('p')
-  tag.className = 'fm-placeholder-tag'
-  tag.textContent = 'Coming soon'
-  const name = document.createElement('p')
-  name.className = 'fm-menu-card-title'
-  name.textContent = message
-  body.append(tag, name)
-  card.appendChild(body)
-  grid.appendChild(card)
-  sectionsRoot.appendChild(grid)
-}
-
-function makeCard(item) {
-  const card = document.createElement('div')
-  card.className = 'fm-menu-card'
-  if (item.id) card.dataset.itemId = item.id
-
-  const body = document.createElement('div')
-  body.className = 'fm-menu-card-body'
-
-  const title = document.createElement('p')
-  title.className = 'fm-menu-card-title'
-  title.textContent = item.brand_name || item.name || ''
-
-  body.appendChild(title)
-  card.appendChild(body)
-  return card
+  const p = document.createElement('p')
+  p.className = 'fm-menu-item-name'
+  p.textContent = message
+  sectionsRoot.appendChild(p)
 }
 
 function renderItems(items) {
@@ -83,17 +54,21 @@ function renderItems(items) {
     section.className = 'fm-menu-category'
     section.setAttribute('aria-label', label)
 
-    const heading = document.createElement('h3')
-    heading.className = 'fm-menu-category-title'
+    const heading = document.createElement('p')
+    heading.className = 'fm-info-label'
     heading.textContent = label
 
-    const grid = document.createElement('div')
-    grid.className = 'fm-placeholder-grid'
+    const list = document.createElement('ul')
+    list.className = 'fm-menu-list'
     for (const item of group) {
-      grid.appendChild(makeCard(item))
+      const li = document.createElement('li')
+      li.className = 'fm-menu-item-name'
+      if (item.id) li.dataset.itemId = item.id
+      li.textContent = item.brand_name || item.name || ''
+      list.appendChild(li)
     }
 
-    section.append(heading, grid)
+    section.append(heading, list)
     sectionsRoot.appendChild(section)
   }
 
