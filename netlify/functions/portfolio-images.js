@@ -169,7 +169,14 @@ export async function handler(event) {
       skip += limit;
     }
 
-    return json(200, aggregated);
+    // CDN-only cache. The browser still revalidates. `folder` is part of the
+    // cache key so cakes and catering stay separate. Errors stay uncached.
+    // Fresh for 5 minutes, then stale for 10 while Netlify refetches ImageKit.
+    return json(200, aggregated, {
+      'Cache-Control': 'public, max-age=0, must-revalidate',
+      'Netlify-CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
+      'Netlify-Vary': 'query=folder',
+    });
   } catch (err) {
     console.error('portfolio-images', err);
     return json(500, { message: err.message || 'Server error' });
