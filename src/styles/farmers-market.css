@@ -27,6 +27,24 @@
   max-width: 520px;
 }
 
+.fm-booth {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+  background: var(--white);
+}
+.fm-booth img {
+  width: 50%;
+  max-width: none;
+  height: auto;
+}
+/* @media (min-width: 640px) {
+  .fm-booth img {
+    width: min(72vw, 1100px);
+  }
+} */
+
 /* Shared section kickers — tighter eyebrow → rule → heading */
 .fm-details .eyebrow,
 .fm-getting-there .eyebrow,
