@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's Next? Survey — Sweetery 27</title>
+  <meta name="description" content="Help shape what Sweetery 27 bakes next. A 3–5 minute survey." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/global.css" />
+  <link rel="stylesheet" href="./styles/survey.css" />
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<div class="survey-hero">
+  <p class="eyebrow">Customer survey</p>
+  <h1>What's next,<br><em>Sweetery 27?</em></h1>
+  <p class="survey-hero-body">As our seasonal market schedule wraps up, we're dreaming up new ways to share thoughtful ingredients and familiar favorites until we're back at in-person markets and pop-ups this summer. Your answers help us decide what to bake next.</p>
+  <p class="survey-meta">About 3–5 minutes. Every question is optional.</p>
+</div>
+
+<div class="survey-section">
+  <div class="survey-wrap">
+
+    <div class="survey-progress" id="progress">
+      <div class="survey-progress-top">
+        <span id="pLabel">Section 1 of 6</span>
+        <span id="pName"></span>
+      </div>
+      <div class="survey-bar"><i id="pBar"></i></div>
+    </div>
+
+    <form id="surveyForm" novalidate>
+      <!-- Honeypot: real people never see or fill this -->
+      <p class="hp" aria-hidden="true">
+        <label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div id="steps"></div>
+
+      <div class="survey-card survey-thanks" id="thanks" hidden tabindex="-1">
+        <h2>Thank you, truly.</h2>
+        <p>Your answers are in and will help guide what we bake next. The ideas in this survey are ones we're exploring, not promises, and we'll share news as it takes shape.</p>
+        <p class="survey-sig">Sweetery 27</p>
+        <a class="btn-ghost" href="index.html">Back to the home page</a>
+      </div>
+    </form>
+
+    <p class="survey-note" id="foot">The options in this survey are ideas we're exploring and aren't a commitment or promise of availability or pricing.</p>
+  </div>
+</div>
+
+<!--
+  Netlify Forms detection form.
+  Netlify only reads forms that exist in the static HTML at deploy time. The visible
+  survey is built by survey.js, so this hidden copy registers the form and its fields.
+  Every field is a plain text/textarea because checkbox answers are joined into one
+  "a; b; c" string before sending. Keep these names in sync with the ids in survey.js.
+-->
+<form name="survey" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="survey" />
+  <input type="text" name="bot-field" />
+  <input type="text" name="submitted_at" />
+  <input type="text" name="purchased_before" />
+  <input type="text" name="purchase_frequency" />
+  <input type="text" name="order_method" />
+  <input type="text" name="drops_interest" />
+  <input type="text" name="drops_format" />
+  <input type="text" name="min_order_comfort" />
+  <input type="text" name="spend_range" />
+  <input type="text" name="six_piece_likelihood" />
+  <textarea name="whole_interest"></textarea>
+  <textarea name="cake_types"></textarea>
+  <input type="text" name="individual_items" />
+  <textarea name="special_occasions"></textarea>
+  <textarea name="catering_products"></textarea>
+  <input type="text" name="event_budget" />
+  <input type="text" name="advance_notice" />
+  <input type="text" name="limited_booking" />
+  <textarea name="favorite_products"></textarea>
+  <textarea name="dessert_ideas"></textarea>
+  <textarea name="order_motivators"></textarea>
+  <input type="text" name="location" />
+  <input type="text" name="travel_distance" />
+  <input type="text" name="pickup_arrangement" />
+  <textarea name="pickup_times"></textarea>
+  <input type="text" name="delivery_interest" />
+  <input type="text" name="delivery_fee" />
+  <input type="text" name="announcements" />
+  <input type="email" name="email" />
+  <input type="text" name="instagram" />
+  <textarea name="final_comments"></textarea>
+</form>
+
+<div id="site-footer"></div>
+
+<script type="module" src="./layout.js"></script>
+<script type="module" src="./survey.js"></script>
+</body>
+</html>

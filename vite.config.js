@@ -21,6 +21,7 @@ export default defineConfig({
         farmersMarket: path.resolve(rootSrc, 'farmers-market.html'),
         faq: path.resolve(rootSrc, 'faq.html'),
         form: path.resolve(rootSrc, 'form.html'),
+        survey: path.resolve(rootSrc, 'survey.html'),
         portfolio: path.resolve(rootSrc, 'portfolio.html'),
         privacy: path.resolve(rootSrc, 'privacy.html'),
         success: path.resolve(rootSrc, 'success.html'),

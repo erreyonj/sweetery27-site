@@ -1,0 +1,109 @@
+/* ============================================================
+   Survey (survey.html)
+   Built on the tokens in global.css (--plum, --blush, --bg, --light, --gold…)
+   ============================================================ */
+
+   [hidden] { display: none !important; }
+
+   /* HERO (same pattern as faq.html) */
+   .survey-hero {
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     justify-content: center;
+     text-align: center;
+     padding: 3rem 1.5rem 2rem;
+     background: var(--white);
+   }
+   .survey-hero h1 {
+     font-family: 'Playfair Display', serif;
+     font-size: clamp(2.5rem, 12vw, var(--text-giant));
+     font-weight: 400;
+     line-height: 1.1;
+     color: var(--dark);
+     margin-bottom: 0.75rem;
+   }
+   .survey-hero h1 em { font-style: italic; color: var(--plum); }
+   .survey-hero-body { font-size: var(--text-sm); color: var(--mid); line-height: 1.8; max-width: 540px; }
+   .survey-meta { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--plum); margin-top: 1rem; }
+   
+   /* LAYOUT */
+   .survey-section { background: var(--bg); padding: 0 0 1rem; }
+   .survey-wrap { max-width: 680px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+   
+   /* Honeypot, kept off-screen but still in the DOM for bots */
+   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+   
+   /* PROGRESS (sticks just under the site nav) */
+   .survey-progress { position: sticky; top: 3.8rem; z-index: 5; background: rgba(245, 240, 236, 0.96); padding: 0.85rem 0 0.7rem; margin-bottom: 0.75rem; }
+   .survey-progress-top { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.5rem; }
+   .survey-bar { height: 3px; background: var(--light); border-radius: 2px; overflow: hidden; }
+   .survey-bar i { display: block; height: 100%; width: 0; background: var(--plum); transition: width 0.35s; }
+   
+   /* STEP CARD */
+   .survey-card { background: var(--white); border-radius: 12px; box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1); padding: 2rem 1.5rem 1.25rem; }
+   .survey-card h2 { font-family: 'Playfair Display', serif; font-size: var(--text-xl); font-weight: 400; line-height: 1.2; color: var(--plum); margin-bottom: 0.4rem; }
+   .survey-lead { font-size: var(--text-sm); color: var(--mid); line-height: 1.7; margin-bottom: 0.5rem; }
+   
+   /* QUESTIONS */
+   .q { padding: 1.5rem 0; border-top: 1px solid var(--light); }
+   .q:first-of-type { border-top: 0; }
+   .q fieldset { border: 0; padding: 0; min-width: 0; }
+   .q legend, .q > label.t { display: block; padding: 0; font-family: 'Playfair Display', serif; font-size: var(--text-md); font-weight: 400; line-height: 1.35; color: var(--dark); margin-bottom: 0.25rem; }
+   .opt-tag { margin-left: 0.5rem; font-family: 'Nunito', sans-serif; font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--linen); white-space: nowrap; }
+   .hint { font-size: var(--text-xs); color: var(--mid); margin-bottom: 0.6rem; }
+   .q.reveal { animation: survey-fade 0.3s; }
+   @keyframes survey-fade { from { opacity: 0; } to { opacity: 1; } }
+   
+   /* CHOICES */
+   .opts { display: grid; gap: 0.55rem; margin-top: 0.75rem; }
+   .opt { position: relative; display: flex; align-items: center; gap: 0.8rem; min-height: 3rem; padding: 0.7rem 0.95rem; border: 1px solid var(--light); border-radius: 8px; background: var(--white); color: var(--dark); font-size: var(--text-sm); cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); transition: border-color 0.15s, background 0.15s; }
+   .opt:hover { border-color: var(--linen); }
+   .opt input { position: absolute; opacity: 0; pointer-events: none; }
+   .mark { flex: none; display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border: 1.5px solid var(--linen); border-radius: 50%; background: var(--white); }
+   .opt.cb .mark { border-radius: 4px; }
+   .mark::after { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--plum); transform: scale(0); transition: transform 0.12s; }
+   .opt.cb .mark::after { width: 0.35rem; height: 0.65rem; border-radius: 0; background: none; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) scale(0) translate(-1px, -1px); }
+   .opt:has(input:checked) { border-color: var(--plum); background: #faf5f8; }
+   .opt:has(input:checked) .mark { border-color: var(--plum); }
+   .opt:has(input:checked) .mark::after { transform: scale(1); }
+   .opt.cb:has(input:checked) .mark { background: var(--plum); }
+   .opt.cb:has(input:checked) .mark::after { transform: rotate(45deg) scale(1) translate(-1px, -1px); }
+   .opt:has(input:focus-visible) { outline: 2px solid var(--plum); outline-offset: 2px; }
+   
+   /* 1–5 SCALE */
+   .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin-top: 0.75rem; }
+   .scale .opt { flex-direction: column; justify-content: center; padding: 0.7rem 0.25rem; text-align: center; font-family: 'Playfair Display', serif; font-size: var(--text-md); }
+   .scale .mark { display: none; }
+   .scale-labels { display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: var(--text-xs); color: var(--mid); }
+   
+   /* TEXT INPUTS */
+   .q select, .q input[type="text"], .q input[type="email"], .q textarea { width: 100%; margin-top: 0.75rem; padding: 0.7rem 1rem; border: 1px solid var(--light); border-radius: 6px; background: var(--white); color: var(--dark); font: inherit; font-size: 1rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); }
+   .q select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237B3F61' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
+   .q textarea { min-height: 6.5rem; resize: vertical; line-height: 1.6; }
+   .q select:focus, .q input:focus, .q textarea:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-color: var(--plum); }
+   .err { margin-top: 0.4rem; font-size: var(--text-xs); color: #842029; }
+   
+   /* NAV BUTTONS */
+   .survey-nav { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
+   .survey-nav .btn-dark, .survey-nav .btn-ghost { padding: 0.85rem 1.6rem; }
+   .survey-nav .btn-dark[disabled] { opacity: 0.6; cursor: wait; }
+   .survey-nav button:focus-visible, .survey-thanks a:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+   .survey-submit-err { margin-top: 1rem; text-align: center; font-size: var(--text-sm); color: #842029; background: #fdecec; border: 1px solid #f5c2c7; border-radius: 6px; padding: 0.6rem 0.8rem; }
+   
+   /* THANK YOU */
+   .survey-thanks { text-align: center; padding: 3rem 1.5rem; }
+   .survey-thanks p { max-width: 430px; margin: 0.75rem auto 0; font-size: var(--text-sm); color: var(--mid); line-height: 1.8; }
+   .survey-thanks .survey-sig { font-family: 'Playfair Display', serif; font-style: italic; font-size: var(--text-md); color: var(--plum); margin: 1.5rem 0 1.25rem; }
+   
+   .survey-note { max-width: 480px; margin: 1.75rem auto 0; text-align: center; font-size: var(--text-xs); color: var(--mid); line-height: 1.6; }
+   
+   @media (min-width: 640px) {
+     .survey-card { padding: 2.5rem 2.5rem 1.5rem; }
+   }
+   @media (max-width: 420px) {
+     .scale { gap: 0.3rem; }
+   }
+   @media (prefers-reduced-motion: reduce) {
+     * { animation: none !important; transition: none !important; }
+   }
