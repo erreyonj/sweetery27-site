@@ -6,7 +6,7 @@
  * and redirects the browser to the returned Stripe Payment Link.
  */
 
-import { DROP_ITEMS, findItem } from './drop-items.js'
+import { DROP_ITEMS, findItem } from './data/drop-items.js'
 
 const CHECKOUT_ENDPOINT = '/api/create-checkout'
 

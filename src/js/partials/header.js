@@ -1,5 +1,5 @@
 /** Site top nav — active link is set from the current page. */
-import logoUrl from '../assets/Sweetery27-01.png';
+import logoUrl from '../../assets/brand/Sweetery27-01.png';
 
 const NAV_ITEMS = [
   { href: 'index.html', label: 'Home', match: ['index.html', ''] },

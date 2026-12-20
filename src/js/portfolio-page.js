@@ -1,4 +1,4 @@
-import { IMAGEKIT_CONFIG, PORTFOLIO_IMAGES } from './portfolio-data.js'
+import { IMAGEKIT_CONFIG, PORTFOLIO_IMAGES } from './data/portfolio-data.js'
 
 var PAGE_SIZE = 8
 
