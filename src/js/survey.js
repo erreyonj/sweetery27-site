@@ -19,7 +19,7 @@ const SECTIONS = [
   { name: 'Shopping habits', title: 'Your sweet habits', lead: 'Let’s start with how you like to enjoy Sweetery 27.', qs: [
     { id: 'purchased_before', type: 'radio', label: 'Have you purchased from Sweetery 27 before?', opts: ['Yes, several times', 'Yes, once', 'Not yet, but I’d love to', 'I’ve only followed along'] },
     { id: 'purchase_frequency', type: 'select', label: 'How often would you likely order desserts from us?', opts: ['Weekly', 'A couple of times a month', 'Monthly', 'Every few months', 'Only for special occasions'] },
-    { id: 'order_method', type: 'radio', label: 'How would you most like to place an order?', opts: ['Online order form', 'Instagram message', 'Text message', 'Email', 'In person at a market or pop-up'] },
+    { id: 'order_method', type: 'select', label: 'How would you most like to place an order?', opts: ['Directly with Sweetery 27 (text, email, or phone)', 'In person at a market or pop-up', 'Through an online order form', 'Through an online store (browse, add to cart, and checkout)'] },
   ] },
   { name: 'Monthly drops', title: 'Monthly dessert drops', lead: 'A small release of desserts each month, offered by preorder.', qs: [
     { id: 'drops_interest', type: 'radio', label: 'How interested are you in monthly dessert releases?', opts: ['Very interested', 'Somewhat interested', 'Not sure yet', 'Not for me'] },
@@ -29,7 +29,7 @@ const SECTIONS = [
     { id: 'six_piece_likelihood', type: 'scale', label: 'How likely would you be to purchase a six-piece collection priced between $30 and $40?', when: ['drops_interest', '!Not for me'], low: 'Not likely', high: 'Very likely' },
   ] },
   { name: 'Whole desserts', title: 'Whole desserts', lead: 'Something to bring home and share, or keep for yourself.', qs: [
-    { id: 'whole_interest', type: 'check', label: 'Which whole desserts interest you?', hint: 'Choose all that apply.', opts: ['Whole cakes', 'Whole loaf cakes', 'Banana bread', 'Pound cakes', 'Brownies', 'Cookie boxes', 'Seasonal specialties', 'None of these'] },
+    { id: 'whole_interest', type: 'check', label: 'Which whole desserts interest you?', hint: 'Choose all that apply.', opts: ['Whole cakes', 'Loaf cakes', 'Dessert bars and brownies', 'Cookie boxes', 'Specialty dessert collections'] },
     { id: 'cake_types', type: 'check', label: 'What kinds of cake do you love most?', hint: 'Choose all that apply.', when: ['whole_interest', 'Whole cakes', 'Whole loaf cakes', 'Pound cakes'], opts: ['Vanilla or classic', 'Chocolate', 'Lemon or citrus', 'Fruit-forward', 'Spiced (carrot, apple, pumpkin)', 'Coffee or tea flavored', 'Rich and decadent', 'Light and fluffy'], other: true },
     { id: 'individual_items', type: 'radio', label: 'Would you want to order individual items outside of curated collections?', opts: ['Yes, I’d love that', 'Maybe, for certain items', 'I prefer curated collections'] },
   ] },
@@ -41,14 +41,14 @@ const SECTIONS = [
     { id: 'limited_booking', type: 'radio', label: 'Because we bake in small batches, special orders would have limited monthly availability. How do you feel about that?', when: ['special_occasions', '!None right now'], opts: ['Totally fine, I’d plan ahead', 'I’d want early notice when dates open', 'It would make ordering harder for me'] },
   ] },
   { name: 'Your favorites', title: 'Flavors & favorites', lead: 'Tell us what you’ve loved and what you’d like to try.', qs: [
-    { id: 'favorite_products', type: 'check', label: 'Which Sweetery 27 desserts have been your favorites?', hint: 'Choose all that apply.', opts: ['Double Chocolate Cake', 'Brown Butter Vanilla Cake', 'Banana Chocolate Cake', 'Lemon Pound Cake', 'Banana Bread', 'Cranberry Orange Loaf', 'Brown Butter Chocolate Chip Cookies', 'Triple Chocolate Cookies', 'Brown Sugar Cinnamon Pop Tarts', 'Apple Spice Loaf', 'Rice Krispies Treats', 'Almond Croissant Bars', 'I haven’t purchased yet'], other: true, otherLabel: 'Other (please specify)', otherLast: true, optional: true },
+    { id: 'favorite_products', type: 'check', label: 'Which Sweetery 27 desserts have been your favorites?', hint: 'Choose all that apply.', opts: ['Double Chocolate Cake', 'Brown Butter Vanilla Bean Cake', 'Banana Chocolate Cake', 'Lemon Pound Cake', 'Banana Bread', 'Snickerdoodle Cookies', 'Brown Butter Chocolate Chip Cookies', 'Triple Chocolate Chip Cookies', 'Brown Sugar Cinnamon Pop Tarts', 'Apple Cider Donut Loaf', 'Brown Butter Rice Krispy Treats', 'Almond Croissant Bars', 'I haven’t purchased yet'], other: true, otherLabel: 'Other (please specify)', otherLast: true, optional: true },
     { id: 'dessert_ideas', type: 'text', label: 'What new desserts would you love to see us introduce?', optional: true, placeholder: 'Flavors, formats, nostalgic favorites…' },
     { id: 'order_motivators', type: 'check', label: 'What would motivate you to order?', hint: 'Choose up to three if you can.', opts: ['New flavors', 'Seasonal items', 'Limited-edition releases', 'Beautiful, gift-ready packaging', 'Quality ingredients', 'Easy ordering', 'Convenient pickup', 'Local delivery', 'Reminders before a drop closes', 'Treating myself'] },
   ] },
   { name: 'Pickup & delivery', title: 'Pickup & delivery', lead: 'Helping us understand what would be easy for you.', qs: [
     { id: 'location', type: 'input', label: 'What’s your city or ZIP code?', optional: true, placeholder: 'City or ZIP' },
     { id: 'travel_distance', type: 'select', label: 'How far would you travel for pickup?', opts: ['Up to 5 miles', 'Up to 10 miles', 'Up to 20 miles', 'Up to 30 miles', 'Farther for a special order', 'I’d prefer not to travel'] },
-    { id: 'pickup_arrangement', type: 'radio', label: 'Which pickup arrangement sounds best?', opts: ['Scheduled pickup window', 'Pickup at a central location', 'Porch pickup', 'Pickup at a market or pop-up', 'I’d rather have delivery'] },
+    { id: 'pickup_arrangement', type: 'select', label: 'Which pickup arrangement sounds best?', opts: ['Scheduled pickup window', 'Pickup at a central location', 'Porch pickup', 'Pickup at a market or pop-up', 'I’d rather have delivery'] },
     { id: 'pickup_times', type: 'check', label: 'When is pickup easiest for you?', hint: 'Choose all that apply.', opts: ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Saturday morning', 'Saturday afternoon', 'Sunday'] },
     { id: 'delivery_interest', type: 'radio', label: 'Would you be interested in local delivery?', opts: ['Yes', 'Maybe', 'No, pickup is better'] },
     { id: 'delivery_fee', type: 'select', label: 'What delivery fee would feel comfortable?', when: ['delivery_interest', '!No, pickup is better'], opts: ['I’d only want free delivery', 'Up to $5', 'Up to $10', 'Up to $15', 'It depends on distance and order size'] },
