@@ -82,6 +82,7 @@
    .q select { appearance: none; padding-right: 2.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237B3F61' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; }
    .q textarea { min-height: 6.5rem; resize: vertical; line-height: 1.6; }
    .q select:focus, .q input:focus, .q textarea:focus { outline: 2px solid var(--plum); outline-offset: 1px; border-color: var(--plum); }
+   .q select[aria-invalid="true"], .q input[aria-invalid="true"], .q textarea[aria-invalid="true"] { border-color: #842029; }
    .err { margin-top: 0.4rem; font-size: var(--text-xs); color: #842029; }
    
    /* NAV BUTTONS */

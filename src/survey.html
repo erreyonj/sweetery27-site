@@ -17,7 +17,7 @@
   <p class="eyebrow">Customer survey</p>
   <h1>What's next,<br><em>Sweetery 27?</em></h1>
   <p class="survey-hero-body">As our seasonal market schedule wraps up, we're dreaming up new ways to share thoughtful ingredients and familiar favorites until we're back at in-person markets and pop-ups this summer. Your answers help us decide what to bake next.</p>
-  <p class="survey-meta">About 3–5 minutes. Every question is optional.</p>
+  <p class="survey-meta">About 3–5 minutes. Most questions are optional.</p>
 </div>
 
 <div class="survey-section">
@@ -25,7 +25,7 @@
 
     <div class="survey-progress" id="progress">
       <div class="survey-progress-top">
-        <span id="pLabel">Section 1 of 6</span>
+        <span id="pLabel">Section 1 of 7</span>
         <span id="pName"></span>
       </div>
       <div class="survey-bar"><i id="pBar"></i></div>
@@ -56,7 +56,7 @@
   Netlify only reads forms that exist in the static HTML at deploy time. The visible
   survey is built by survey.js, so this hidden copy registers the form and its fields.
   Every field is a plain text/textarea because checkbox answers are joined into one
-  "a; b; c" string before sending. Keep these names in sync with the ids in survey.js.
+  "a; b; c" string before sending. Keep these names in sync with the ids in survey-questions.js.
 -->
 <form name="survey" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="survey" />
@@ -64,7 +64,7 @@
   <input type="text" name="submitted_at" />
   <input type="text" name="purchased_before" />
   <input type="text" name="purchase_frequency" />
-  <input type="text" name="order_method" required/>
+  <input type="text" name="order_method" />
   <input type="text" name="drops_interest" />
   <input type="text" name="drops_format" />
   <input type="text" name="min_order_comfort" />
