@@ -3,13 +3,13 @@
  * Generate a signed deposit link for a customer.
  *
  * Usage:
- *   node scripts/gen-deposit-link.js --order S27-0001 --amount 125 --email foo@bar.com [--ttl 7d] [--base https://sweetery27.com]
+ *   npm run gen:deposit-link -- --order S27-0001 --amount 125 --email foo@bar.com [--ttl 7d] [--base https://sweetery27.com]
  *
  * Reads DEPOSIT_SIGNING_SECRET from the environment (or .env). Prints a
  * URL that can be copy/pasted into a customer email. The URL opens
  * /pay-deposit.html which POSTs the signed params to /api/create-deposit.
  *
- * This script mirrors the HMAC logic in netlify/functions/_lib/deposit-signing.js
+ * This script mirrors the HMAC logic in netlify/functions/_lib/deposit-signing.ts
  * so the two stay compatible. Keep the canonical payload format in sync.
  */
 
@@ -36,8 +36,8 @@ function loadDotenv() {
   }
 }
 
-function parseArgs(argv) {
-  const out = {}
+function parseArgs(argv: string[]) {
+  const out: Record<string, string> = {}
   for (let i = 2; i < argv.length; i++) {
     const key = argv[i]
     if (!key.startsWith('--')) continue
@@ -53,7 +53,7 @@ function parseArgs(argv) {
   return out
 }
 
-function parseTtlToSeconds(ttl) {
+function parseTtlToSeconds(ttl: string | undefined) {
   if (!ttl) return 7 * 24 * 60 * 60
   const m = /^(\d+)([smhdw])$/.exec(String(ttl).trim())
   if (!m) {
@@ -62,20 +62,20 @@ function parseTtlToSeconds(ttl) {
     throw new Error(`Invalid --ttl "${ttl}". Examples: 7d, 24h, 90m, 3600.`)
   }
   const n = Number(m[1])
-  const unit = m[2]
+  const unit = m[2] as 's' | 'm' | 'h' | 'd' | 'w'
   const mult = { s: 1, m: 60, h: 3600, d: 86400, w: 604800 }[unit]
   return n * mult
 }
 
-function canonicalPayload({ order, amountCents, emailLower, exp }) {
+function canonicalPayload({ order, amountCents, emailLower, exp }: { order: string; amountCents: number; emailLower: string; exp: number }) {
   return `${order}|${amountCents}|${emailLower}|${exp}`
 }
 
-function sign({ order, amountCents, emailLower, exp, secret }) {
+function sign({ order, amountCents, emailLower, exp, secret }: { order: string; amountCents: number; emailLower: string; exp: number; secret: string }) {
   return crypto.createHmac('sha256', secret).update(canonicalPayload({ order, amountCents, emailLower, exp })).digest('hex')
 }
 
-function isValidEmail(value) {
+function isValidEmail(value: string) {
   return typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
@@ -90,7 +90,7 @@ function main() {
   const base = String(args.base || process.env.URL || process.env.DEPLOY_PRIME_URL || '').replace(/\/$/, '')
 
   if (!order || !amount || !email) {
-    console.error('Usage: node scripts/gen-deposit-link.js --order S27-0001 --amount 125 --email foo@bar.com [--ttl 7d] [--base https://sweetery27.com]')
+    console.error('Usage: npm run gen:deposit-link -- --order S27-0001 --amount 125 --email foo@bar.com [--ttl 7d] [--base https://sweetery27.com]')
     process.exit(1)
   }
   if (order.length > 64) {

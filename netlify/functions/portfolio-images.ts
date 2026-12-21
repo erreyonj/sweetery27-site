@@ -4,11 +4,22 @@
  *
  */
 
-const IK_FILES = 'https://api.imagekit.io/v1/files';
+import { errorMessage, type NetlifyEvent } from './_lib/http.js'
 
-const ALLOWED_CATEGORIES = ['cakes', 'treats', 'catering', 'custom'];
+const IK_FILES = 'https://api.imagekit.io/v1/files'
 
-function json(statusCode, body, extraHeaders) {
+const ALLOWED_CATEGORIES = ['cakes', 'treats', 'catering', 'custom']
+
+type ImageKitFile = {
+  type?: string
+  fileType?: string
+  name?: string
+  filePath?: string
+  tags?: unknown
+  customMetadata?: unknown
+}
+
+function json(statusCode: number, body: unknown, extraHeaders?: Record<string, string>) {
   return {
     statusCode,
     headers: {
@@ -19,52 +30,52 @@ function json(statusCode, body, extraHeaders) {
       ...(extraHeaders || {}),
     },
     body: JSON.stringify(body),
-  };
+  }
 }
 
-function normalizeFolderPath(raw) {
-  let p = (raw || '').trim();
-  if (!p) return '';
-  if (!p.startsWith('/')) p = '/' + p;
-  if (!p.endsWith('/')) p += '/';
-  return p;
+function normalizeFolderPath(raw: string) {
+  let p = (raw || '').trim()
+  if (!p) return ''
+  if (!p.startsWith('/')) p = '/' + p
+  if (!p.endsWith('/')) p += '/'
+  return p
 }
 
-function stripExtension(filename) {
-  if (!filename || typeof filename !== 'string') return '';
-  const i = filename.lastIndexOf('.');
-  if (i <= 0) return filename;
-  return filename.slice(0, i).replace(/[-_]+/g, ' ').trim();
+function stripExtension(filename: unknown) {
+  if (!filename || typeof filename !== 'string') return ''
+  const i = filename.lastIndexOf('.')
+  if (i <= 0) return filename
+  return filename.slice(0, i).replace(/[-_]+/g, ' ').trim()
 }
 
-function joinFolder(base, sub) {
-  let b = (base || '').replace(/\/+$/, '');
-  let s = (sub || '').replace(/^\/+/, '').replace(/\/+$/, '');
-  if (!s) return b ? b + '/' : '/';
-  return (b ? b + '/' : '/') + s + '/';
+function joinFolder(base: string, sub: string) {
+  const b = (base || '').replace(/\/+$/, '')
+  const s = (sub || '').replace(/^\/+/, '').replace(/\/+$/, '')
+  if (!s) return b ? b + '/' : '/'
+  return (b ? b + '/' : '/') + s + '/'
 }
 
-function mapItem(file, folder) {
+function mapItem(file: ImageKitFile, folder: string) {
   const meta = file.customMetadata && typeof file.customMetadata === 'object'
-    ? file.customMetadata
-    : {};
+    ? file.customMetadata as Record<string, unknown>
+    : {}
 
   let category =
     (typeof meta.category === 'string' && meta.category) ||
     (typeof meta.Category === 'string' && meta.Category) ||
-    '';
+    ''
 
   if (!ALLOWED_CATEGORIES.includes(category)) {
-    category = 'cakes';
+    category = 'cakes'
   }
 
   const title =
     (typeof meta.title === 'string' && meta.title.trim()) ||
     (typeof meta.caption === 'string' && meta.caption.trim()) ||
     stripExtension(file.name || '') ||
-    'Untitled';
+    'Untitled'
 
-  const tags = Array.isArray(file.tags) ? file.tags : [];
+  const tags = Array.isArray(file.tags) ? file.tags : []
 
   return {
     path: file.filePath,
@@ -72,10 +83,10 @@ function mapItem(file, folder) {
     category,
     folder: folder || '',
     tags,
-  };
+  }
 }
 
-export async function handler(event) {
+export async function handler(event: NetlifyEvent) {
   if (event.httpMethod === 'OPTIONS') {
     return {
       statusCode: 204,
@@ -84,42 +95,42 @@ export async function handler(event) {
         'Access-Control-Allow-Headers': 'Content-Type',
         'Access-Control-Allow-Methods': 'GET, OPTIONS',
       },
-    };
+    }
   }
 
   if (event.httpMethod !== 'GET') {
-    return json(405, { message: 'Method not allowed' });
+    return json(405, { message: 'Method not allowed' })
   }
 
-  const privateKey = process.env.IMAGEKIT_PRIVATE_KEY;
+  const privateKey = process.env.IMAGEKIT_PRIVATE_KEY
   if (!privateKey) {
-    return json(500, { message: 'IMAGEKIT_PRIVATE_KEY is not configured' });
+    return json(500, { message: 'IMAGEKIT_PRIVATE_KEY is not configured' })
   }
 
   const folderRaw =
     process.env.IMAGEKIT_PORTFOLIO_PATH ||
     process.env.VITE_IMAGEKIT_PORTFOLIO_PATH ||
-    '';
-  const basePath = normalizeFolderPath(folderRaw);
+    ''
+  const basePath = normalizeFolderPath(folderRaw)
   if (!basePath) {
     return json(500, {
       message:
         'Set IMAGEKIT_PORTFOLIO_PATH (or VITE_IMAGEKIT_PORTFOLIO_PATH) in Netlify env to your Media Library folder path (no default in repo; avoids secrets scan false positives).',
-    });
+    })
   }
 
   // Optional ?folder= subfolder (e.g. "cakes" or "catering").
   // Reject path traversal / absolute escapes; only allow simple segments.
-  const subFolderRaw = (event.queryStringParameters && event.queryStringParameters.folder) || '';
-  const subFolder = String(subFolderRaw).replace(/[^a-zA-Z0-9/_-]/g, '').replace(/\.\.+/g, '');
-  const folderPath = subFolder ? joinFolder(basePath, subFolder) : basePath;
+  const subFolderRaw = (event.queryStringParameters && event.queryStringParameters.folder) || ''
+  const subFolder = String(subFolderRaw).replace(/[^a-zA-Z0-9/_-]/g, '').replace(/\.\.+/g, '')
+  const folderPath = subFolder ? joinFolder(basePath, subFolder) : basePath
 
   const auth =
-    'Basic ' + Buffer.from(privateKey + ':', 'utf8').toString('base64');
+    'Basic ' + Buffer.from(privateKey + ':', 'utf8').toString('base64')
 
-  const aggregated = [];
-  const limit = 1000;
-  let skip = 0;
+  const aggregated: ReturnType<typeof mapItem>[] = []
+  const limit = 1000
+  let skip = 0
 
   try {
     while (true) {
@@ -130,43 +141,44 @@ export async function handler(event) {
         limit: String(limit),
         skip: String(skip),
         sort: 'DESC_CREATED',
-      });
+      })
 
       const res = await fetch(`${IK_FILES}?${params}`, {
         method: 'GET',
         headers: { Authorization: auth },
-      });
+      })
 
-      const text = await res.text();
-      let data;
+      const text = await res.text()
+      let data: unknown
       try {
-        data = JSON.parse(text);
-      } catch (_) {
+        data = JSON.parse(text)
+      } catch {
         return json(502, {
           message: 'ImageKit returned non-JSON',
           detail: text.slice(0, 200),
-        });
+        })
       }
 
       if (!res.ok) {
+        const payload = data && typeof data === 'object' ? data as { message?: string; help?: string } : {}
         return json(res.status === 401 ? 401 : 502, {
-          message: data.message || 'ImageKit request failed',
-          help: data.help,
-        });
+          message: payload.message || 'ImageKit request failed',
+          help: payload.help,
+        })
       }
 
       if (!Array.isArray(data)) {
-        return json(502, { message: 'Unexpected ImageKit response shape' });
+        return json(502, { message: 'Unexpected ImageKit response shape' })
       }
 
       for (const item of data) {
-        if (item && item.type === 'file' && item.fileType === 'image') {
-          aggregated.push(mapItem(item, subFolder));
+        if (item && typeof item === 'object' && (item as ImageKitFile).type === 'file' && (item as ImageKitFile).fileType === 'image') {
+          aggregated.push(mapItem(item as ImageKitFile, subFolder))
         }
       }
 
-      if (data.length < limit) break;
-      skip += limit;
+      if (data.length < limit) break
+      skip += limit
     }
 
     // CDN-only cache. The browser still revalidates. `folder` is part of the
@@ -176,9 +188,9 @@ export async function handler(event) {
       'Cache-Control': 'public, max-age=0, must-revalidate',
       'Netlify-CDN-Cache-Control': 'public, max-age=300, stale-while-revalidate=600',
       'Netlify-Vary': 'query=folder',
-    });
+    })
   } catch (err) {
-    console.error('portfolio-images', err);
-    return json(500, { message: err.message || 'Server error' });
+    console.error('portfolio-images', err)
+    return json(500, { message: errorMessage(err, 'Server error') })
   }
-};
+}
