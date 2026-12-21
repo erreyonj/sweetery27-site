@@ -1,4 +1,4 @@
-/** Site footer markup — mounted by layout.js. */
+/** Site footer markup — mounted by layout.ts. */
 export function renderFooter() {
   return `
 <footer class="site-footer">
@@ -34,5 +34,5 @@ export function renderFooter() {
       <li><a href="privacy.html">Privacy</a></li>
     </ul>
   </div>
-</footer>`;
+</footer>`
 }

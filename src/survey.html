@@ -54,9 +54,9 @@
 <!--
   Netlify Forms detection form.
   Netlify only reads forms that exist in the static HTML at deploy time. The visible
-  survey is built by survey.js, so this hidden copy registers the form and its fields.
+  survey is built by survey.ts, so this hidden copy registers the form and its fields.
   Every field is a plain text/textarea because checkbox answers are joined into one
-  "a; b; c" string before sending. Keep these names in sync with the ids in survey-questions.js.
+  "a; b; c" string before sending. Keep these names in sync with the ids in survey-questions.ts.
 -->
 <form name="survey" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="survey" />
@@ -95,7 +95,7 @@
 
 <div id="site-footer"></div>
 
-<script type="module" src="./js/layout.js"></script>
-<script type="module" src="./js/survey.js"></script>
+<script type="module" src="./js/layout.ts"></script>
+<script type="module" src="./js/survey.ts"></script>
 </body>
 </html>

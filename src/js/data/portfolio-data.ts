@@ -1,5 +1,5 @@
 /**
- * portfolio-data.js
+ * portfolio-data.ts
  * -----------------
  * ImageKit configuration and image manifest for portfolio.html.
  *
@@ -18,17 +18,25 @@
  *
  * LIVE API (Netlify)
  * ──────────────────
- * portfolio-page.js calls `/.netlify/functions/portfolio-images` on load. On
+ * portfolio-page.ts calls `/.netlify/functions/portfolio-images` on load. On
  * success it replaces PORTFOLIO_IMAGES. If the request fails (e.g. opening
  * the HTML file without `netlify dev`), PORTFOLIO_IMAGES_FALLBACK is used.
  */
+
+export type PortfolioImage = {
+  path: string
+  title: string
+  category: string
+  folder: string
+  tags: string[]
+}
 
 export const IMAGEKIT_CONFIG = {
   urlEndpoint: import.meta.env.VITE_IMAGEKIT_URL_ENDPOINT ?? '',
   publicKey: import.meta.env.VITE_IMAGEKIT_PUBLIC_KEY ?? '',
 }
 
-export const PORTFOLIO_IMAGES_FALLBACK = [
+export const PORTFOLIO_IMAGES_FALLBACK: PortfolioImage[] = [
   {
     path: './assets/photos/photo-cake-tiered.jpg',
     title: 'Tiered Celebration Cake',
@@ -108,9 +116,9 @@ export const PORTFOLIO_IMAGES_FALLBACK = [
   },
 ]
 
-export let PORTFOLIO_IMAGES = PORTFOLIO_IMAGES_FALLBACK.slice()
+export let PORTFOLIO_IMAGES: PortfolioImage[] = PORTFOLIO_IMAGES_FALLBACK.slice()
 
-export function replacePortfolioImages(rows) {
+export function replacePortfolioImages(rows: PortfolioImage[]) {
   PORTFOLIO_IMAGES.length = 0
-  for (var i = 0; i < rows.length; i++) PORTFOLIO_IMAGES.push(rows[i])
+  for (let i = 0; i < rows.length; i++) PORTFOLIO_IMAGES.push(rows[i])
 }

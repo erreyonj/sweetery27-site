@@ -6,32 +6,59 @@
  * copy. Falls back gracefully if the session can't be loaded.
  */
 
+export {}
+
 const ENDPOINT = '/api/get-session'
 
-function qs(sel, root) {
+type SessionItem = {
+  description?: string
+  quantity?: number
+  amount_total?: number
+  currency?: string
+}
+
+type SessionSummary = {
+  amount_total?: number
+  currency?: string
+  customer_email?: string | null
+  metadata?: { type?: string }
+  items?: SessionItem[]
+  message?: string
+}
+
+class SessionLoadError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
+
+function qs(sel: string, root?: ParentNode) {
   return (root || document).querySelector(sel)
 }
 
-function setField(name, value) {
+function setField(name: string, value: string) {
   const el = qs(`[data-field="${name}"]`)
   if (el) el.textContent = value
 }
 
-function show(name, visible) {
+function show(name: string, visible: boolean) {
   const el = qs(`[data-field="${name}"]`)
-  if (el) el.hidden = !visible
+  if (el instanceof HTMLElement) el.hidden = !visible
 }
 
-function setState(state) {
+function setState(state: string) {
   const card = qs('.success-card')
-  if (card) card.dataset.state = state
+  if (card instanceof HTMLElement) card.dataset.state = state
 }
 
-function formatCurrency(cents, currency) {
+function formatCurrency(cents: unknown, currency?: string) {
   const c = (currency || 'usd').toUpperCase()
   try {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: c }).format((Number(cents) || 0) / 100)
-  } catch (_) {
+  } catch {
     return `$${((Number(cents) || 0) / 100).toFixed(2)}`
   }
 }
@@ -58,7 +85,7 @@ function renderDepositCopy() {
   show('note', true)
 }
 
-function renderItems(items) {
+function renderItems(items: SessionItem[]) {
   const ul = qs('[data-field="items"]')
   if (!ul) return
   ul.innerHTML = ''
@@ -79,7 +106,7 @@ function renderItems(items) {
   })
 }
 
-function renderSummary(session, type) {
+function renderSummary(session: SessionSummary, type: string) {
   show('summary', true)
   if (session.amount_total) {
     setField('totalAmount', formatCurrency(session.amount_total, session.currency))
@@ -102,15 +129,13 @@ function readParams() {
   return { type, sessionId }
 }
 
-async function fetchSession(sessionId) {
+async function fetchSession(sessionId: string): Promise<SessionSummary> {
   const res = await fetch(`${ENDPOINT}?session_id=${encodeURIComponent(sessionId)}`, {
     headers: { Accept: 'application/json' },
   })
-  const data = await res.json().catch(() => ({}))
+  const data = await res.json().catch(() => ({})) as SessionSummary
   if (!res.ok) {
-    const err = new Error((data && data.message) || `Failed to load (${res.status})`)
-    err.status = res.status
-    throw err
+    throw new SessionLoadError((data && data.message) || `Failed to load (${res.status})`, res.status)
   }
   return data
 }

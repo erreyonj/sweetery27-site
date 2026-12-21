@@ -1,5 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 
+type MarketMenuItem = {
+  id?: string
+  name?: string
+  brand_name?: string
+  category?: string
+  yield_unit?: string
+}
+
 const url = import.meta.env.VITE_SUPABASE_URL
 const key =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ??
@@ -8,9 +16,10 @@ const key =
 const sectionsRoot = document.querySelector('.fm-menu-sections')
 const sectionSub = document.querySelector('.fm-menu .fm-section-sub')
 
-const SECTION_ORDER = ['Bars', 'Cakes', 'Cookies', 'Loaves', 'Other']
+const SECTION_ORDER = ['Bars', 'Cakes', 'Cookies', 'Loaves', 'Other'] as const
+type MarketSection = (typeof SECTION_ORDER)[number]
 
-function marketSection(item) {
+function marketSection(item: MarketMenuItem): MarketSection {
   const category = String(item.category || '').toLowerCase()
   const yieldUnit = String(item.yield_unit || '').toLowerCase()
 
@@ -28,7 +37,7 @@ function marketSection(item) {
   return 'Other'
 }
 
-function emptyState(message) {
+function emptyState(message: string) {
   if (!sectionsRoot) return
   sectionsRoot.innerHTML = ''
   const p = document.createElement('p')
@@ -37,11 +46,17 @@ function emptyState(message) {
   sectionsRoot.appendChild(p)
 }
 
-function renderItems(items) {
+function renderItems(items: MarketMenuItem[]) {
   if (!sectionsRoot) return
   sectionsRoot.innerHTML = ''
 
-  const buckets = Object.fromEntries(SECTION_ORDER.map((label) => [label, []]))
+  const buckets: Record<MarketSection, MarketMenuItem[]> = {
+    Bars: [],
+    Cakes: [],
+    Cookies: [],
+    Loaves: [],
+    Other: [],
+  }
   for (const item of items) {
     buckets[marketSection(item)].push(item)
   }
@@ -78,6 +93,11 @@ function renderItems(items) {
   }
 }
 
+function asMarketItems(data: unknown): MarketMenuItem[] {
+  if (!Array.isArray(data)) return []
+  return data.filter((item): item is MarketMenuItem => !!item && typeof item === 'object')
+}
+
 async function loadMarketMenu() {
   if (!sectionsRoot) return
 
@@ -92,7 +112,7 @@ async function loadMarketMenu() {
     })
     const { data, error } = await sb.rpc('get_public_market_menu')
     if (error) throw error
-    const items = Array.isArray(data) ? data : []
+    const items = asMarketItems(data)
     if (items.length === 0) {
       emptyState('Products and flavors will be listed here as they become available.')
       return

@@ -6,11 +6,15 @@
  * and redirects the browser to the returned Stripe Payment Link.
  */
 
-import { DROP_ITEMS, findItem } from './data/drop-items.js'
+import { DROP_ITEMS, findItem } from './data/drop-items'
 
 const CHECKOUT_ENDPOINT = '/api/create-checkout'
 
-const cart = Object.fromEntries(DROP_ITEMS.map((item) => [item.itemId, 0]))
+const cart: Record<string, number> = Object.fromEntries(DROP_ITEMS.map((item) => [item.itemId, 0]))
+
+function errorMessage(err: unknown, fallback: string) {
+  return err instanceof Error && err.message ? err.message : fallback
+}
 
 function totalCents() {
   let cents = 0
@@ -30,7 +34,7 @@ function totalCount() {
   return count
 }
 
-function formatUsd(cents) {
+function formatUsd(cents: number) {
   return `$${(cents / 100).toFixed(2)}`
 }
 
@@ -42,14 +46,16 @@ function updateOrderBar() {
   el.textContent = count === 0 ? '0 items · $0.00' : `${count} item${count !== 1 ? 's' : ''} · ${formatUsd(cents)}`
 }
 
-function setCardQty(card, qty) {
+function setCardQty(card: Element, qty: number) {
   const span = card.querySelector('.qty span')
   if (span) span.textContent = String(qty)
 }
 
-function onQtyClick(event) {
-  const btn = event.target.closest('.qty button')
-  if (!btn) return
+function onQtyClick(event: Event) {
+  const target = event.target
+  if (!(target instanceof Element)) return
+  const btn = target.closest('.qty button')
+  if (!(btn instanceof HTMLElement)) return
   const card = btn.closest('.item-card')
   if (!card) return
   const itemId = card.getAttribute('data-item-id')
@@ -61,17 +67,17 @@ function onQtyClick(event) {
 }
 
 function payloadItems() {
-  const items = []
+  const items: { itemId: string; qty: number }[] = []
   for (const itemId in cart) {
     if (cart[itemId] > 0) items.push({ itemId, qty: cart[itemId] })
   }
   return items
 }
 
-function setCheckoutState(btn, state) {
+function setCheckoutState(btn: HTMLButtonElement | null, state: 'loading' | 'idle') {
   if (!btn) return
   if (state === 'loading') {
-    btn.dataset.label = btn.dataset.label || btn.textContent
+    btn.dataset.label = btn.dataset.label || btn.textContent || ''
     btn.disabled = true
     btn.textContent = 'Starting checkout…'
   } else if (state === 'idle') {
@@ -80,7 +86,7 @@ function setCheckoutState(btn, state) {
   }
 }
 
-function showError(message) {
+function showError(message: string) {
   const el = document.getElementById('orderError')
   if (!el) {
     alert(message)
@@ -98,8 +104,8 @@ function clearError() {
   }
 }
 
-async function onCheckoutClick(event) {
-  const btn = event.currentTarget
+async function onCheckoutClick(event: Event) {
+  const btn = event.currentTarget instanceof HTMLButtonElement ? event.currentTarget : null
   const items = payloadItems()
   clearError()
   if (items.length === 0) {
@@ -113,7 +119,7 @@ async function onCheckoutClick(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ items }),
     })
-    const data = await res.json().catch(() => ({}))
+    const data = await res.json().catch(() => ({})) as { url?: string; code?: string; message?: string }
     if (!res.ok || !data.url) {
       const code = data && data.code ? ` (${data.code})` : ''
       throw new Error((data && data.message) || `Checkout failed${code}`)
@@ -121,7 +127,7 @@ async function onCheckoutClick(event) {
     window.location.assign(data.url)
   } catch (err) {
     console.error('checkout error', err)
-    showError(err.message || 'Something went wrong. Please try again.')
+    showError(errorMessage(err, 'Something went wrong. Please try again.'))
     setCheckoutState(btn, 'idle')
   }
 }

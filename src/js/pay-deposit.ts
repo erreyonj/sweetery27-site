@@ -6,40 +6,48 @@
  * and redirects to the returned Stripe Payment Link.
  */
 
+export {}
+
 const ENDPOINT = '/api/create-deposit'
 
-const REQUIRED_PARAMS = ['order', 'amount', 'email', 'exp', 'sig']
+const REQUIRED_PARAMS = ['order', 'amount', 'email', 'exp', 'sig'] as const
+type DepositParam = (typeof REQUIRED_PARAMS)[number]
+type DepositParams = Record<DepositParam, string>
 
-function qs(selector, root) {
+function errorMessage(err: unknown, fallback: string) {
+  return err instanceof Error && err.message ? err.message : fallback
+}
+
+function qs(selector: string, root?: ParentNode) {
   return (root || document).querySelector(selector)
 }
 
-function setField(name, value) {
+function setField(name: string, value: string) {
   const el = qs(`[data-field="${name}"]`)
   if (el) el.textContent = value
 }
 
-function showNote(message) {
+function showNote(message: string) {
   const el = qs('[data-field="note"]')
-  if (!el) return
+  if (!(el instanceof HTMLElement)) return
   el.textContent = message
   el.hidden = !message
 }
 
-function showError(message) {
+function showError(message: string) {
   const el = qs('[data-field="error"]')
-  if (!el) return
+  if (!(el instanceof HTMLElement)) return
   el.textContent = message || ''
   el.hidden = !message
 }
 
-function formatUsd(amountStr) {
+function formatUsd(amountStr: string) {
   const n = Number(amountStr)
   if (!Number.isFinite(n)) return '—'
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(n)
 }
 
-function formatExp(expStr) {
+function formatExp(expStr: string) {
   const exp = Number(expStr)
   if (!Number.isFinite(exp) || exp <= 0) return '—'
   const d = new Date(exp * 1000)
@@ -52,15 +60,15 @@ function formatExp(expStr) {
   })
 }
 
-function isExpired(expStr) {
+function isExpired(expStr: string) {
   const exp = Number(expStr)
   if (!Number.isFinite(exp)) return true
   return exp * 1000 < Date.now()
 }
 
-function readParams() {
+function readParams(): { params: DepositParams; error?: undefined } | { params?: undefined; error: string } {
   const url = new URL(window.location.href)
-  const params = {}
+  const params = {} as DepositParams
   for (const key of REQUIRED_PARAMS) {
     const v = url.searchParams.get(key)
     if (v === null || v === '') return { error: `missing_param:${key}` }
@@ -71,18 +79,19 @@ function readParams() {
   return { params }
 }
 
-function renderDetails(params) {
+function renderDetails(params: DepositParams) {
   setField('order', params.order)
   setField('amount', formatUsd(params.amount))
   setField('email', params.email)
   setField('exp', formatExp(params.exp))
   const dl = qs('.deposit-details')
-  if (dl) dl.dataset.empty = 'false'
+  if (dl instanceof HTMLElement) dl.dataset.empty = 'false'
 }
 
-async function onConfirmClick(event, params) {
+async function onConfirmClick(event: Event, params: DepositParams) {
   const btn = event.currentTarget
-  const label = btn.dataset.label || btn.textContent
+  if (!(btn instanceof HTMLButtonElement)) return
+  const label = btn.dataset.label || btn.textContent || ''
   btn.dataset.label = label
   btn.disabled = true
   btn.textContent = 'Starting deposit…'
@@ -94,7 +103,7 @@ async function onConfirmClick(event, params) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(params),
     })
-    const data = await res.json().catch(() => ({}))
+    const data = await res.json().catch(() => ({})) as { url?: string; code?: string; message?: string }
     if (!res.ok || !data.url) {
       const code = data && data.code ? ` (${data.code})` : ''
       throw new Error((data && data.message) || `Deposit could not start${code}.`)
@@ -102,7 +111,7 @@ async function onConfirmClick(event, params) {
     window.location.assign(data.url)
   } catch (err) {
     console.error('pay-deposit error', err)
-    showError(err.message || 'Something went wrong. Please contact Sweetery 27.')
+    showError(errorMessage(err, 'Something went wrong. Please contact Sweetery 27.'))
     btn.disabled = false
     btn.textContent = label
   }
@@ -112,7 +121,7 @@ function init() {
   const { params, error } = readParams()
   const btn = qs('#payDepositBtn')
 
-  if (error) {
+  if (error || !params) {
     showError('This link is missing required details. Please request a fresh deposit link.')
     showNote(`Reference: ${error}`)
     return
@@ -126,7 +135,7 @@ function init() {
 
   renderDetails(params)
 
-  if (btn) {
+  if (btn instanceof HTMLButtonElement) {
     btn.disabled = false
     btn.addEventListener('click', (event) => onConfirmClick(event, params))
   }

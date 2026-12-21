@@ -9,7 +9,39 @@
  *   when: [dependsOnId, "!value"]    show if anything except "value" is selected
  */
 
-export const SECTIONS = [
+export type QuestionType = 'radio' | 'select' | 'check' | 'scale' | 'text' | 'email' | 'input'
+
+export type Question = {
+  id: string
+  type: QuestionType
+  label: string
+  opts?: string[]
+  hint?: string
+  required?: boolean
+  optional?: boolean
+  when?: [string, ...string[]]
+  other?: boolean
+  otherLabel?: string
+  otherLast?: boolean
+  exclusive?: string
+  max?: number
+  low?: string
+  high?: string
+  placeholder?: string
+}
+
+export type SurveySection = {
+  name: string
+  title: string
+  lead: string
+  qs: Question[]
+}
+
+export type SurveyValue = string | string[]
+export type SurveyValues = Record<string, SurveyValue>
+export type SurveyErrors = Record<string, string>
+
+export const SECTIONS: SurveySection[] = [
   { name: 'Shopping habits', title: 'Your sweet habits', lead: 'Let’s start with how you like to enjoy Sweetery 27.', qs: [
     { id: 'purchased_before', type: 'radio', label: 'Have you purchased from Sweetery 27 before?', opts: ['Yes, several times', 'Yes, once', 'Not yet, but I’d love to', 'I’ve only followed along'] },
     { id: 'purchase_frequency', type: 'select', label: 'How often would you likely order desserts from us?', opts: ['Weekly', 'A couple of times a month', 'Monthly', 'Every few months', 'Only for special occasions'] },
@@ -60,8 +92,8 @@ export const LAST = SECTIONS.length - 1
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export function initialValues() {
-  const values = { 'bot-field': '' }
+export function initialValues(): SurveyValues {
+  const values: SurveyValues = { 'bot-field': '' }
   ALL.forEach((q) => {
     values[q.id] = q.type === 'check' ? [] : ''
     if (q.other) values[`${q.id}_other`] = ''
@@ -69,39 +101,44 @@ export function initialValues() {
   return values
 }
 
-export function selectedValues(q, values) {
+export function selectedValues(q: Question, values: SurveyValues): string[] {
   const value = values[q.id]
   if (q.type === 'check') return Array.isArray(value) ? value : []
-  return value ? [value] : []
+  return typeof value === 'string' && value ? [value] : []
 }
 
-export function isVisible(q, values) {
+export function isVisible(q: Question, values: SurveyValues): boolean {
   if (!q.when) return true
   const [depId, ...conds] = q.when
   const dep = ALL.find((item) => item.id === depId)
   if (!dep || !isVisible(dep, values)) return false
   const picked = selectedValues(dep, values)
   if (!picked.length) return false
-  if (conds[0].startsWith('!')) return !picked.includes(conds[0].slice(1))
+  const first = conds[0]
+  if (first?.startsWith('!')) return !picked.includes(first.slice(1))
   return conds.some((cond) => picked.includes(cond))
 }
 
-export function serializeAnswer(q, values) {
+function asText(value: SurveyValue | undefined): string {
+  return typeof value === 'string' ? value : ''
+}
+
+export function serializeAnswer(q: Question, values: SurveyValues): string {
   if (!isVisible(q, values)) return ''
   if (q.type === 'check') {
     return selectedValues(q, values)
       .map((value) => {
         if (value !== '__other') return value
-        const extra = (values[`${q.id}_other`] || '').trim()
+        const extra = asText(values[`${q.id}_other`]).trim()
         return 'Other: ' + (extra || 'unspecified')
       })
       .join('; ')
   }
-  return String(values[q.id] || '').trim()
+  return asText(values[q.id]).trim()
 }
 
-export function validateSurvey(values) {
-  const errors = {}
+export function validateSurvey(values: SurveyValues): SurveyErrors {
+  const errors: SurveyErrors = {}
 
   ALL.forEach((q) => {
     if (!isVisible(q, values)) return
@@ -109,12 +146,12 @@ export function validateSurvey(values) {
     if (q.required) {
       const empty = q.type === 'check'
         ? selectedValues(q, values).length === 0
-        : !String(values[q.id] || '').trim()
+        : !asText(values[q.id]).trim()
       if (empty) errors[q.id] = 'Please choose an option to continue.'
     }
 
     if (q.type === 'email') {
-      const email = String(values[q.id] || '').trim()
+      const email = asText(values[q.id]).trim()
       if (email && !EMAIL_RE.test(email)) {
         errors[q.id] = 'That email doesn’t look quite right. Fix it or leave it blank.'
       }
@@ -125,7 +162,7 @@ export function validateSurvey(values) {
     }
 
     if (q.other && selectedValues(q, values).includes('__other')) {
-      if (!String(values[`${q.id}_other`] || '').trim()) {
+      if (!asText(values[`${q.id}_other`]).trim()) {
         errors[`${q.id}_other`] = 'Please tell us a little more.'
       }
     }
@@ -134,8 +171,10 @@ export function validateSurvey(values) {
   return errors
 }
 
-export function stepFieldNames(stepIndex, values) {
-  return SECTIONS[stepIndex].qs.flatMap((q) => {
+export function stepFieldNames(stepIndex: number, values: SurveyValues): string[] {
+  const section = SECTIONS[stepIndex]
+  if (!section) return []
+  return section.qs.flatMap((q) => {
     if (!isVisible(q, values)) return []
     return q.other ? [q.id, `${q.id}_other`] : [q.id]
   })
